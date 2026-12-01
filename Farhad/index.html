@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Farhad & Ali Company – Duty & Landed Cost Quotation</title>
+<style>
+:root{--b9:#06235c;--b7:#0a3d91;--b5:#1e6fff;--b3:#6aa3ff;--b1:#eaf2ff;--line:#d6e4fb;--ink:#0f2347;--mut:#5a6f94;--w:#fff;--sh:0 10px 30px rgba(10,61,145,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:15px/1.55 'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:linear-gradient(180deg,#f4f8ff 0%,#e9f1ff 100%);color:var(--ink);min-height:100vh}
+.app{display:flex;min-height:100vh}
+.sb{width:262px;flex:none;background:linear-gradient(170deg,var(--b9),var(--b7) 70%,#1450c4);color:#fff;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:22px 14px;animation:slideR .6s cubic-bezier(.2,.8,.2,1) both;overflow:auto}
+.brand{display:flex;align-items:center;gap:12px;padding:6px 8px 22px;border-bottom:1px solid rgba(255,255,255,.16);margin-bottom:16px}
+.brand img{height:48px;width:48px;object-fit:contain;border-radius:12px;background:#fff;padding:3px}
+.brand h1{margin:0;font-size:17px;line-height:1.2;letter-spacing:.2px}.brand small{display:block;color:#b8d1ff;font-size:11.5px;line-height:1.35;margin-top:3px}
+.sb nav{display:flex;flex-direction:column;gap:6px}
+.tab{display:flex;align-items:center;gap:12px;border:0;background:transparent;color:#d5e5ff;padding:12px 14px;font:600 14px 'Segoe UI',Arial,sans-serif;border-radius:12px;cursor:pointer;text-align:left;position:relative;transition:background .25s,color .25s,transform .25s}
+.tab svg{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tab:hover{background:rgba(255,255,255,.12);transform:translateX(4px);color:#fff}
+.tab.on{background:#fff;color:var(--b7);box-shadow:0 8px 20px rgba(0,20,70,.28)}
+.tab.on::after{content:"";position:absolute;right:-14px;top:50%;width:5px;height:22px;margin-top:-11px;background:#fff;border-radius:4px 0 0 4px}
+.sf{margin-top:auto;font-size:11.5px;color:#a9c6f7;padding:14px 8px 0;border-top:1px solid rgba(255,255,255,.16)}
+.mn{flex:1;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 28px;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.top h2{margin:0;font-size:21px;color:var(--b7)}.chip{background:var(--b1);color:var(--b7);border:1px solid var(--line);padding:6px 14px;border-radius:30px;font-size:12.5px;font-weight:600}
+main{padding:22px 28px 40px;max-width:1180px;margin:auto}
+.pg{display:none}.pg.on{display:block;animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) both}
+.steps{display:flex;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.steps div{flex:1;min-width:170px;background:linear-gradient(120deg,var(--b7),var(--b5));color:#fff;border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:12px;font-weight:600;box-shadow:var(--sh);animation:rise .6s both}
+.steps div:nth-child(2){animation-delay:.1s}.steps div:nth-child(3){animation-delay:.2s}
+.steps i{font-style:normal;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--b7);display:grid;place-items:center;font-weight:800;flex:none}
+.g{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#calc .g>.c:nth-child(3){grid-column:1/-1}
+.c{background:var(--w);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--sh);position:relative;overflow:hidden;animation:rise .65s cubic-bezier(.2,.8,.2,1) both;transition:transform .3s,box-shadow .3s}
+.c::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,var(--b7),var(--b5),var(--b3))}
+.c:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(10,61,145,.16)}
+.g>.c:nth-child(2){animation-delay:.12s}.g>.c:nth-child(3){animation-delay:.24s}
+.c h2{margin:2px 0 14px;font-size:16.5px;color:var(--b7)}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px}
+label{display:block;font-size:12px;font-weight:600;color:var(--mut);margin-bottom:4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fbfdff;color:var(--ink);font:inherit;font-variant-numeric:tabular-nums;transition:border-color .2s,box-shadow .2s,background .2s}
+input:hover,select:hover{border-color:var(--b3)}input:focus,select:focus{outline:none;border-color:var(--b5);box-shadow:0 0 0 4px rgba(30,111,255,.16);background:#fff}
+.w2{grid-column:span 2}
+button.b,label.b{background:linear-gradient(135deg,var(--b5),var(--b7));color:#fff;border:0;padding:10px 18px;border-radius:10px;cursor:pointer;font:600 13.5px 'Segoe UI',Arial,sans-serif;box-shadow:0 6px 16px rgba(30,111,255,.30);transition:transform .2s,box-shadow .2s,filter .2s;margin:0;width:auto;display:inline-block}
+button.b:hover,label.b:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(30,111,255,.40);filter:brightness(1.07)}button.b:active{transform:translateY(0) scale(.97)}
+button.g2{background:linear-gradient(135deg,#3b8bff,#1e6fff)}button.r{background:linear-gradient(135deg,#e5546b,#b82a45);box-shadow:0 6px 16px rgba(184,42,69,.28)}
+button.o{background:#fff;color:var(--b7);border:1.5px solid var(--b5);box-shadow:none}button.o:hover{background:var(--b1);box-shadow:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid #e6eefc;text-align:left}th{color:var(--mut);font-size:12.5px;background:var(--b1)}
+tbody tr,table tr{transition:background .2s}table tr:hover td{background:#f4f8ff}
+td.n,th.n{text-align:right}tr.t td{font-weight:700;background:var(--b1);color:var(--b7)}
+.big{font-weight:700;color:var(--b5)}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:18px}
+.k{border-radius:14px;padding:14px 18px;background:var(--b1);border:1px solid var(--line);animation:pop .5s both}
+.k span{font-size:12.5px;color:var(--mut);font-weight:600;display:block}.k b{font-size:24px;color:var(--b7);font-variant-numeric:tabular-nums}
+.k.k1{background:linear-gradient(135deg,var(--b7),var(--b5));border:0;box-shadow:0 12px 26px rgba(30,111,255,.32)}.k.k1 span{color:#cfe1ff}.k.k1 b{color:#fff;font-size:30px}
+.sug{border:1px solid var(--line);border-radius:12px;max-height:210px;overflow:auto;background:#fff;position:absolute;z-index:8;width:100%;box-shadow:0 14px 30px rgba(10,61,145,.18);margin-top:4px;animation:pop .2s both}
+.sug div{padding:9px 14px;cursor:pointer;transition:background .15s,padding .15s}.sug div:hover{background:var(--b1);padding-left:20px}
+.vr{background:var(--b1);border-left:5px solid var(--b5);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:13px;display:none;animation:pop .4s both}
+.ur{direction:rtl;font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq','Segoe UI',serif;line-height:2.2}.ur li{margin-bottom:6px}
+#pq{display:none}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes slideR{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@media(max-width:900px){.g{grid-template-columns:1fr}.app{flex-direction:column}
+.sb{width:100%;height:auto;position:sticky;z-index:30;flex-direction:row;align-items:center;padding:8px 10px;gap:8px;overflow-x:auto}
+.brand{padding:0;border:0;margin:0}.brand small,.sf{display:none}.sb nav{flex-direction:row;gap:4px}.tab{padding:9px 12px;white-space:nowrap}.tab.on::after{display:none}.tab:hover{transform:none}
+.top{position:static;padding:14px 16px}main{padding:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body>*:not(#pq){display:none}body{background:#fff}#pq{display:block;color:#000;background:#fff;font-size:12px}#pq table td,#pq table th{border-bottom:1px solid #999;background:#fff}}
+</style></head><body>
+<div class="app"><aside class="sb"><div class="brand"><img id="lg" alt="" style="display:none"><div><h1 id="hn">Farhad & Ali Company</h1><small id="ht"></small></div></div>
+<nav><button class="tab on" data-p="calc"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"/></svg>Quote Calculator</button>
+<button class="tab" data-p="hist"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Saved Quotes</button>
+<button class="tab" data-p="hsdb"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3 3 7 3s7-1.3 7-3"/></svg>HS &amp; VR Database</button>
+<button class="tab" data-p="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Company Settings</button>
+<button class="tab" data-p="guide"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7"/></svg>Urdu Guide</button></nav>
+<div class="sf">Estimates only. Final duty is assessed by WeBOC / PSW.</div></aside>
+<div class="mn"><div class="top"><h2 id="pt">Quote Calculator</h2><span class="chip" id="dt"></span></div>
+<main>
+<section class="pg on" id="calc"><div class="steps"><div><i>1</i>Pick HS code</div><div><i>2</i>Enter USD value</div><div><i>3</i>Set quantity and UOM</div></div><div class="g">
+<div class="c"><h2>1. Item &amp; Rates</h2>
+<div style="position:relative"><label>HS / PCT code or item name</label><input id="hs" autocomplete="off" placeholder="25030000 or Sulphur"><div id="sg" class="sug" style="display:none"></div></div>
+<div class="f" style="margin-top:8px"><div class="w2"><label>Description</label><input id="desc"></div></div>
+<div class="vr" id="vr"></div>
+<div class="f" style="margin-top:8px">
+<div><label>CD %</label><input id="cd" type="number" step="any" value="0"></div><div><label>ACD %</label><input id="acd" type="number" step="any" value="0"></div>
+<div><label>RD %</label><input id="rd" type="number" step="any" value="0"></div><div><label>FED %</label><input id="fed" type="number" step="any" value="0"></div>
+<div><label>CESS %</label><input id="cess" type="number" step="any" value="1.85"></div><div><label>Sales Tax %</label><input id="st" type="number" step="any" value="18"></div>
+<div><label>Add. Sales Tax %</label><input id="ast" type="number" step="any" value="3"></div>
+<div><label>Importer status</label><select id="imp"><option value="3.5">Industrial Filer 3.5%</option><option value="5.5">Commercial Filer 5.5%</option><option value="11">Non-Filer 11%</option><option value="c">Custom / Exempt</option></select></div>
+<div><label>Income Tax %</label><input id="it" type="number" step="any" value="3.5"></div></div></div>
+<div class="c"><h2>2. Value &amp; Quantity</h2><div class="f">
+<div class="w2"><label>USD to PKR customs rate</label><input id="fx" type="number" step="any" value="277.7"></div>
+<div><label>Value entry</label><select id="mode"><option value="u">Unit value USD</option><option value="t">Total invoice USD</option></select></div>
+<div><label id="vl">Unit value (USD)</label><input id="uv" type="number" step="any" value="0.765"></div>
+<div><label>Quantity</label><input id="qty" type="number" step="any" value="1000"></div>
+<div><label>UOM</label><select id="uom"><option>KG</option><option>MT</option><option>Liter</option><option>Piece</option></select></div>
+<div><label>Freight (USD)</label><input id="fr" type="number" step="any" value="0"></div>
+<div><label>Landing %</label><input id="land" type="number" step="any" value="1"></div><div><label>Insurance %</label><input id="ins" type="number" step="any" value="1"></div>
+<div class="w2"><label>AST / IT base</label><select id="std"><option value="0">CESS included (matches verification case)</option><option value="1">Standard WeBOC (CESS excluded)</option></select></div></div>
+<div class="row"><button class="b o" id="fxb">Fetch live USD/PKR</button><span id="fxs" style="font-size:12px;color:var(--mut)">Manual rate always overrides. Enter official NBP/SBP customs rate.</span></div></div>
+<div class="c"><h2>3. Result</h2><div id="res"></div>
+<div class="f" style="margin-top:10px"><div><label>Client name</label><input id="cl"></div><div><label>WhatsApp (92300...)</label><input id="ph" placeholder="923001234567"></div><div><label>Reference</label><input id="rf"></div></div>
+<div class="row"><button class="b" id="sv">Save quote</button><button class="b g2" id="pd">PDF quotation</button><button class="b" id="wa" style="background:#25a244">Send WhatsApp</button><button class="b o" id="cp">Copy text</button></div></div>
+</div></section>
+
+<section class="pg" id="hist"><div class="c"><h2>Saved quotes</h2><input id="hq" placeholder="Search client, reference or HS code"><div id="hl" style="overflow:auto;margin-top:10px"></div></div></section>
+
+<section class="pg" id="hsdb"><div class="c"><h2>HS tariff and Valuation Ruling database</h2>
+<p style="font-size:13px;color:var(--mut)">Only one verified entry is preloaded. Import your own tariff / VR list (CSV, JSON or Excel) with columns: hs, desc, uom, cd, acd, rd, fed, cess, st, ast, it, vr, vrdate, vrvalue. Rates must be checked against current WeBOC/PSW before quoting.</p>
+<div class="row"><input id="sq" placeholder="Search HS or item" style="max-width:260px"><button class="b" id="ad">Add / update from form below</button><button class="b o" id="ex">Export CSV</button><button class="b o" id="ej">Export JSON</button><label class="b" style="margin:0;cursor:pointer;display:inline-block">Import file<input type="file" id="im" accept=".csv,.json,.xlsx,.xls" hidden></label></div>
+<div class="f" style="margin-top:10px" id="hf"></div><div id="hd" style="overflow:auto;margin-top:10px"></div></div></section>
+
+<section class="pg" id="set"><div class="c"><h2>Company branding</h2><div class="f">
+<div class="w2"><label>Company name</label><input id="s_n"></div><div class="w2"><label>Tagline</label><input id="s_t"></div>
+<div><label>NTN / CHAL No.</label><input id="s_ntn"></div><div><label>Phone</label><input id="s_ph"></div><div class="w2"><label>Email</label><input id="s_em"></div><div class="w2"><label>Address</label><input id="s_ad"></div>
+<div class="w2"><label>Logo image</label><input type="file" id="s_lg" accept="image/*"></div></div>
+<div class="row"><button class="b" id="s_sv">Save settings</button></div></div></section>
+
+<section class="pg" id="guide"><div class="c ur"><h2>اردو گائیڈ برائے آفس اسٹاف</h2>
+<ol><li>HS کوڈ یا آئٹم کا نام لکھیں، لسٹ سے منتخب کریں۔ ڈیوٹی ریٹس خود بھر جائیں گے۔</li>
+<li>ڈالر ریٹ (کسٹمز ریٹ)، یونٹ ویلیو یا کل انوائس ویلیو، اور مقدار لکھیں۔</li>
+<li>نتیجہ فوراً نیچے آ جائے گا: کل ڈیوٹی، ٹوٹل لینڈڈ کاسٹ اور فی کلو / فی ٹن / فی لیٹر / فی پیس لاگت۔</li>
+<li>کلائنٹ کا نام اور واٹس ایپ نمبر لکھ کر "Save quote" دبائیں، پھر PDF یا WhatsApp بھیجیں۔</li>
+<li>VR والے آئٹم میں "Apply VR Value" دبائیں تو کم از کم ویلیو لگ جائے گی۔</li>
+<li>ہر کوٹیشن صرف اندازہ ہے، حتمی ڈیوٹی WeBOC کے مطابق ہو گی۔</li></ol></div></section>
+</main></div></div>
+<div id="pq"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const $=i=>document.getElementById(i),N=i=>parseFloat($(i).value)||0;
+const L=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){alert('Storage full or blocked: '+e.message)}};
+const m=x=>x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const KEYS=['hs','desc','uom','cd','acd','rd','fed','cess','st','ast','it','vr','vrdate','vrvalue'];
+let hsdb=L('fa_hs',[{hs:'25030000',desc:'Sulphur (granules)',uom:'KG',cd:0,acd:0,rd:0,fed:0,cess:1.85,st:18,ast:3,it:3.5,vr:'',vrdate:'',vrvalue:''}]);
+let set=L('fa_s',{n:'Farhad & Ali Company',t:'Import | Export | Customs Clearing & Forwarding',ntn:'',ph:'',em:'',ad:'',lg:''});
+let hist=L('fa_q',[]),cur=null,editId=null;
+// tabs
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{$('pt').textContent=b.textContent.trim();scrollTo(0,0);document.querySelectorAll('.tab,.pg').forEach(e=>e.classList.remove('on'));b.classList.add('on');$(b.dataset.p).classList.add('on');if(b.dataset.p=='hist')rh();if(b.dataset.p=='hsdb')rd()});
+// calc engine
+function calc(){const x={},fx=N('fx'),q=N('qty'),u=$('uom').value;
+const tot=$('mode').value=='u'?N('uv')*q:N('uv');x.usd=tot;
+x.iv=(tot+N('fr'))*fx;x.land=x.iv*N('land')/100;x.ins=x.iv*N('ins')/100;x.av=x.iv+x.land+x.ins;
+x.cd=x.av*N('cd')/100;x.acd=x.av*N('acd')/100;x.rd=x.av*N('rd')/100;x.cess=x.av*N('cess')/100;
+const b=x.av+x.cd+x.acd+x.rd;x.fed=b*N('fed')/100;const sb=b+x.fed;x.st=sb*N('st')/100;
+const std=$('std').value=='1',ab=sb+(std?0:x.cess);x.ast=ab*N('ast')/100;x.it=(ab+x.st+x.ast)*N('it')/100;
+x.duty=x.cd+x.acd+x.rd+x.cess+x.fed+x.st+x.ast+x.it;x.land_cost=x.av+x.duty;
+const kg=u=='KG'?q:u=='MT'?q*1000:0;x.kg=kg;x.q=q;x.u=u;x.pu=q?x.land_cost/q:0;x.tu=q?x.duty/q:0;return x}
+const rows=[['Import value','iv'],['Landing charges','land'],['Insurance','ins'],['Assessed value (AV)','av'],['Customs duty','cd'],['Additional customs duty','acd'],['Regulatory duty','rd'],['CESS / Infrastructure','cess'],['Federal excise duty','fed'],['Sales tax','st'],['Additional sales tax','ast'],['Income tax (WHT 148)','it'],['Total duties & taxes','duty'],['Total landed cost (PKR)','land_cost']];
+function unitRows(x){let r=[];if(x.kg){r.push(['Per KG',x.land_cost/x.kg,x.duty/x.kg],['Per MT',x.land_cost/x.kg*1000,x.duty/x.kg*1000])}else r.push(['Per '+x.u,x.pu,x.tu]);return r}
+let pv={};
+function kpi(x){const u=unitRows(x)[0];return `<div class="kp"><div class="k k1"><span>Total landed cost (PKR)</span><b class="kv" data-k="a" data-v="${x.land_cost}">0.00</b></div><div class="k"><span>Duties &amp; taxes (PKR)</span><b class="kv" data-k="b" data-v="${x.duty}">0.00</b></div><div class="k"><span>${u[0]} (PKR)</span><b class="kv" data-k="c" data-v="${u[1]}">0.00</b></div></div>`}
+function cnt(){const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;document.querySelectorAll('.kv').forEach(e=>{const t=+e.dataset.v,o=pv[e.dataset.k]||0,s0=performance.now();pv[e.dataset.k]=t;if(rm){e.textContent=m(t);return}(function f(n){const p=Math.min((n-s0)/550,1);e.textContent=m(o+(t-o)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(s0)})}
+function render(){const x=cur=calc();let h='<table>'+rows.map(r=>`<tr class="${['duty','land_cost'].includes(r[1])?'t':''}"><td>${r[0]}</td><td class="n">${m(x[r[1]])}</td></tr>`).join('')+'</table>';
+h+='<h2 style="margin-top:16px">Per-unit cost (PKR)</h2><table><tr><th></th><th class="n">Landed</th><th class="n">Tax only</th></tr>'+unitRows(x).map(r=>`<tr><td>${r[0]}</td><td class="n big">${m(r[1])}</td><td class="n">${m(r[2])}</td></tr>`).join('')+'</table>';$('res').innerHTML=kpi(x)+h;cnt()}
+document.querySelectorAll('#calc input,#calc select').forEach(e=>e.addEventListener('input',()=>{if(e.id=='imp'&&e.value!='c')$('it').value=e.value;if(e.id=='mode')$('vl').textContent=e.value=='u'?'Unit value (USD)':'Total invoice (USD)';render()}));
+// HS autocomplete
+$('hs').oninput=()=>{const q=$('hs').value.toLowerCase().trim(),s=$('sg');if(!q){s.style.display='none';return}
+const r=hsdb.filter(h=>h.hs.includes(q)||h.desc.toLowerCase().includes(q)).slice(0,12);s.innerHTML=r.map(h=>`<div data-h="${h.hs}">${h.hs} – ${h.desc}</div>`).join('')||'<div>No match. Add it in HS &amp; VR Database.</div>';s.style.display='block';
+s.querySelectorAll('[data-h]').forEach(d=>d.onclick=()=>{pick(hsdb.find(h=>h.hs==d.dataset.h));s.style.display='none'})};
+function pick(h){if(!h)return;$('hs').value=h.hs;$('desc').value=h.desc;['cd','acd','rd','fed','cess','st','ast'].forEach(k=>$(k).value=h[k]||0);if(h.it!==''&&h.it!=null&&$('imp').value=='c')$('it').value=h.it;if(h.uom)$('uom').value=h.uom;
+const v=$('vr');if(h.vr||h.vrvalue){v.style.display='block';v.innerHTML=`PSW Valuation Ruling <b>${h.vr||'-'}</b> ${h.vrdate?'dated '+h.vrdate:''}: minimum USD ${h.vrvalue||'-'} per unit <button class="b g2" id="avr" style="padding:3px 9px;margin-left:6px">Apply VR Value</button>`;$('avr').onclick=()=>{$('mode').value='u';$('vl').textContent='Unit value (USD)';$('uv').value=h.vrvalue;render()}}else v.style.display='none';render()}
+// FX
+$('fxb').onclick=async()=>{$('fxs').textContent='Fetching...';try{const r=await fetch('https://open.er-api.com/v6/latest/USD'),d=await r.json();if(d.rates&&d.rates.PKR){$('fx').value=d.rates.PKR.toFixed(4);$('fxs').textContent='Market rate loaded. Replace with official customs rate if different.';render()}else throw 0}catch(e){$('fxs').textContent='Could not fetch rate (offline or blocked). Enter it manually.'}};
+// text outputs
+function txt(){const x=cur,u=unitRows(x);return `*${set.n}* - Import Duty Estimate\nRef: ${$('rf').value||'-'}  Date: ${new Date().toLocaleDateString('en-GB')}\nClient: ${$('cl').value||'-'}\nHS: ${$('hs').value} - ${$('desc').value}\nQty: ${x.q} ${x.u} | USD ${m(x.usd)} | FX ${N('fx')}\n\nAssessed Value: PKR ${m(x.av)}\nCD ${m(x.cd)} | ACD ${m(x.acd)} | RD ${m(x.rd)}\nCESS ${m(x.cess)} | FED ${m(x.fed)}\nSales Tax ${m(x.st)} | Add. ST ${m(x.ast)} | Income Tax ${m(x.it)}\n*Total Duties: PKR ${m(x.duty)}*\n*Landed Cost: PKR ${m(x.land_cost)}*\n${u.map(r=>r[0]+': PKR '+m(r[1])).join('\n')}\n\nYe sirf andaza hai, final duty WeBOC ke mutabiq hogi. (Estimate only)\n${set.ph} ${set.em}`}
+$('cp').onclick=()=>{navigator.clipboard.writeText(txt()).then(()=>alert('Copied'),()=>alert('Copy blocked by browser'))};
+$('wa').onclick=()=>{const p=$('ph').value.replace(/\D/g,'');window.open('https://wa.me/'+p+'?text='+encodeURIComponent(txt()),'_blank')};
+$('pd').onclick=()=>{const x=cur,hd=`<div style="display:flex;gap:12px;align-items:center;border-bottom:3px solid #0b2540;padding-bottom:8px">${set.lg?`<img src="${set.lg}" style="height:60px">`:''}<div><h1 style="margin:0;color:#0b2540">${set.n}</h1><div>${set.t}</div><div>NTN/CHAL: ${set.ntn} | ${set.ad} | ${set.ph} | ${set.em}</div></div></div>`;
+$('pq').innerHTML=hd+`<h2 style="color:#000">QUOTATION</h2><p>Ref: <b>${$('rf').value||'-'}</b> &nbsp; Date: ${new Date().toLocaleDateString('en-GB')}<br>Client: <b>${$('cl').value||'-'}</b><br>HS Code: <b>${$('hs').value}</b> &nbsp; ${$('desc').value}<br>Quantity: ${x.q} ${x.u} &nbsp; Invoice value: USD ${m(x.usd)} &nbsp; Rate: ${N('fx')}</p><table>${rows.map(r=>`<tr><td>${r[0]}</td><td style="text-align:right">${m(x[r[1]])}</td></tr>`).join('')}</table><h3>Per-unit cost (PKR)</h3><table>${unitRows(x).map(r=>`<tr><td>${r[0]}</td><td style="text-align:right">${m(r[1])}</td></tr>`).join('')}</table><p style="font-size:11px">This is an estimate based on current rates and the entered values. Final duties and taxes are subject to WeBOC / PSW assessment.</p>`;window.print()};
+// history
+$('sv').onclick=()=>{const q={id:editId||Date.now(),cl:$('cl').value,ph:$('ph').value,rf:$('rf').value||('FA-'+Date.now().toString().slice(-6)),dt:new Date().toISOString().slice(0,10),f:{}};
+document.querySelectorAll('#calc input,#calc select').forEach(e=>{if(e.id!='sg')q.f[e.id]=e.value});q.tot=cur.land_cost;hist=hist.filter(h=>h.id!=q.id);hist.unshift(q);S('fa_q',hist);editId=null;$('rf').value=q.rf;alert('Saved: '+q.rf)};
+function rh(){const s=$('hq').value.toLowerCase(),r=hist.filter(h=>(h.cl+h.rf+h.f.hs).toLowerCase().includes(s));
+$('hl').innerHTML=r.length?'<table><tr><th>Ref</th><th>Date</th><th>Client</th><th>HS</th><th class="n">Landed PKR</th><th></th></tr>'+r.map(h=>`<tr><td>${h.rf}</td><td>${h.dt}</td><td>${h.cl}</td><td>${h.f.hs}</td><td class="n">${m(h.tot)}</td><td><button class="b" data-o="${h.id}">Open</button> <button class="b r" data-d="${h.id}">Delete</button></td></tr>`).join('')+'</table>':'<p>No saved quotes yet. Calculate a quote and press Save quote.</p>';
+$('hl').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const h=hist.find(z=>z.id==b.dataset.o);Object.entries(h.f).forEach(([k,v])=>{if($(k))$(k).value=v});$('cl').value=h.cl;$('ph').value=h.ph;$('rf').value=h.rf;editId=h.id;$('vl').textContent=$('mode').value=='u'?'Unit value (USD)':'Total invoice (USD)';document.querySelector('[data-p=calc]').click();render()});
+$('hl').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(confirm('Delete this quote?')){hist=hist.filter(z=>z.id!=b.dataset.d);S('fa_q',hist);rh()}})}
+$('hq').oninput=rh;
+// HS manager
+$('hf').innerHTML=KEYS.map(k=>`<div><label>${k}</label><input id="h_${k}"></div>`).join('');
+function rd(){const s=$('sq').value.toLowerCase(),r=hsdb.filter(h=>h.hs.includes(s)||h.desc.toLowerCase().includes(s)).slice(0,200);
+$('hd').innerHTML='<table><tr><th>HS</th><th>Item</th><th>CD/ACD/RD</th><th>VR</th><th>VR USD</th><th></th></tr>'+r.map(h=>`<tr><td>${h.hs}</td><td>${h.desc}</td><td>${h.cd}/${h.acd}/${h.rd}</td><td>${h.vr||''}</td><td>${h.vrvalue||''}</td><td><button class="b" data-e="${h.hs}">Edit</button> <button class="b r" data-x="${h.hs}">Delete</button></td></tr>`).join('')+'</table>';
+$('hd').querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const h=hsdb.find(z=>z.hs==b.dataset.e);KEYS.forEach(k=>$('h_'+k).value=h[k]??'')});
+$('hd').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{if(confirm('Delete '+b.dataset.x+'?')){hsdb=hsdb.filter(z=>z.hs!=b.dataset.x);S('fa_hs',hsdb);rd()}})}
+$('sq').oninput=rd;
+$('ad').onclick=()=>{const o={};KEYS.forEach(k=>o[k]=$('h_'+k).value.trim());if(!/^\d{8}$/.test(o.hs)){alert('HS code must be 8 digits');return}
+['cd','acd','rd','fed','cess','st','ast','it'].forEach(k=>o[k]=parseFloat(o[k])||0);hsdb=hsdb.filter(z=>z.hs!=o.hs);hsdb.push(o);hsdb.sort((a,b)=>a.hs.localeCompare(b.hs));S('fa_hs',hsdb);KEYS.forEach(k=>$('h_'+k).value='');rd()};
+function dl(n,t,mime){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:mime}));a.download=n;a.click()}
+$('ej').onclick=()=>dl('hs_database.json',JSON.stringify(hsdb,null,1),'application/json');
+$('ex').onclick=()=>dl('hs_database.csv',KEYS.join(',')+'\n'+hsdb.map(h=>KEYS.map(k=>'"'+String(h[k]??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv');
+function csv(t){const out=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch=='"'&&t[i+1]=='"'){c+='"';i++}else if(ch=='"')q=false;else c+=ch}else if(ch=='"')q=true;else if(ch==','){r.push(c);c=''}else if(ch=='\n'||ch=='\r'){if(ch=='\r'&&t[i+1]=='\n')i++;r.push(c);c='';out.push(r);r=[]}else c+=ch}if(c||r.length){r.push(c);out.push(r)}return out}
+function merge(a){let n=0;a.forEach(o=>{const h={};KEYS.forEach(k=>h[k]=o[k]??'');h.hs=String(h.hs).replace(/\D/g,'').padStart(8,'0');if(h.hs.length!=8||!h.desc)return;['cd','acd','rd','fed','cess','st','ast','it'].forEach(k=>h[k]=parseFloat(h[k])||0);hsdb=hsdb.filter(z=>z.hs!=h.hs);hsdb.push(h);n++});hsdb.sort((a,b)=>a.hs.localeCompare(b.hs));S('fa_hs',hsdb);rd();alert(n+' records imported')}
+$('im').onchange=e=>{const f=e.target.files[0];if(!f)return;const n=f.name.toLowerCase(),rd2=new FileReader();
+if(/\.xlsx?$/.test(n)){if(!window.XLSX){alert('Excel reader not loaded (check internet). Use CSV or JSON.');return}rd2.onload=()=>{const w=XLSX.read(rd2.result,{type:'array'});merge(XLSX.utils.sheet_to_json(w.Sheets[w.SheetNames[0]],{raw:false}))};rd2.readAsArrayBuffer(f)}
+else rd2.onload=()=>{try{if(n.endsWith('.json'))merge(JSON.parse(rd2.result));else{const t=csv(rd2.result),hd=t[0].map(s=>s.trim().toLowerCase());merge(t.slice(1).map(r=>Object.fromEntries(hd.map((k,i)=>[k,r[i]]))))}}catch(x){alert('Invalid file: '+x.message)}},rd2.readAsText(f);e.target.value=''};
+// settings
+function brand(){$('hn').textContent=set.n;$('ht').textContent=set.t;const l=$('lg');if(set.lg){l.src=set.lg;l.style.display=''}else l.style.display='none';document.title=set.n+' – Duty Quotation'}
+[['n','n'],['t','t'],['ntn','ntn'],['ph','ph'],['em','em'],['ad','ad']].forEach(([k,f])=>$('s_'+k).value=set[f]);
+$('s_sv').onclick=()=>{['n','t','ntn','ph','em','ad'].forEach(k=>set[k]=$('s_'+k).value);const f=$('s_lg').files[0];const done=()=>{S('fa_s',set);brand();alert('Settings saved')};
+if(f){const r=new FileReader();r.onload=()=>{set.lg=r.result;done()};r.readAsDataURL(f)}else done()};
+brand();$('dt').textContent=new Date().toDateString();render();
+</script></body></html>
