@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#0b2a6f">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23071e54'/%3E%3Cstop offset='55%25' stop-color='%23124ec9'/%3E%3Cstop offset='100%25' stop-color='%2300b4ff'/%3E%3C/linearGradient%3E%3ClinearGradient id='g2' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%2322d3ee'/%3E%3Cstop offset='100%25' stop-color='%23124ec9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='60' cy='60' r='57' fill='%23ffffff' stroke='url(%23g1)' stroke-width='6'/%3E%3Cpath d='M60,18 C60,18 35,47 35,68 A25,25 0 0,0 85,68 C85,47 60,18 60,18 Z' fill='url(%23g1)'/%3E%3Cpath d='M60,26 C60,26 42,50 42,67 A18,18 0 0,0 78,67 C78,50 60,26 60,26 Z' fill='%23ffffff'/%3E%3Cpath d='M44,68 Q52,61 60,68 T76,68 A16,16 0 0,1 44,68 Z' fill='url(%23g2)'/%3E%3Ccircle cx='53' cy='52' r='3.5' fill='%2300b4ff' opacity='0.7'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" href="logo.png">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
@@ -33,7 +33,7 @@
   <header class="brand-top text-white px-3.5 py-2.5 shadow-md shadow-blue-900/15 flex items-center justify-between sticky top-0 z-30">
     <div class="flex items-center gap-2.5 min-w-0">
       <div class="w-10 h-10 rounded-full bg-white p-0.5 border-2 border-[#22d3ee] shadow-md flex-shrink-0">
-        <img data-logo alt="Dairy Logo" class="w-full h-full object-cover rounded-full">
+        <img data-logo src="logo.png" alt="Dairy Logo" class="w-full h-full object-cover rounded-full">
       </div>
       <div class="min-w-0">
         <h1 id="headerBizTitle" class="font-extrabold text-sm tracking-wide leading-tight truncate">Dairy Milk Collector</h1>
@@ -65,7 +65,7 @@
         <button type="button" onclick="toggleLang()" class="bg-sky-50 hover:bg-sky-100 text-[#0b2a6f] text-[11px] font-bold px-2.5 py-1 rounded-xl border border-sky-200 transition"><span id="loginLangBtnText">اردو</span></button>
       </div>
       <div class="w-16 h-16 rounded-full bg-white p-0.5 shadow-lg shadow-blue-900/20 mx-auto mb-3">
-        <img data-logo alt="Dairy Logo" class="w-full h-full object-cover rounded-full">
+        <img data-logo src="logo.png" alt="Dairy Logo" class="w-full h-full object-cover rounded-full">
       </div>
       <h2 class="text-lg font-black text-[#071e54]" data-i18n="agent_login_title">Agent Login</h2>
       <p class="text-xs text-slate-500 mb-5" data-i18n="agent_login_desc">Enter the Agent ID and Password provided by your Dairy Admin.</p>
@@ -167,7 +167,7 @@
         <div>
           <label class="block text-xs font-extrabold text-[#0b2a6f] mb-1" data-i18n="quantity_ltr">Milk Quantity (Liters / KG)</label>
           <div class="relative">
-            <input type="number" step="0.1" min="0.1" id="entryQty" required oninput="computeLivePreview()" placeholder="e.g. 50.0" class="w-full bg-sky-50/60 border border-sky-200 rounded-2xl px-4 py-3.5 text-xl font-extrabold text-[#071e54] focus:bg-white focus:ring-2 focus:ring-[#00b4ff] focus:outline-none pr-16">
+            <input type="number" step="any" min="0.01" inputmode="decimal" id="entryQty" required oninput="computeLivePreview()" placeholder="e.g. 50.0" class="w-full bg-sky-50/60 border border-sky-200 rounded-2xl px-4 py-3.5 text-xl font-extrabold text-[#071e54] focus:bg-white focus:ring-2 focus:ring-[#00b4ff] focus:outline-none pr-16">
             <span class="absolute right-4 top-4 text-xs font-bold text-[#124ec9]">Ltr / Kg</span>
           </div>
         </div>
@@ -175,11 +175,11 @@
         <div id="qualityRow" class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-extrabold text-[#0b2a6f] mb-1" data-i18n="fat_pct">FAT (%)</label>
-            <input type="number" step="0.1" min="1" max="15" id="entryFat" oninput="computeLivePreview()" placeholder="e.g. 6.5" class="w-full bg-sky-50/60 border border-sky-200 rounded-2xl px-3 py-2.5 text-sm font-bold text-[#071e54] focus:bg-white focus:ring-2 focus:ring-[#00b4ff] focus:outline-none">
+            <input type="number" step="any" min="0.1" max="25" inputmode="decimal" id="entryFat" oninput="computeLivePreview()" placeholder="e.g. 3.95" class="w-full bg-sky-50/60 border border-sky-200 rounded-2xl px-3 py-2.5 text-sm font-bold text-[#071e54] focus:bg-white focus:ring-2 focus:ring-[#00b4ff] focus:outline-none">
           </div>
           <div>
             <label class="block text-xs font-extrabold text-[#0b2a6f] mb-1" data-i18n="lr_reading">LR Reading</label>
-            <input type="number" step="0.5" min="10" max="40" id="entryLR" oninput="computeLivePreview()" placeholder="e.g. 28.0" class="w-full bg-sky-50/60 border border-sky-200 rounded-2xl px-3 py-2.5 text-sm font-bold text-[#071e54] focus:bg-white focus:ring-2 focus:ring-[#00b4ff] focus:outline-none">
+            <input type="number" step="any" min="1" max="100" inputmode="decimal" id="entryLR" oninput="computeLivePreview()" placeholder="e.g. 26.25" class="w-full bg-sky-50/60 border border-sky-200 rounded-2xl px-3 py-2.5 text-sm font-bold text-[#071e54] focus:bg-white focus:ring-2 focus:ring-[#00b4ff] focus:outline-none">
           </div>
         </div>
 
@@ -231,9 +231,9 @@
   <div id="receiptModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
     <div class="bg-white rounded-3xl max-w-xs w-full p-5 shadow-2xl border border-sky-200">
       <div id="thermalReceipt" class="text-center font-mono text-[11px] leading-snug border border-dashed border-sky-300 p-3 rounded-xl bg-white text-slate-900">
-        <img data-logo alt="Dairy Logo" class="w-11 h-11 rounded-full mx-auto mb-1">
+        <img data-logo src="logo.png" alt="Dairy Logo" class="w-11 h-11 rounded-full mx-auto mb-1 object-cover">
         <h4 class="font-black text-xs uppercase text-[#071e54]" id="slipBizName">DAIRY MILK TRADERS</h4>
-        <p class="text-[9px] text-slate-500" id="slipBizPhone"></p>
+        <p class="text-[9px] text-slate-500" id="slipBizPhone">03215109766</p>
         <p class="text-[9px] text-slate-500" id="slipAgentSubtitle">Agent: -</p>
         <div class="border-b border-dashed border-sky-300 my-1.5"></div>
         <p class="font-black uppercase tracking-wider text-[#0b2a6f]" data-i18n="slip_title">MILK INWARD RECEIPT</p>
@@ -274,7 +274,7 @@
   <div id="profileModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
     <div class="bg-white rounded-3xl max-w-xs w-full p-5 shadow-2xl border border-sky-200 text-center">
       <div class="w-14 h-14 rounded-full bg-white p-0.5 shadow-md mx-auto mb-2">
-        <img data-logo alt="Dairy Logo" class="w-full h-full object-cover rounded-full">
+        <img data-logo src="logo.png" alt="Dairy Logo" class="w-full h-full object-cover rounded-full">
       </div>
       <h3 class="font-extrabold text-sm text-[#071e54]" id="profModalName">Agent Profile</h3>
       <p class="text-xs text-[#124ec9] font-bold mb-4" id="profModalLoginId">-</p>
@@ -323,9 +323,10 @@
   </script>
 
   <script>
-    const LOGO = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23071e54'/%3E%3Cstop offset='55%25' stop-color='%23124ec9'/%3E%3Cstop offset='100%25' stop-color='%2300b4ff'/%3E%3C/linearGradient%3E%3ClinearGradient id='g2' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%2322d3ee'/%3E%3Cstop offset='100%25' stop-color='%23124ec9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='60' cy='60' r='57' fill='%23ffffff' stroke='url(%23g1)' stroke-width='5'/%3E%3Cpath d='M12,74 Q36,60 60,72 T108,70 A48,48 0 0,1 12,74 Z' fill='url(%23g1)' opacity='0.14'/%3E%3Cpath d='M60,18 C60,18 35,47 35,68 A25,25 0 0,0 85,68 C85,47 60,18 60,18 Z' fill='url(%23g1)'/%3E%3Cpath d='M60,26 C60,26 42,50 42,67 A18,18 0 0,0 78,67 C78,50 60,26 60,26 Z' fill='%23ffffff'/%3E%3Cpath d='M44,68 Q52,61 60,68 T76,68 A16,16 0 0,1 44,68 Z' fill='url(%23g2)'/%3E%3Ccircle cx='53' cy='52' r='3.5' fill='%2300b4ff' opacity='0.7'/%3E%3Cpath d='M26,88 Q60,104 94,88' fill='none' stroke='%2300b4ff' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E";
+    const LOGO = "logo.png";
     document.querySelectorAll("img[data-logo]").forEach(i => i.src = LOGO);
 
+    const DEFAULT_BIZ_PHONE = "03215109766";
     const COL_PARTIES = "dairy_milk_parties", COL_COLLECTIONS = "dairy_milk_collections", COL_AGENTS = "dairy_milk_agents", COL_SETTINGS = "dairy_milk_settings";
     const $ = id => document.getElementById(id);
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -333,7 +334,8 @@
     const localDate = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 
     let FB = null, cloudLive = false, busy = false;
-    let dairyInfo = JSON.parse(localStorage.getItem('dairy_biz_info') || '{"bizName":"DAIRY MILK TRADERS","bizPhone":""}');
+    let dairyInfo = JSON.parse(localStorage.getItem('dairy_biz_info') || JSON.stringify({ bizName: "DAIRY MILK TRADERS", bizPhone: DEFAULT_BIZ_PHONE }));
+    if (!dairyInfo.bizPhone) dairyInfo.bizPhone = DEFAULT_BIZ_PHONE;
     let appFarmers = JSON.parse(localStorage.getItem('dairy_local_farmers') || '[]');
     let todayLogs = JSON.parse(localStorage.getItem('dairy_local_logs_' + localDate()) || '[]');
     let pendingEntryId = null, pendingSelect = null, lastEntry = null;
@@ -674,7 +676,7 @@
 
     function applyDairyInfo() {
       $('slipBizName').innerText = (dairyInfo.bizName || 'DAIRY MILK TRADERS').toUpperCase();
-      $('slipBizPhone').innerText = dairyInfo.bizPhone || '';
+      $('slipBizPhone').innerText = dairyInfo.bizPhone || DEFAULT_BIZ_PHONE;
       if (dairyInfo.bizName && dairyInfo.bizName !== 'My Dairy') {
         $('headerBizTitle').innerText = dairyInfo.bizName;
       }
@@ -695,7 +697,7 @@
         onSnapshot(doc(db, COL_SETTINGS, 'general'), snap => {
           if (snap.exists()) {
             const d = snap.data();
-            dairyInfo = { bizName: d.bizName || 'DAIRY MILK TRADERS', bizPhone: d.bizPhone || '' };
+            dairyInfo = { bizName: d.bizName || 'DAIRY MILK TRADERS', bizPhone: d.bizPhone || DEFAULT_BIZ_PHONE };
             localStorage.setItem('dairy_biz_info', JSON.stringify(dairyInfo));
             applyDairyInfo();
           }
@@ -1160,9 +1162,10 @@
 
     function buildSlipText(d) {
       const biz = dairyInfo.bizName || 'Dairy Milk Traders';
+      const bizPhone = dairyInfo.bizPhone || DEFAULT_BIZ_PHONE;
       let t = `*${biz} - Receipt #${String(d.id).slice(-6).toUpperCase()}*\n${d.date} ${d.time} (${d.shift})\nFarmer: ${d.farmerName}\nQty: ${d.qty} Ltr/Kg`;
       if(d.mode === '13TS') t += `\nFat: ${d.fat}%  LR: ${d.lr}\nTS: ${d.ts}%  13TS Vol: ${d.ts13Vol} Ltr`;
-      t += `\nAgent: ${d.agentName}`;
+      t += `\nAgent: ${d.agentName}\nContact: ${bizPhone}`;
       return t;
     }
 
