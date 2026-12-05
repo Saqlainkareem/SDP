@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+=<!DOCTYPE html>
 <html lang="en">
 <head><script src="ab-sync.js" data-pos="1"></script><script src="frame.js"></script><script type="module" src="firebase-core.js"></script>
     <meta charset="UTF-8">
@@ -1974,7 +1974,16 @@
             if (!grid) return;
             let filtered = activeCategory === "All" ? menuItems : menuItems.filter(i => i.category === activeCategory);
             if (posSearchQuery && posSearchQuery.length > 0) {
-                filtered = filtered.filter(item => item.name.toLowerCase().includes(posSearchQuery) || (item.barcode && String(item.barcode).includes(posSearchQuery)));
+                const q = posSearchQuery;
+                const rank = (item) => {
+                    const n = String(item.name || '').toLowerCase();
+                    if (n.startsWith(q)) return 0;                                   // naam isi letter se shuru
+                    if (n.split(/[\s&\/\-\(\)]+/).some(w => w.startsWith(q))) return 1; // koi lafz isi letter se shuru
+                    if (/^\d+$/.test(q) && item.barcode && String(item.barcode).includes(q)) return 2; // barcode
+                    return -1;
+                };
+                filtered = filtered.map(it => ({ it, r: rank(it) })).filter(x => x.r >= 0)
+                    .sort((a, b) => a.r - b.r || String(a.it.name).localeCompare(String(b.it.name))).map(x => x.it);
             }
             filtered = filtered.filter(item => (item.cooked - item.sold) > 0);
             const isDark = (systemTheme === 'dark');
