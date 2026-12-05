@@ -390,6 +390,14 @@
                     </div>
                 </div>
 
+                <!-- CUSTOM ITEM (naam + price likho, stock ke baghair bill mein add) -->
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 flex flex-col sm:flex-row gap-2 sm:items-center" id="custom-item-bar">
+                    <span class="text-[11px] font-extrabold text-amber-800 whitespace-nowrap"><i class="fa-solid fa-pen-to-square mr-1"></i> Custom Item</span>
+                    <input type="text" id="custom-item-name" placeholder="Item name (e.g. Cake, Biscuit)" class="flex-1 bg-white border border-amber-200 rounded-lg p-2 text-xs text-slate-800 focus:outline-none focus:border-amber-500" onkeydown="if(event.key==='Enter'){document.getElementById('custom-item-price').focus();}">
+                    <input type="number" id="custom-item-price" placeholder="Price Rs." min="1" class="w-full sm:w-28 bg-white border border-amber-200 rounded-lg p-2 text-xs text-slate-800 focus:outline-none focus:border-amber-500" onkeydown="if(event.key==='Enter'){addCustomItemToCart();}">
+                    <button type="button" onclick="addCustomItemToCart()" class="bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold px-4 py-2 rounded-lg shadow whitespace-nowrap"><i class="fa-solid fa-plus mr-1"></i> Add to Bill</button>
+                </div>
+
                 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4" id="pos-food-grid">
                 </div>
             </div>
@@ -1523,7 +1531,7 @@
         function buildOrderFromCart() {
             if (!activeCart.length) { alert(activeLanguage === 'ur' ? 'ٹوکری خالی ہے۔' : 'Basket is empty.'); return null; }
             const need = {};
-            activeCart.forEach(c => { const o = need[c.id] || (need[c.id] = { kg: 0, name: c.baseName || c.name }); o.kg += c.qty * (c.unitKg || 1); });
+            activeCart.forEach(c => { if (c.isCustom) return; const o = need[c.id] || (need[c.id] = { kg: 0, name: c.baseName || c.name }); o.kg += c.qty * (c.unitKg || 1); });
             for (const id in need) {
                 const src = menuItems.find(i => Number(i.id) === Number(id));
                 if (!src || need[id].kg > ((parseFloat(src.cooked) || 0) - (parseFloat(src.sold) || 0)) + 1e-9) { alert(`Not enough stock for ${need[id].name}.`); return null; }
@@ -1538,7 +1546,7 @@
                 customer: byId('cust-name-input').value.trim() || 'Walk-In Customer',
                 date: getShiftedBusinessDate(new Date()).dateStr,
                 orderType: type, paymentMethod: byId('payment-method-select').value,
-                items: activeCart.map(i => ({ id: i.id, name: i.name, price: parseFloat(i.price), qty: parseInt(i.qty), category: i.category, ...(i.unitKg ? { unit: i.unit, unitKg: i.unitKg } : {}) })),
+                items: activeCart.map(i => ({ id: i.id, name: i.name, price: parseFloat(i.price), qty: parseInt(i.qty), category: i.category, ...(i.isCustom ? { isCustom: true } : {}), ...(i.unitKg ? { unit: i.unit, unitKg: i.unitKg } : {}) })),
                 grossPrice: gross, discount, deliveryCharge: delivery,
                 netPayable: Math.max(0, gross - discount + delivery),
                 ownerPhone: getSettings().phone || byId('owner-phone-input').value,
@@ -1547,6 +1555,7 @@
         }
         function finalizeOrder(order) {
             order.items.forEach(ci => {
+                if (ci.isCustom) return;
                 const m = menuItems.find(i => Number(i.id) === Number(ci.id));
                 if (m) m.sold = Math.round(((parseFloat(m.sold) || 0) + ci.qty * (ci.unitKg || 1)) * 100) / 100;
             });
@@ -1884,8 +1893,29 @@
             renderCartUI();
         };
 
+        /* ---------- Custom item (no stock, any name/price) ---------- */
+        window.addCustomItemToCart = function () {
+            const nameEl = document.getElementById('custom-item-name'), priceEl = document.getElementById('custom-item-price');
+            const name = (nameEl.value || '').trim().replace(/[<>"']/g, '');
+            const price = parseFloat(priceEl.value);
+            if (!name) { alert(activeLanguage === 'ur' ? 'آئٹم کا نام لکھیں۔' : 'Please enter the item name.'); nameEl.focus(); return; }
+            if (!(price > 0)) { alert(activeLanguage === 'ur' ? 'درست قیمت لکھیں۔' : 'Please enter a valid price.'); priceEl.focus(); return; }
+            // unique negative numeric id per custom line, never clashes with menu ids
+            window.__customSeq = (window.__customSeq || 0) + 1;
+            const id = -(Date.now() % 1000000000) - window.__customSeq;
+            activeCart.push({ id, name, price, qty: 1, category: 'Custom', isCustom: true });
+            nameEl.value = ''; priceEl.value = '';
+            renderCartUI();
+            nameEl.focus();
+        };
+
         window.changeCartQty = function(itemId, amount, unit) {
             const itemInCart = activeCart.find(c => sameLine(c, itemId, unit));
+            if (itemInCart && itemInCart.isCustom) {
+                itemInCart.qty += amount;
+                if (itemInCart.qty <= 0) activeCart = activeCart.filter(c => c !== itemInCart);
+                renderCartUI(); return;
+            }
             const sourceItem = menuItems.find(i => Number(i.id) === Number(itemId));
             if (!itemInCart || !sourceItem) return;
             const remaining = (parseFloat(sourceItem.cooked) || 0) - (parseFloat(sourceItem.sold) || 0);
@@ -2083,6 +2113,7 @@
                     const targetOrder = orders[targetIdx];
                     if (targetOrder.items && Array.isArray(targetOrder.items)) {
                         targetOrder.items.forEach(cartItem => {
+                            if (cartItem.isCustom) return;
                             let match = (cartItem.id != null) ? menuItems.find(m => Number(m.id) === Number(cartItem.id)) : null;
                             if (!match) match = menuItems.find(m => m.name === cartItem.name);
                             if (match && match.weightBased && !cartItem.unitKg) match = null;
