@@ -393,7 +393,7 @@
                 <!-- CUSTOM ITEM (naam + price likho, stock ke baghair bill mein add) -->
                 <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 flex flex-col sm:flex-row gap-2 sm:items-center" id="custom-item-bar">
                     <span class="text-[11px] font-extrabold text-amber-800 whitespace-nowrap"><i class="fa-solid fa-pen-to-square mr-1"></i> Custom Item</span>
-                    <input type="text" id="custom-item-name" placeholder="Item name (e.g. Cake, Biscuit)" class="flex-1 bg-white border border-amber-200 rounded-lg p-2 text-xs text-slate-800 focus:outline-none focus:border-amber-500" onkeydown="if(event.key==='Enter'){document.getElementById('custom-item-price').focus();}">
+                    <input type="text" id="custom-item-name" placeholder="Item name (e.g. Cake, Biscuit)" class="flex-1 bg-white border border-amber-200 rounded-lg p-2 text-xs text-slate-800 focus:outline-none focus:border-amber-500" oninput="handlePOSSearch(this.value)" onkeydown="if(event.key==='Enter'){document.getElementById('custom-item-price').focus();}">
                     <input type="number" id="custom-item-price" placeholder="Price Rs." min="1" class="w-full sm:w-28 bg-white border border-amber-200 rounded-lg p-2 text-xs text-slate-800 focus:outline-none focus:border-amber-500" onkeydown="if(event.key==='Enter'){addCustomItemToCart();}">
                     <button type="button" onclick="addCustomItemToCart()" class="bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold px-4 py-2 rounded-lg shadow whitespace-nowrap"><i class="fa-solid fa-plus mr-1"></i> Add to Bill</button>
                 </div>
@@ -1905,6 +1905,8 @@
             const id = -(Date.now() % 1000000000) - window.__customSeq;
             activeCart.push({ id, name, price, qty: 1, category: 'Custom', isCustom: true });
             nameEl.value = ''; priceEl.value = '';
+            handlePOSSearch('');
+            const ps = document.getElementById('pos-search-input'); if (ps) ps.value = '';
             renderCartUI();
             nameEl.focus();
         };
