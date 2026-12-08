@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alpha Fast Food - Offline POS Management Console</title>
+    <title>Alpha Restaurant - Offline POS Management Console</title>
     <!-- Optional Online UI CDNs (Full offline CSS fallback included below) -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -82,7 +82,7 @@
         button { cursor: pointer; }
         input, select { font-family: inherit; }
 
-        /* Gold/Amber Fast-Food Brand Accent Overrides */
+        /* Gold/Amber Brand Accent Overrides */
         .bg-blue-50{background-color:#fbf5e6!important}.hover\:bg-blue-50:hover{background-color:#fbf5e6!important}
         .bg-blue-100{background-color:#f5e8c4!important}.text-blue-100{color:#f5e8c4!important}.border-blue-100{border-color:#f5e8c4!important}
         .border-blue-200{border-color:#ecd391!important}.bg-blue-500{background-color:#c4922a!important}.text-blue-500{color:#c4922a!important}.border-blue-500{border-color:#c4922a!important}
@@ -150,64 +150,39 @@
            LEFT-SIDE STYLISH HOVER SETTINGS DOCK (Shows on cursor near left edge)
            ========================================================================== */
         #left-hover-sensor {
-            position: fixed;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            width: 24px;
-            z-index: 9980;
-            background: transparent;
+            position: fixed; left: 0; top: 0; bottom: 0; width: 24px; z-index: 9980; background: transparent;
         }
         #left-settings-dock {
-            position: fixed;
-            left: 0;
-            top: 48%;
-            z-index: 9985;
+            position: fixed; left: 0; top: 48%; z-index: 9985;
             transform: translateY(-50%) translateX(-115%);
-            opacity: 0;
-            pointer-events: none;
+            opacity: 0; pointer-events: none;
             transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
         }
         #left-settings-dock.dock-visible {
             transform: translateY(-50%) translateX(0);
-            opacity: 1;
-            pointer-events: auto;
+            opacity: 1; pointer-events: auto;
         }
         .left-settings-btn {
-            display: flex;
-            align-items: center;
-            gap: 10px;
+            display: flex; align-items: center; gap: 10px;
             padding: 13px 18px 13px 14px;
             background: linear-gradient(135deg, #1e1307 0%, #5c3e10 55%, #b88626 100%);
             color: #ffffff;
-            border: 1.5px solid #e7c675;
-            border-left: none;
+            border: 1.5px solid #e7c675; border-left: none;
             border-radius: 0 18px 18px 0;
             box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), 0 0 18px rgba(212, 166, 60, 0.35);
-            font-weight: 800;
-            font-size: 13px;
-            letter-spacing: 0.4px;
-            cursor: pointer;
-            transition: all 0.25s ease;
+            font-weight: 800; font-size: 13px; letter-spacing: 0.4px;
+            cursor: pointer; transition: all 0.25s ease;
         }
         .left-settings-btn:hover {
             padding-right: 24px;
             box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45), 0 0 24px rgba(212, 166, 60, 0.55);
         }
         .left-settings-btn .gear-icon {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.16);
-            font-size: 15px;
-            transition: transform 0.5s ease;
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 30px; height: 30px; border-radius: 50%;
+            background: rgba(255, 255, 255, 0.16); font-size: 15px; transition: transform 0.5s ease;
         }
-        .left-settings-btn:hover .gear-icon {
-            transform: rotate(120deg);
-        }
+        .left-settings-btn:hover .gear-icon { transform: rotate(120deg); }
 
         /* Themes */
         body.theme-dark { background: #0f172a !important; color: #ffffff !important; }
@@ -228,7 +203,7 @@
 </head>
 <body id="main-body" class="bg-slate-100 text-slate-800 min-h-screen flex flex-col font-sans theme-transition">
 
-    <!-- TOP RED ALERT BAR: SHOWN WHENEVER NO FOLDER IS SELECTED OR NEEDS RECONNECTION -->
+    <!-- TOP RED ALERT BAR -->
     <div id="folder-alert-bar" class="no-print bg-red-600 text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 shadow-lg z-50 border-b-2 border-red-800">
         <div class="flex items-center gap-2.5 text-xs md:text-sm font-extrabold">
             <span class="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0 animate-pulse">
@@ -284,7 +259,6 @@
                 </div>
             </div>
 
-            <!-- Language Switcher -->
             <div class="flex items-center gap-1.5">
                 <span class="text-xs text-slate-500 font-bold uppercase"><i class="fa-solid fa-language mr-1 text-blue-700"></i> Language:</span>
                 <div class="bg-slate-100 p-1 rounded-lg border border-slate-200 flex gap-1">
@@ -313,14 +287,13 @@
         <!-- BRAND HEADER -->
         <header id="brand-header-card" class="app-card bg-white border-b-4 border-blue-700 rounded-2xl p-6 text-center shadow-md mb-6 relative">
             <img id="main-brand-logo" src="" alt="Logo" class="h-24 w-24 object-contain mx-auto rounded-full border-2 border-blue-500 shadow-sm select-none bg-amber-50">
-            <h1 id="header-title" class="text-3xl font-black text-blue-900 tracking-wide mt-2">ALPHA FAST FOOD</h1>
-            <p id="header-tagline" class="text-xs font-bold uppercase tracking-widest text-slate-400 mt-1">Fresh · Crispy · Fast Food</p>
+            <h1 id="header-title" class="text-3xl font-black text-blue-900 tracking-wide mt-2">ALPHA RESTAURANT</h1>
+            <p id="header-tagline" class="text-xs font-bold uppercase tracking-widest text-slate-400 mt-1">Good Food · Good Mood — Taste The Difference</p>
         </header>
 
         <!-- TOP STATS -->
         <section id="stats-section-row" class="app-card bg-white border border-slate-200 rounded-2xl p-5 mb-6 shadow-sm space-y-4">
             <div class="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-8 gap-4">
-                <!-- Open Cash Card -->
                 <div class="p-4 bg-yellow-50/50 rounded-xl border border-yellow-100 flex flex-col justify-between" ondblclick="enableOpenCashEdit()">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-lg bg-yellow-100 text-yellow-700 flex items-center justify-center text-lg flex-shrink-0"><i class="fa-solid fa-vault"></i></div>
@@ -333,7 +306,6 @@
                     </div>
                 </div>
 
-                <!-- Total Sales Card -->
                 <div class="p-4 bg-blue-50/50 rounded-xl border border-blue-100 flex flex-col justify-between">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center text-lg flex-shrink-0"><i class="fa-solid fa-sack-dollar"></i></div>
@@ -344,7 +316,6 @@
                     </div>
                 </div>
 
-                <!-- Cash Paid Card -->
                 <div class="p-4 bg-emerald-50/50 rounded-xl border border-emerald-100 flex flex-col justify-between">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg flex-shrink-0"><i class="fa-solid fa-money-bill-wave"></i></div>
@@ -355,7 +326,6 @@
                     </div>
                 </div>
 
-                <!-- Cash in Hand -->
                 <div class="p-4 bg-teal-50/50 rounded-xl border border-teal-100 flex flex-col justify-between">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-lg bg-teal-100 text-teal-700 flex items-center justify-center text-lg flex-shrink-0"><i class="fa-solid fa-wallet"></i></div>
@@ -366,7 +336,6 @@
                     </div>
                 </div>
 
-                <!-- Online Paid Card -->
                 <div class="p-4 bg-indigo-50/50 rounded-xl border border-indigo-100 flex flex-col justify-between">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-lg flex-shrink-0"><i class="fa-solid fa-credit-card"></i></div>
@@ -377,7 +346,6 @@
                     </div>
                 </div>
 
-                <!-- Bills Issued Card -->
                 <div class="p-4 bg-orange-50/50 rounded-xl border border-orange-100 flex flex-col justify-between">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-lg bg-orange-100 text-orange-700 flex items-center justify-center text-lg flex-shrink-0"><i class="fa-solid fa-file-invoice"></i></div>
@@ -388,7 +356,6 @@
                     </div>
                 </div>
 
-                <!-- Delivery Orders Card -->
                 <div class="p-4 bg-rose-50/50 rounded-xl border border-rose-100 flex flex-col justify-between">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center text-lg flex-shrink-0"><i class="fa-solid fa-motorcycle"></i></div>
@@ -400,7 +367,6 @@
                     </div>
                 </div>
 
-                <!-- Daily Sales Navigation Card -->
                 <div class="p-4 bg-amber-50/50 rounded-xl border border-amber-100 flex flex-col justify-between">
                     <div class="flex items-center gap-3 mb-2 cursor-pointer hover:opacity-80 transition-opacity" onclick="openReportForPeriod('day')">
                         <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-lg flex-shrink-0"><i class="fa-solid fa-calendar-day"></i></div>
@@ -411,12 +377,11 @@
                     </div>
                     <div class="flex items-center justify-between gap-1 mt-1 border-t border-amber-100/50 pt-2 no-print">
                         <button onclick="event.stopPropagation(); navigateDailyStats(-1)" class="w-5 h-5 rounded bg-amber-100 text-amber-700 hover:bg-amber-200 flex items-center justify-center text-[10px] transition-all"><i class="fa-solid fa-chevron-left"></i></button>
-                        <span id="stat-daily-sales-date" class="text-[9px] font-bold text-amber-900 font-mono">2026-12-07</span>
+                        <span id="stat-daily-sales-date" class="text-[9px] font-bold text-amber-900 font-mono">2026-12-08</span>
                         <button id="btn-daily-next" onclick="event.stopPropagation(); navigateDailyStats(1)" class="w-5 h-5 rounded bg-amber-100 text-amber-700 hover:bg-amber-200 flex items-center justify-center text-[10px] transition-all"><i class="fa-solid fa-chevron-right"></i></button>
                     </div>
                 </div>
 
-                <!-- Monthly Sales Navigation Card -->
                 <div class="p-4 bg-purple-50/50 rounded-xl border border-purple-100 flex flex-col justify-between">
                     <div class="flex items-center gap-3 mb-2 cursor-pointer hover:opacity-80 transition-opacity" onclick="openReportForPeriod('month')">
                         <div class="w-10 h-10 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center text-lg flex-shrink-0"><i class="fa-solid fa-calendar-days"></i></div>
@@ -470,7 +435,7 @@
                 <button onclick="scrollCarousel(-1)" class="w-9 h-9 rounded-full bg-slate-100 border border-slate-200 hover:bg-slate-200 flex items-center justify-center font-bold text-slate-700 transition-all"><i class="fa-solid fa-chevron-left"></i></button>
                 <div class="text-center space-y-1 select-none">
                     <h4 id="carousel-item-name" class="text-base font-extrabold text-blue-950">Loading...</h4>
-                    <p class="text-xs text-slate-400 font-bold uppercase" id="carousel-item-cat">Fast Food Menu</p>
+                    <p class="text-xs text-slate-400 font-bold uppercase" id="carousel-item-cat">Restaurant Menu</p>
                 </div>
                 <button onclick="scrollCarousel(1)" class="w-9 h-9 rounded-full bg-slate-100 border border-slate-200 hover:bg-slate-200 flex items-center justify-center font-bold text-slate-700 transition-all"><i class="fa-solid fa-chevron-right"></i></button>
             </div>
@@ -503,16 +468,16 @@
                     <!-- LIVE POS ITEM SEARCH BAR -->
                     <div class="relative w-full md:w-56">
                         <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
-                        <input type="text" id="pos-search-input" oninput="handlePOSSearch(this.value)" placeholder="Search item (Zinger, Pizza, Fries...)" class="w-full pl-8 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-800 focus:outline-none focus:border-blue-600">
+                        <input type="text" id="pos-search-input" oninput="handlePOSSearch(this.value)" placeholder="Search item (Zinger, Tikka, Roll...)" class="w-full pl-8 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-800 focus:outline-none focus:border-blue-600">
                     </div>
-
-                    <div class="flex flex-wrap gap-1.5 overflow-x-auto pb-1" id="pos-categories-tabs"></div>
                 </div>
+
+                <div class="flex flex-wrap gap-1.5 pb-1" id="pos-categories-tabs"></div>
 
                 <!-- CUSTOM ITEM QUICK ADD -->
                 <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 flex flex-col sm:flex-row gap-2 sm:items-center" id="custom-item-bar">
                     <span class="text-[11px] font-extrabold text-amber-800 whitespace-nowrap"><i class="fa-solid fa-pen-to-square mr-1"></i> Custom Item</span>
-                    <input type="text" id="custom-item-name" placeholder="Item name (e.g. Extra Cheese, Deal)" class="flex-1 bg-white border border-amber-200 rounded-lg p-2 text-xs text-slate-800 focus:outline-none focus:border-amber-500" oninput="handlePOSSearch(this.value)" onkeydown="if(event.key==='Enter'){document.getElementById('custom-item-price').focus();}">
+                    <input type="text" id="custom-item-name" placeholder="Item name (e.g. Cold Drink, Special Deal)" class="flex-1 bg-white border border-amber-200 rounded-lg p-2 text-xs text-slate-800 focus:outline-none focus:border-amber-500" oninput="handlePOSSearch(this.value)" onkeydown="if(event.key==='Enter'){document.getElementById('custom-item-price').focus();}">
                     <input type="number" id="custom-item-price" placeholder="Price" min="1" class="w-full sm:w-28 bg-white border border-amber-200 rounded-lg p-2 text-xs text-slate-800 focus:outline-none focus:border-amber-500" onkeydown="if(event.key==='Enter'){addCustomItemToCart();}">
                     <button type="button" onclick="addCustomItemToCart()" class="bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold px-4 py-2 rounded-lg shadow whitespace-nowrap"><i class="fa-solid fa-plus mr-1"></i> Add to Bill</button>
                 </div>
@@ -528,7 +493,7 @@
                         <button onclick="clearCart()" class="text-[10px] text-red-500 font-bold hover:underline" data-translate="clear_basket">Clear Basket</button>
                     </h3>
 
-                    <div class="divide-y divide-slate-100 max-h-44 overflow-y-auto pr-1 my-3 space-y-2.5" id="pos-cart-container">
+                    <div class="divide-y divide-slate-100 max-h-56 overflow-y-auto pr-1 my-3 space-y-2.5" id="pos-cart-container">
                         <p class="text-slate-400 text-center py-10 text-xs" data-translate="basket_empty">Basket is empty. Select items from menu.</p>
                     </div>
                 </div>
@@ -678,7 +643,7 @@
             </div>
 
             <div id="prep-panel-stocklist-container" class="space-y-3">
-                <div class="flex flex-wrap gap-1 border-b border-slate-100 pb-2 overflow-x-auto" id="prep-categories-tabs"></div>
+                <div class="flex flex-wrap gap-1 border-b border-slate-100 pb-2 overflow-x-auto max-h-24" id="prep-categories-tabs"></div>
                 <div id="prep-panel-stocklist" class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-h-72 overflow-y-auto pr-1 py-1"></div>
             </div>
 
@@ -686,7 +651,7 @@
                 <form id="new-item-form" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs" onsubmit="event.preventDefault();">
                     <div>
                         <label class="text-[10px] text-slate-400 font-bold uppercase tracking-wider block mb-1" data-translate="item_name_lbl">Item Name</label>
-                        <input type="text" id="new-item-name" required placeholder="e.g., Double Zinger Burger" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 focus:outline-none focus:border-blue-500 text-slate-800">
+                        <input type="text" id="new-item-name" required placeholder="e.g., Special Zinger Deal" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 focus:outline-none focus:border-blue-500 text-slate-800">
                     </div>
                     <div>
                         <label class="text-[10px] text-slate-400 font-bold uppercase tracking-wider block mb-1" data-translate="price_lbl">Price</label>
@@ -708,20 +673,35 @@
                         <label class="text-[10px] text-slate-400 font-bold uppercase tracking-wider block mb-1" data-translate="initial_cooked_lbl">Initial Stock</label>
                         <input type="number" id="new-item-cooked" value="50" step="any" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 focus:outline-none focus:border-blue-500 text-slate-800">
                     </div>
-                    
+
                     <div class="md:col-span-2 bg-amber-50 border border-amber-200 rounded-lg p-3 space-y-2">
+                        <label class="flex items-center gap-2 font-bold text-slate-700 text-xs cursor-pointer">
+                            <input type="checkbox" id="new-item-sized" onchange="toggleSizedNewItem()" class="w-4 h-4">
+                            Pizza / Multi-Size item (Small / Medium / Large prices)
+                        </label>
+                        <div id="new-item-size-box" class="hidden">
+                            <div class="grid grid-cols-3 gap-2">
+                                <div><label class="text-[10px] text-slate-500 font-bold uppercase block mb-1">Small (Optional)</label><input type="number" id="new-item-pS" placeholder="250" class="w-full bg-white border border-slate-200 rounded-lg p-2 focus:outline-none focus:border-blue-500 text-slate-800"></div>
+                                <div><label class="text-[10px] text-slate-500 font-bold uppercase block mb-1">Medium</label><input type="number" id="new-item-pM" placeholder="400" class="w-full bg-white border border-slate-200 rounded-lg p-2 focus:outline-none focus:border-blue-500 text-slate-800"></div>
+                                <div><label class="text-[10px] text-slate-500 font-bold uppercase block mb-1">Large</label><input type="number" id="new-item-pL" placeholder="600" class="w-full bg-white border border-slate-200 rounded-lg p-2 focus:outline-none focus:border-blue-500 text-slate-800"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="md:col-span-2 bg-slate-50 border border-slate-200 rounded-lg p-3 space-y-2">
                         <label class="flex items-center gap-2 font-bold text-slate-700 text-xs cursor-pointer">
                             <input type="checkbox" id="new-item-weighted" onchange="toggleWeightedNewItem()" class="w-4 h-4">
                             Sold by weight (1 KG / ½ KG / 1 Pao) — stock is counted in KG
                         </label>
                         <div id="new-item-weight-box" class="hidden">
                             <div class="grid grid-cols-3 gap-2">
-                                <div><label class="text-[10px] text-slate-500 font-bold uppercase block mb-1">1 KG Price</label><input type="number" id="new-item-p1000" placeholder="1600" class="w-full bg-white border border-slate-200 rounded-lg p-2 focus:outline-none focus:border-blue-500 text-slate-800"></div>
-                                <div><label class="text-[10px] text-slate-500 font-bold uppercase block mb-1">½ KG Price</label><input type="number" id="new-item-p500" placeholder="850" class="w-full bg-white border border-slate-200 rounded-lg p-2 focus:outline-none focus:border-blue-500 text-slate-800"></div>
-                                <div><label class="text-[10px] text-slate-500 font-bold uppercase block mb-1">1 Pao Price</label><input type="number" id="new-item-p250" placeholder="450" class="w-full bg-white border border-slate-200 rounded-lg p-2 focus:outline-none focus:border-blue-500 text-slate-800"></div>
+                                <div><label class="text-[10px] text-slate-500 font-bold uppercase block mb-1">1 KG Price</label><input type="number" id="new-item-p1000" placeholder="1400" class="w-full bg-white border border-slate-200 rounded-lg p-2 focus:outline-none focus:border-blue-500 text-slate-800"></div>
+                                <div><label class="text-[10px] text-slate-500 font-bold uppercase block mb-1">½ KG Price</label><input type="number" id="new-item-p500" placeholder="700" class="w-full bg-white border border-slate-200 rounded-lg p-2 focus:outline-none focus:border-blue-500 text-slate-800"></div>
+                                <div><label class="text-[10px] text-slate-500 font-bold uppercase block mb-1">1 Pao Price</label><input type="number" id="new-item-p250" placeholder="350" class="w-full bg-white border border-slate-200 rounded-lg p-2 focus:outline-none focus:border-blue-500 text-slate-800"></div>
                             </div>
                         </div>
                     </div>
+
                     <div class="md:col-span-2">
                         <label class="text-[10px] text-slate-500 font-bold uppercase tracking-wider block mb-1">
                             <i class="fa-solid fa-image text-blue-600 mr-1"></i> Item Image (Upload or enter Path/URL)
@@ -737,7 +717,7 @@
 
                     <div class="md:col-span-2">
                         <label class="text-[10px] text-slate-400 font-bold uppercase tracking-wider block mb-1">Deal Details / Sub-items (Optional)</label>
-                        <input type="text" id="new-item-desc" placeholder="e.g., 2 Zinger Burgers + 1 Large Fries + 1.5L Drink" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 focus:outline-none focus:border-blue-500 text-slate-800">
+                        <input type="text" id="new-item-desc" placeholder="e.g., Served with fries & coleslaw" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 focus:outline-none focus:border-blue-500 text-slate-800">
                     </div>
                     <div class="md:col-span-2 flex justify-end">
                         <button type="button" onclick="submitAddNewMenuItem()" class="bg-blue-700 hover:bg-blue-800 text-white font-bold py-2 px-5 rounded-lg" data-translate="add_item_btn">Add Item to Terminal</button>
@@ -755,7 +735,6 @@
     <!-- COMPREHENSIVE OFFLINE SETTINGS MODAL -->
     <div id="modal-settings" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 z-[9998] hidden no-print">
         <div class="bg-white border border-slate-200 rounded-2xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden modal-pop text-slate-800">
-            <!-- Header -->
             <div class="p-4 md:p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-blue-700 text-white flex items-center justify-center text-lg shadow">
@@ -763,13 +742,12 @@
                     </div>
                     <div>
                         <h3 class="text-base md:text-lg font-black text-slate-900">System Settings &amp; Offline Storage</h3>
-                        <p class="text-[11px] text-slate-500 font-semibold">Folder storage, shop name, logo, thermal printing, password &amp; preferences</p>
+                        <p class="text-[11px] text-slate-500 font-semibold">Folder storage, restaurant name, logo, thermal printing, password &amp; preferences</p>
                     </div>
                 </div>
                 <button onclick="closeSettingsModal()" class="w-8 h-8 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 flex items-center justify-center font-bold"><i class="fa-solid fa-xmark"></i></button>
             </div>
 
-            <!-- Tabs -->
             <div class="flex flex-wrap gap-1 px-4 pt-3 border-b border-slate-200 bg-white text-xs font-bold">
                 <button id="stab-folder" onclick="switchSettingsTab('folder')" class="px-3.5 py-2 rounded-t-lg border-b-2 border-blue-700 text-blue-700 bg-blue-50/50">📁 Folder &amp; Backup</button>
                 <button id="stab-brand" onclick="switchSettingsTab('brand')" class="px-3.5 py-2 rounded-t-lg text-slate-500 hover:text-blue-700">🍔 Shop &amp; Logo</button>
@@ -778,7 +756,6 @@
                 <button id="stab-display" onclick="switchSettingsTab('display')" class="px-3.5 py-2 rounded-t-lg text-slate-500 hover:text-blue-700">🎨 Display</button>
             </div>
 
-            <!-- Body -->
             <div class="p-5 overflow-y-auto space-y-5 flex-1 text-xs">
                 <!-- TAB 1: FOLDER & BACKUP -->
                 <div id="spanel-folder" class="space-y-4">
@@ -811,7 +788,7 @@
                         <div class="font-black text-slate-800">Files Stored in Selected Folder:</div>
                         <ul class="text-[11px] text-slate-600 space-y-1 list-disc pl-5 font-mono">
                             <li><b>pos_settings.json</b> — Shop Name, Logo, Phone, Print Settings, Password/PIN, Theme</li>
-                            <li><b>pos_menu.json</b> — Fast Food Menu, Prices, Stock, Barcodes, Images</li>
+                            <li><b>pos_menu.json</b> — Alpha Restaurant Menu, Prices, Stock, Barcodes, Images</li>
                             <li><b>pos_orders.json</b> — Saved Bills &amp; Invoices (deletions permanently remove from here)</li>
                             <li><b>pos_meta.json</b> — Opening Cash &amp; Catalog Metadata</li>
                         </ul>
@@ -837,12 +814,12 @@
                 <div id="spanel-brand" class="hidden space-y-4">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                         <div>
-                            <label class="text-[10px] text-slate-500 font-bold uppercase block mb-1">Shop / Fast Food Name</label>
-                            <input type="text" id="set-shop-name" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs font-bold text-slate-800 focus:outline-none focus:border-blue-600" placeholder="ALPHA FAST FOOD">
+                            <label class="text-[10px] text-slate-500 font-bold uppercase block mb-1">Restaurant / Shop Name</label>
+                            <input type="text" id="set-shop-name" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs font-bold text-slate-800 focus:outline-none focus:border-blue-600" placeholder="ALPHA RESTAURANT">
                         </div>
                         <div>
                             <label class="text-[10px] text-slate-500 font-bold uppercase block mb-1">Tagline / Subtitle</label>
-                            <input type="text" id="set-tagline" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs font-bold text-slate-800 focus:outline-none focus:border-blue-600" placeholder="Fresh · Crispy · Fast Food">
+                            <input type="text" id="set-tagline" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs font-bold text-slate-800 focus:outline-none focus:border-blue-600" placeholder="Good Food · Good Mood — Taste The Difference">
                         </div>
                         <div>
                             <label class="text-[10px] text-slate-500 font-bold uppercase block mb-1">Branch / Address</label>
@@ -861,9 +838,9 @@
                     <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex flex-col sm:flex-row items-center gap-4">
                         <img id="set-logo-preview" src="" alt="Logo Preview" class="w-20 h-20 rounded-full object-contain border-2 border-blue-500 bg-white flex-shrink-0">
                         <div class="space-y-2 flex-1 w-full">
-                            <div class="font-black text-slate-800">Shop Logo (Header &amp; Thermal Receipt)</div>
+                            <div class="font-black text-slate-800">Restaurant Logo (Header &amp; Thermal Receipt)</div>
                             <input type="file" id="set-logo-file" accept="image/*" onchange="handleSettingsLogoUpload(event)" class="text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-blue-100 file:text-blue-700 hover:file:bg-blue-200 cursor-pointer w-full">
-                            <button type="button" onclick="resetSettingsLogo()" class="text-[11px] text-red-600 font-bold hover:underline">Reset to Default Fast Food Logo</button>
+                            <button type="button" onclick="resetSettingsLogo()" class="text-[11px] text-red-600 font-bold hover:underline">Reset to Default Alpha Crown Logo</button>
                         </div>
                     </div>
                 </div>
@@ -893,7 +870,7 @@
                         </div>
                         <div>
                             <label class="text-[10px] text-slate-500 font-bold uppercase block mb-1">Receipt Footer Subtitle</label>
-                            <input type="text" id="set-footer-sub" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs font-bold text-slate-800" placeholder="Hot · Fresh · Fast Food">
+                            <input type="text" id="set-footer-sub" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs font-bold text-slate-800" placeholder="Eat · Enjoy · Repeat">
                         </div>
                         <div class="md:col-span-2">
                             <label class="text-[10px] text-slate-500 font-bold uppercase block mb-1">Bottom Credit / Note Line</label>
@@ -966,7 +943,6 @@
                 </div>
             </div>
 
-            <!-- Footer -->
             <div class="p-4 border-t border-slate-200 bg-slate-50 flex justify-end gap-2">
                 <button type="button" onclick="closeSettingsModal()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-5 py-2.5 rounded-lg text-xs">Cancel</button>
                 <button type="button" onclick="saveAllSettings()" class="bg-blue-700 hover:bg-blue-800 text-white font-extrabold px-6 py-2.5 rounded-lg text-xs shadow flex items-center gap-1.5">
@@ -976,14 +952,14 @@
         </div>
     </div>
 
-    <!-- LOCK CONSOLE OVERLAY (OFFLINE PASSWORD LOCK) -->
+    <!-- LOCK CONSOLE OVERLAY -->
     <div id="modal-lock-screen" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 z-[99999] hidden no-print">
         <div class="bg-white border-2 border-blue-700 rounded-2xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl modal-pop">
             <div class="w-16 h-16 mx-auto rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-2xl">
                 <i class="fa-solid fa-lock"></i>
             </div>
             <div>
-                <h3 id="lock-screen-title" class="text-lg font-black text-slate-900">ALPHA FAST FOOD LOCKED</h3>
+                <h3 id="lock-screen-title" class="text-lg font-black text-slate-900">ALPHA RESTAURANT LOCKED</h3>
                 <p class="text-xs text-slate-500 mt-1">Enter your Console Password to unlock.</p>
             </div>
             <input type="password" id="lock-screen-input" placeholder="Enter Password..." onkeydown="if(event.key==='Enter'){unlockSystemConsole();}" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-center text-sm font-bold text-slate-800 focus:outline-none focus:border-blue-700">
@@ -1044,8 +1020,8 @@
                 <div class="customer-receipt-block">
                     <div style="text-align: center; margin-bottom: 6px;">
                         <img id="slip-brand-logo" src="" alt="Logo" style="height: 48px; width: 48px; display: block; margin: 0 auto; object-fit: contain; border-radius: 9999px;">
-                        <h2 id="slip-shop-name" style="font-size: 14px; font-weight: 900; margin: 3px 0 0 0; text-transform: uppercase; letter-spacing: 0.5px;">ALPHA FAST FOOD</h2>
-                        <p id="slip-shop-tagline" style="font-size: 9px; font-weight: bold; margin: 0; text-transform: uppercase; letter-spacing: 0.5px;">Fresh · Crispy · Fast Food</p>
+                        <h2 id="slip-shop-name" style="font-size: 14px; font-weight: 900; margin: 3px 0 0 0; text-transform: uppercase; letter-spacing: 0.5px;">ALPHA RESTAURANT</h2>
+                        <p id="slip-shop-tagline" style="font-size: 9px; font-weight: bold; margin: 0; text-transform: uppercase; letter-spacing: 0.5px;">Good Food · Good Mood</p>
                         <p id="slip-shop-address" style="font-size: 8.5px; margin: 0; color: #000000;">Main Road Branch, Karachi</p>
                         <p style="font-size: 9px; font-weight: 900; margin: 0; color: #000000;" id="slip-owner-phone">Ph: 03000000000</p>
                         <div style="margin-top: 3px;">
@@ -1059,7 +1035,7 @@
                     <table class="receipt-table" style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; margin-top: 5px; margin-bottom: 5px;">
                         <tr>
                             <td style="width: 25%; text-align: left;">Inv No:</td>
-                            <td style="width: 75%; text-align: right; padding-right: 8mm;" id="slip-inv-no">AFF-1000</td>
+                            <td style="width: 75%; text-align: right; padding-right: 8mm;" id="slip-inv-no">ALR-1001</td>
                         </tr>
                         <tr>
                             <td style="width: 25%; text-align: left;">Date:</td>
@@ -1107,7 +1083,7 @@
 
                     <div style="text-align: center; border-top: 1px dashed #000000; padding-top: 4px; margin-top: 6px; margin-bottom: 10px;">
                         <p id="slip-footer-title" style="margin: 0; font-size: 9.5px; font-weight: 900; text-transform: uppercase;">Thank You for Your Order!</p>
-                        <p id="slip-footer-sub" style="margin: 1px 0 0 0; font-size: 8.5px;">Hot · Fresh · Fast Food</p>
+                        <p id="slip-footer-sub" style="margin: 1px 0 0 0; font-size: 8.5px;">Eat · Enjoy · Repeat</p>
                         <p id="slip-footer-credit" style="margin: 3px 0 0 0; font-size: 8px; border-top: 1px dotted #000000; padding-top: 2px;">Designed &amp; Developed by Scale Soft Group | 03162967150</p>
                     </div>
                 </div>
@@ -1198,32 +1174,31 @@
         <span id="sync-status-msg" class="font-bold text-[10.5px]">Folder Not Selected</span>
     </div>
 
-    <!-- PURE OFFLINE POS + COMPUTER FOLDER STORAGE ENGINE -->
+    <!-- PURE OFFLINE POS + ALPHA RESTAURANT MENU + COMPUTER FOLDER STORAGE ENGINE -->
     <script>
     (function () {
         'use strict';
 
         const DEFAULT_LOGO_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
             '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' +
-            '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#8a6418"/></linearGradient></defs>' +
-            '<circle cx="60" cy="60" r="56" fill="#fffbeb" stroke="url(#g)" stroke-width="6"/>' +
-            '<path d="M28 52c0-14 14-24 32-24s32 10 32 24H28z" fill="#d97706"/>' +
-            '<circle cx="46" cy="40" r="2.2" fill="#fef3c7"/><circle cx="60" cy="36" r="2.2" fill="#fef3c7"/><circle cx="74" cy="41" r="2.2" fill="#fef3c7"/>' +
-            '<rect x="24" y="56" width="72" height="8" rx="4" fill="#16a34a"/>' +
-            '<rect x="26" y="66" width="68" height="10" rx="5" fill="#78350f"/>' +
-            '<path d="M28 79h64v6c0 6-14 11-32 11s-32-5-32-11v-6z" fill="#d97706"/>' +
+            '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#facc15"/><stop offset="100%" stop-color="#8a6418"/></linearGradient></defs>' +
+            '<circle cx="60" cy="60" r="56" fill="#1e1307" stroke="url(#g)" stroke-width="6"/>' +
+            '<path d="M30 48 L38 26 L51 39 L60 22 L69 39 L82 26 L90 48 Z" fill="url(#g)"/>' +
+            '<rect x="30" y="50" width="60" height="6" rx="3" fill="#facc15"/>' +
+            '<text x="60" y="80" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="22" fill="#facc15">ALPHA</text>' +
+            '<text x="60" y="95" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="9" fill="#fef3c7">RESTAURANT</text>' +
             '</svg>'
         );
 
-        const LS_SETTINGS_KEY = 'alphaff_settings_v2';
-        const LS_MENU_KEY = 'alphaff_pos_menu_v2';
-        const LS_ORDERS_KEY = 'alphaff_pos_orders_v2';
-        const LS_META_KEY = 'alphaff_meta_v2';
-        const CATALOG_VERSION = 'ff_v2_offline';
+        const LS_SETTINGS_KEY = 'alpharest_settings_v1';
+        const LS_MENU_KEY = 'alpharest_pos_menu_v1';
+        const LS_ORDERS_KEY = 'alpharest_pos_orders_v1';
+        const LS_META_KEY = 'alpharest_meta_v1';
+        const CATALOG_VERSION = 'alpha_rest_menu_v1';
 
         const DEFAULT_SETTINGS = {
-            shopName: 'ALPHA FAST FOOD',
-            tagline: 'Fresh · Crispy · Fast Food',
+            shopName: 'ALPHA RESTAURANT',
+            tagline: 'Good Food · Good Mood — Taste The Difference',
             address: 'Main Road Branch, Karachi',
             phone: '03000000000',
             currency: 'Rs.',
@@ -1234,7 +1209,7 @@
             printKitchenTokens: true,
             autoPrint: false,
             footerTitle: 'Thank You for Your Order!',
-            footerSub: 'Hot · Fresh · Fast Food',
+            footerSub: 'Eat · Enjoy · Repeat',
             footerCredit: 'Designed & Developed by Scale Soft Group | 03162967150',
             pin: '7150',
             lockPassword: '7150',
@@ -1244,116 +1219,210 @@
             viewMode: 'computer'
         };
 
-        const FAST_FOOD_CATEGORIES = [
-            'Burgers',
-            'Pizza',
-            'Shawarma & Rolls',
-            'Broast & Fried',
-            'Fries & Sides',
-            'Sandwiches & Pasta',
-            'Deals & Combos',
-            'Drinks & Shakes',
+        const MENU_CATEGORIES = [
+            'Fast Food Section',
+            'Beef Burger',
+            'Chicken Burger',
+            'Sandwich',
+            'Broast',
+            'Pizza Classic',
+            'Pizza Prime Special',
+            'Extra Topping',
+            'BBQ',
+            'Boti',
+            'Kabab',
+            'Paratha & Sides',
+            'Roll',
+            'Starter & Soup',
+            'Chinese',
+            'Charga',
+            'Dessert',
             'Special Discount'
         ];
 
-        const DEFAULT_MENU_ITEMS = [
-            // Burgers
-            [1, 'Zinger Burger', 'Burgers', 420, '897001', 50, 'Crispy fried chicken fillet with lettuce & mayo'],
-            [2, 'Double Zinger Burger', 'Burgers', 680, '897002', 50, 'Double crispy fillets with double cheese'],
-            [3, 'Crispy Chicken Burger', 'Burgers', 350, '897003', 50, 'Classic crunchy chicken patty burger'],
-            [4, 'Beef Smash Burger', 'Burgers', 550, '897004', 50, 'Juicy smashed beef patty with cheddar cheese'],
-            [5, 'Double Beef Smash', 'Burgers', 780, '897005', 50, 'Double beef patties with caramelized onions'],
-            [6, 'Grilled Chicken Burger', 'Burgers', 450, '897006', 50, 'Char-grilled spicy chicken fillet'],
-            [7, 'Tower Zinger Burger', 'Burgers', 580, '897007', 50, 'Zinger fillet + hash brown + cheese slice'],
-            [8, 'Chicken Cheese Burger', 'Burgers', 380, '897008', 50, ''],
-            [9, 'Chapli Burger', 'Burgers', 320, '897009', 50, 'Desi spiced chapli patty burger'],
-            [10, 'Kids Mini Burger', 'Burgers', 240, '897010', 50, ''],
+        // Exact Alpha Restaurant Menu from uploaded menu card photos
+        const RAW_MENU = [
+            // 1. Fast Food Section
+            [101, 'Zinger Burger (Student)', 'Fast Food Section', 300, '898101', 100],
+            [102, 'Classic Zinger Burger', 'Fast Food Section', 480, '898102', 100],
+            [103, 'Zinger Cheese Burger', 'Fast Food Section', 540, '898103', 100],
+            [104, 'Alopino Zinger Burger', 'Fast Food Section', 540, '898104', 100],
+            [105, 'Alopino Zinger Cheese Burger', 'Fast Food Section', 590, '898105', 100],
+            [106, 'Zinger Strips', 'Fast Food Section', 399, '898106', 100],
 
-            // Pizza
-            [11, 'Chicken Tikka Pizza (S)', 'Pizza', 650, '897011', 40, '7 inch Small'],
-            [12, 'Chicken Tikka Pizza (M)', 'Pizza', 1150, '897012', 40, '10 inch Medium'],
-            [13, 'Chicken Tikka Pizza (L)', 'Pizza', 1650, '897013', 40, '13 inch Large'],
-            [14, 'Chicken Fajita Pizza (S)', 'Pizza', 650, '897014', 40, '7 inch Small'],
-            [15, 'Chicken Fajita Pizza (M)', 'Pizza', 1150, '897015', 40, '10 inch Medium'],
-            [16, 'Chicken Fajita Pizza (L)', 'Pizza', 1650, '897016', 40, '13 inch Large'],
-            [17, 'Malai Boti Pizza (M)', 'Pizza', 1250, '897017', 40, '10 inch Medium creamy malai boti'],
-            [18, 'Malai Boti Pizza (L)', 'Pizza', 1750, '897018', 40, '13 inch Large creamy malai boti'],
-            [19, 'Crown Crust Pizza (M)', 'Pizza', 1400, '897019', 40, 'Cheese & kebab stuffed crust'],
-            [20, 'Crown Crust Pizza (L)', 'Pizza', 1950, '897020', 40, 'Cheese & kebab stuffed crust'],
-            [21, 'Cheese Lover Pizza (M)', 'Pizza', 1100, '897021', 40, 'Extra mozzarella & cheddar'],
-            [22, 'Pepperoni Pizza (L)', 'Pizza', 1750, '897022', 40, 'Beef pepperoni & oregano'],
-            [23, 'Pizza Slice', 'Pizza', 250, '897023', 60, 'Single hot slice'],
+            // 2. Beef Burger Section
+            [111, 'Beef Burger', 'Beef Burger', 390, '898111', 100],
+            [112, 'Beef Cheese Burger', 'Beef Burger', 450, '898112', 100],
+            [113, 'Beef BBQ Burger', 'Beef Burger', 450, '898113', 100],
 
-            // Shawarma & Rolls
-            [24, 'Chicken Shawarma', 'Shawarma & Rolls', 250, '897024', 60, 'Pita bread with garlic sauce'],
-            [25, 'Zinger Shawarma', 'Shawarma & Rolls', 320, '897025', 60, 'Crispy zinger strips in pita'],
-            [26, 'Cheese Shawarma', 'Shawarma & Rolls', 300, '897026', 60, ''],
-            [27, 'Platter Shawarma', 'Shawarma & Rolls', 480, '897027', 40, 'Open platter with fries & 2 pita'],
-            [28, 'Chicken Paratha Roll', 'Shawarma & Rolls', 260, '897028', 60, ''],
-            [29, 'Zinger Paratha Roll', 'Shawarma & Rolls', 330, '897029', 60, ''],
-            [30, 'Malai Boti Roll', 'Shawarma & Rolls', 320, '897030', 60, ''],
-            [31, 'Behari Kabab Roll', 'Shawarma & Rolls', 290, '897031', 60, ''],
-            [32, 'Tortilla Chicken Wrap', 'Shawarma & Rolls', 380, '897032', 50, ''],
+            // 3. Chicken Burger Section
+            [121, 'Chicken Burger', 'Chicken Burger', 350, '898121', 100],
+            [122, 'Chicken Cheese Burger', 'Chicken Burger', 399, '898122', 100],
+            [123, 'Chicken BBQ Burger', 'Chicken Burger', 399, '898123', 100],
+            [124, 'Fajita Chicken Burger', 'Chicken Burger', 449, '898124', 100],
 
-            // Broast & Fried
-            [33, 'Quarter Broast (Chest/Leg)', 'Broast & Fried', 520, '897033', 50, 'Served with fries, bun & garlic sauce'],
-            [34, 'Half Broast (4 Pcs)', 'Broast & Fried', 980, '897034', 40, 'Served with fries, 2 buns & sauces'],
-            [35, 'Full Broast (8 Pcs)', 'Broast & Fried', 1850, '897035', 30, 'Family broast bucket with fries & buns'],
-            [36, 'Hot Wings (6 Pcs)', 'Broast & Fried', 380, '897036', 60, 'Crispy spicy chicken wings'],
-            [37, 'Hot Wings (12 Pcs)', 'Broast & Fried', 720, '897037', 50, ''],
-            [38, 'Chicken Nuggets (6 Pcs)', 'Broast & Fried', 350, '897038', 60, ''],
-            [39, 'Chicken Nuggets (12 Pcs)', 'Broast & Fried', 650, '897039', 50, ''],
-            [40, 'Chicken Strips / Tenders (5 Pcs)', 'Broast & Fried', 460, '897040', 50, 'With honey mustard dip'],
-            [41, 'Fried Drumstick (2 Pcs)', 'Broast & Fried', 340, '897041', 50, ''],
+            // 4. Sandwich Section
+            [131, 'Chicken Sandwich', 'Sandwich', 320, '898131', 100],
+            [132, 'Club Sandwich', 'Sandwich', 390, '898132', 100],
+            [133, 'BBQ Sandwich', 'Sandwich', 380, '898133', 100],
+            [134, 'BBQ Club Sandwich', 'Sandwich', 440, '898134', 100],
+            [135, 'Malai Boti Sandwich', 'Sandwich', 399, '898135', 100],
+            [136, 'Malai Boti Club Sandwich', 'Sandwich', 449, '898136', 100],
+            [137, 'Beef Boti Sandwich', 'Sandwich', 599, '898137', 100],
+            [138, 'Crispy Sandwich', 'Sandwich', 430, '898138', 100],
+            [139, 'Crispy Club Sandwich', 'Sandwich', 480, '898139', 100],
 
-            // Fries & Sides
-            [42, 'Plain Fries (Regular)', 'Fries & Sides', 180, '897042', 80, ''],
-            [43, 'Plain Fries (Large)', 'Fries & Sides', 280, '897043', 80, ''],
-            [44, 'Masala Fries', 'Fries & Sides', 220, '897044', 80, ''],
-            [45, 'Mayo Garlic Fries', 'Fries & Sides', 280, '897045', 80, ''],
-            [46, 'Loaded Cheese Fries', 'Fries & Sides', 420, '897046', 60, 'Melted cheddar, jalapeno & olives'],
-            [47, 'Chicken Loaded Fries', 'Fries & Sides', 520, '897047', 60, 'Crispy chicken chunks + cheese sauce'],
-            [48, 'Garlic Bread (4 Pcs)', 'Fries & Sides', 260, '897048', 50, ''],
-            [49, 'Coleslaw Cup', 'Fries & Sides', 100, '897049', 80, ''],
-            [50, 'Extra Garlic Mayo Dip', 'Fries & Sides', 60, '897050', 100, ''],
+            // 5. Broast Section
+            [141, 'Quarter Broast Leg', 'Broast', 440, '898141', 100],
+            [142, 'Quarter Chest Broast', 'Broast', 490, '898142', 100],
+            [143, 'Masala Broast', 'Broast', 549, '898143', 100],
+            [144, 'Mayo Broast', 'Broast', 549, '898144', 100],
 
-            // Sandwiches & Pasta
-            [51, 'Club Sandwich', 'Sandwiches & Pasta', 420, '897051', 50, '3-layer chicken, egg, cheese & fries'],
-            [52, 'Zinger Club Sandwich', 'Sandwiches & Pasta', 480, '897052', 50, ''],
-            [53, 'Grilled Chicken Sandwich', 'Sandwiches & Pasta', 380, '897053', 50, ''],
-            [54, 'Creamy Alfredo Pasta', 'Sandwiches & Pasta', 650, '897054', 40, 'Fettuccine with grilled chicken & parmesan'],
-            [55, 'Cheesy Chicken Macaroni', 'Sandwiches & Pasta', 550, '897055', 40, ''],
-            [56, 'Chicken Lasagna', 'Sandwiches & Pasta', 720, '897056', 35, 'Oven baked layered lasagna'],
+            // 6. Pizza Classic Section (Small 250 [Only Tikka, Fajita, Malai Boti], Medium 400, Large 600)
+            [151, 'Chicken Tikka Pizza', 'Pizza Classic', 600, '898151', 80, 'Small 250 / Med 400 / Large 600', { S: 250, M: 400, L: 600 }],
+            [152, 'Chicken BBQ Pizza', 'Pizza Classic', 600, '898152', 80, 'Medium 400 / Large 600', { M: 400, L: 600 }],
+            [153, 'Chicken Fajita Spicy Pizza', 'Pizza Classic', 600, '898153', 80, 'Small 250 / Med 400 / Large 600', { S: 250, M: 400, L: 600 }],
+            [154, 'Chicken Chargah Spicy Pizza', 'Pizza Classic', 600, '898154', 80, 'Medium 400 / Large 600', { M: 400, L: 600 }],
+            [155, 'Chicken Sicilian Spicy Pizza', 'Pizza Classic', 600, '898155', 80, 'Medium 400 / Large 600', { M: 400, L: 600 }],
+            [156, 'Chicken Malai Boti Pizza', 'Pizza Classic', 600, '898156', 80, 'Small 250 / Med 400 / Large 600', { S: 250, M: 400, L: 600 }],
+            [157, 'Chicken Afghani Pizza', 'Pizza Classic', 600, '898157', 80, 'Medium 400 / Large 600', { M: 400, L: 600 }],
+            [158, 'Chicken Combo Pizza', 'Pizza Classic', 600, '898158', 80, 'Medium 400 / Large 600', { M: 400, L: 600 }],
+            [159, 'Chicken Arabic Green Pizza', 'Pizza Classic', 600, '898159', 80, 'Medium 400 / Large 600', { M: 400, L: 600 }],
+            [160, 'Chicken Tandoori Pizza', 'Pizza Classic', 600, '898160', 80, 'Medium 400 / Large 600', { M: 400, L: 600 }],
+            [161, 'Chicken Behari Pizza', 'Pizza Classic', 600, '898161', 80, 'Medium 400 / Large 600', { M: 400, L: 600 }],
+            [162, 'Chicken Shawarma Pizza', 'Pizza Classic', 600, '898162', 80, 'Medium 400 / Large 600', { M: 400, L: 600 }],
+            [163, 'Veggie Lover Pizza', 'Pizza Classic', 600, '898163', 80, 'Medium 400 / Large 600', { M: 400, L: 600 }],
 
-            // Deals & Combos
-            [57, 'Student Deal 1', 'Deals & Combos', 580, '897057', 50, '1 Zinger Burger + Reg Fries + 345ml Drink'],
-            [58, 'Crispy Roll Deal', 'Deals & Combos', 480, '897058', 50, '1 Zinger Paratha Roll + Reg Fries + 345ml Drink'],
-            [59, 'Duo Zinger Deal', 'Deals & Combos', 1120, '897059', 40, '2 Zinger Burgers + Large Fries + 1 Ltr Drink'],
-            [60, 'Pizza Combo Deal', 'Deals & Combos', 1550, '897060', 35, '1 Medium Pizza + 6 Hot Wings + 1.5 Ltr Drink'],
-            [61, 'Family Feast Box', 'Deals & Combos', 2850, '897061', 30, '1 Large Pizza + 2 Zinger Burgers + Large Fries + 1.5L Drink'],
+            // 7. Pizza Prime Special Flavours (Small 400, Medium 600, Large 900)
+            [171, 'Special Fajita Pizza', 'Pizza Prime Special', 900, '898171', 80, 'Small 400 / Med 600 / Large 900', { S: 400, M: 600, L: 900 }],
+            [172, 'Special Afghani Feast Pizza', 'Pizza Prime Special', 900, '898172', 80, 'Small 400 / Med 600 / Large 900', { S: 400, M: 600, L: 900 }],
+            [173, 'Chicken Supreme Pizza', 'Pizza Prime Special', 900, '898173', 80, 'Small 400 / Med 600 / Large 900', { S: 400, M: 600, L: 900 }],
+            [174, 'Pepperoni Hot & Spicy Pizza', 'Pizza Prime Special', 900, '898174', 80, 'Small 400 / Med 600 / Large 900', { S: 400, M: 600, L: 900 }],
+            [175, 'Cheesy Margretta Pizza', 'Pizza Prime Special', 900, '898175', 80, 'Small 400 / Med 600 / Large 900', { S: 400, M: 600, L: 900 }],
 
-            // Drinks & Shakes
-            [62, 'Cold Drink (345ml)', 'Drinks & Shakes', 110, '897062', 120, ''],
-            [63, 'Cold Drink (1 Ltr)', 'Drinks & Shakes', 180, '897063', 80, ''],
-            [64, 'Cold Drink (1.5 Ltr)', 'Drinks & Shakes', 240, '897064', 80, ''],
-            [65, 'Cold Drink (Jumbo)', 'Drinks & Shakes', 310, '897065', 60, ''],
-            [66, 'Mineral Water (500ml)', 'Drinks & Shakes', 60, '897066', 120, ''],
-            [67, 'Mineral Water (1.5 Ltr)', 'Drinks & Shakes', 110, '897067', 80, ''],
-            [68, 'Mint Margarita', 'Drinks & Shakes', 220, '897068', 60, ''],
-            [69, 'Oreo Shake', 'Drinks & Shakes', 320, '897069', 50, ''],
-            [70, 'Chocolate Shake', 'Drinks & Shakes', 300, '897070', 50, ''],
-            [71, 'Strawberry Shake', 'Drinks & Shakes', 280, '897071', 50, ''],
-            [72, 'Cold Coffee', 'Drinks & Shakes', 280, '897072', 50, ''],
+            // 8. Extra Topping
+            [181, 'Extra Topping Meat', 'Extra Topping', 200, '898181', 200],
+            [182, 'Extra Topping Cheese', 'Extra Topping', 200, '898182', 200],
 
-            // Special Discount
-            [73, 'Staff / Special Discount (-50)', 'Special Discount', -50, '897073', 999, 'Flat Rs. 50 off']
-        ].map(([id, name, category, price, barcode, cooked, description]) => ({
-            id, name, category, price, cooked: cooked || 50, sold: 0, barcode, image: '', description: description || ''
+            // 9. BBQ Section
+            [191, 'Tikka Leg', 'BBQ', 390, '898191', 100],
+            [192, 'Tikka Chest', 'BBQ', 430, '898192', 100],
+            [193, 'Malai Tikka Leg', 'BBQ', 440, '898193', 100],
+            [194, 'Malai Tikka Chest', 'BBQ', 480, '898194', 100],
+            [195, 'Bihari Tikka Leg', 'BBQ', 440, '898195', 100],
+            [196, 'Bihari Tikka Chest', 'BBQ', 480, '898196', 100],
+
+            // 10. Boti Section
+            [201, 'Chicken Boti', 'Boti', 440, '898201', 100],
+            [202, 'Chicken Bihari Boti', 'Boti', 460, '898202', 100],
+            [203, 'Chicken Malai Boti', 'Boti', 499, '898203', 100],
+            [204, 'Chicken Cheese Boti', 'Boti', 540, '898204', 100],
+            [205, 'Beef Boti', 'Boti', 550, '898205', 100],
+            [206, 'Beef Bihari Boti', 'Boti', 560, '898206', 100],
+
+            // 11. Kabab Section
+            [211, 'Beef Seekh Kabab', 'Kabab', 399, '898211', 100],
+            [212, 'Beef Gola Kabab', 'Kabab', 399, '898212', 100],
+            [213, 'Beef Dhaga Kabab', 'Kabab', 399, '898213', 100],
+            [214, 'Rashmi Kabab', 'Kabab', 399, '898214', 100],
+            [215, 'Makhni Kabab Fry', 'Kabab', 550, '898215', 100],
+
+            // 12. Paratha Section
+            [221, 'Small Paratha', 'Paratha & Sides', 60, '898221', 200],
+            [222, 'Large 4 Pcs Paratha', 'Paratha & Sides', 120, '898222', 200],
+            [223, 'Chapati', 'Paratha & Sides', 20, '898223', 300],
+            [224, 'Salad', 'Paratha & Sides', 100, '898224', 100],
+            [225, 'Raita', 'Paratha & Sides', 60, '898225', 150],
+            [226, 'Mayo Dip', 'Paratha & Sides', 70, '898226', 150],
+            [227, 'Extra Bun', 'Paratha & Sides', 60, '898227', 150],
+
+            // 13. Roll Section
+            [231, 'Chicken Chatni Roll', 'Roll', 210, '898231', 100],
+            [232, 'Chicken Mayo Garlic Roll', 'Roll', 240, '898232', 100],
+            [233, 'Chicken Bihari Roll', 'Roll', 230, '898233', 100],
+            [234, 'Chatpata Roll', 'Roll', 230, '898234', 100],
+            [235, 'Chicken Cheese Roll', 'Roll', 270, '898235', 100],
+            [236, 'Malai Chatni Roll', 'Roll', 230, '898236', 100],
+            [237, 'Malai Mayo Roll', 'Roll', 270, '898237', 100],
+            [238, 'Malai Bihari Roll', 'Roll', 270, '898238', 100],
+            [239, 'Malai Chatpata Roll', 'Roll', 270, '898239', 100],
+            [240, 'Malai Cheese Roll', 'Roll', 299, '898240', 100],
+            [241, 'Beef Boti Roll', 'Roll', 250, '898241', 100],
+            [242, 'Beef Boti Mayo Roll', 'Roll', 290, '898242', 100],
+            [243, 'Beef Bihari Roll', 'Roll', 290, '898243', 100],
+            [244, 'Beef Chatpata Roll', 'Roll', 290, '898244', 100],
+            [245, 'Beef Cheese Roll', 'Roll', 330, '898245', 100],
+            [246, 'Beef Kabab Chatni Roll', 'Roll', 210, '898246', 100],
+            [247, 'Beef Kabab Mayo Roll', 'Roll', 240, '898247', 100],
+            [248, 'Beef Kabab Bihari Roll', 'Roll', 240, '898248', 100],
+            [249, 'Beef Kabab Chatpata Roll', 'Roll', 240, '898249', 100],
+            [250, 'Beef Kabab Cheese Roll', 'Roll', 270, '898250', 100],
+            [251, 'Rashmi Kabab Chatni Roll', 'Roll', 200, '898251', 100],
+            [252, 'Rashmi Kabab Mayo Roll', 'Roll', 230, '898252', 100],
+            [253, 'Rashmi Kabab Bihari Roll', 'Roll', 230, '898253', 100],
+            [254, 'Rashmi Kabab Chatpata Roll', 'Roll', 230, '898254', 100],
+            [255, 'Rashmi Kabab Cheese Roll', 'Roll', 260, '898255', 100],
+
+            // 14. Starter Section
+            [261, 'Dynamite Chicken', 'Starter & Soup', 500, '898261', 80],
+            [262, 'Chicken Crispy Ginger', 'Starter & Soup', 550, '898262', 80],
+            [263, 'Dragon Chicken', 'Starter & Soup', 550, '898263', 80],
+            [264, 'Chicken Corn Soup', 'Starter & Soup', 150, '898264', 100],
+            [265, 'Chicken Vegetable Soup', 'Starter & Soup', 200, '898265', 100],
+            [266, 'Hot & Sour Soup', 'Starter & Soup', 200, '898266', 100],
+            [267, 'Thai Soup', 'Starter & Soup', 250, '898267', 100],
+
+            // 15. Chinese Section
+            [271, 'Chicken Chowmein', 'Chinese', 600, '898271', 80],
+            [272, 'Vegetable Chowmein Chicken', 'Chinese', 549, '898272', 80],
+            [273, 'White Sauce Chowmein', 'Chinese', 750, '898273', 80],
+            [274, 'Chicken Fried Rice', 'Chinese', 450, '898274', 80],
+            [275, 'Vegetable Fried Rice', 'Chinese', 400, '898275', 80],
+            [276, 'Egg Fried Rice', 'Chinese', 400, '898276', 80],
+            [277, 'Garlic Rice', 'Chinese', 450, '898277', 80],
+            [278, 'Chicken Shashlik with Rice', 'Chinese', 699, '898278', 80],
+            [279, 'Manchurian with Rice', 'Chinese', 699, '898279', 80],
+            [280, 'Chicken Jalfrezi with Rice', 'Chinese', 699, '898280', 80],
+            [281, 'Chicken Chilli with Rice', 'Chinese', 699, '898281', 80],
+            [282, 'Chicken Dry Chilli with Rice', 'Chinese', 750, '898282', 80],
+            [283, 'Singaporean Rice', 'Chinese', 699, '898283', 80],
+
+            // 16. Charga Section
+            [291, 'Half Charga', 'Charga', 1000, '898291', 50],
+            [292, 'Full Charga', 'Charga', 2000, '898292', 40],
+            [293, 'Charga Mandi Half', 'Charga', 1500, '898293', 40],
+            [294, 'Charga Mandi Full', 'Charga', 2800, '898294', 30],
+
+            // 17. Dessert Section
+            [301, 'Three Milk Cake (250gm)', 'Dessert', 350, '898301', 60],
+            [302, 'Rasmalai (2 Pcs)', 'Dessert', 250, '898302', 60],
+            [303, 'Rabri (250gm)', 'Dessert', 250, '898303', 60],
+            [304, 'Dhood Dulari (250gm)', 'Dessert', 350, '898304', 60],
+            [305, 'Kheer (250gm)', 'Dessert', 300, '898305', 60],
+            [306, 'Cup Cake', 'Dessert', 100, '898306', 80],
+            [307, 'Hot Gulab Jaman (250gm)', 'Dessert', 350, '898307', 60],
+            [308, 'Gajar ka Halwa (250gm)', 'Dessert', 350, '898308', 60],
+
+            // 18. Special Discount
+            [399, 'Special Discount (-50)', 'Special Discount', -50, '898399', 999, 'Flat Rs. 50 off']
+        ];
+
+        const DEFAULT_MENU_ITEMS = RAW_MENU.map(([id, name, category, price, barcode, cooked, description, sizePrices]) => ({
+            id,
+            name,
+            category,
+            price,
+            cooked: cooked || 50,
+            sold: 0,
+            barcode,
+            image: '',
+            description: description || '',
+            ...(sizePrices ? { sizeBased: true, sizePrices } : {})
         }));
 
         const translations = {
             en: {
-                title: 'ALPHA FAST FOOD', screen: 'Screen:', themes: 'Themes:', white: 'White', dark: 'Dark', design: 'Design',
+                title: 'ALPHA RESTAURANT', screen: 'Screen:', themes: 'Themes:', white: 'White', dark: 'Dark', design: 'Design',
                 open_cash: 'Opening Cash', total_sales: 'Total Sales', cash_paid: 'Cash Paid', cash_in_hand: 'Cash in Hand',
                 online_paid: 'Online Paid', bills_issued: 'Bills Issued', registered_items: 'Total Registered Items:',
                 cooked_portions: 'Daily Ready Stock:', sold_portions: 'Daily Sold Pieces:', total_discounts: 'Total Discounts:',
@@ -1381,10 +1450,10 @@
                 no_saman_found: 'No items sold on this date.', settings_btn: 'SETTINGS'
             },
             ur: {
-                title: 'الفا فاسٹ فوڈ', screen: 'اسکرین:', themes: 'تھیمز:', white: 'سفید', dark: 'ڈارک', design: 'ڈیزائن',
+                title: 'الفا ریسٹورنٹ', screen: 'اسکرین:', themes: 'تھیمز:', white: 'سفید', dark: 'ڈارک', design: 'ڈیزائن',
                 open_cash: 'اوپن کیش', total_sales: 'کل فروخت', cash_paid: 'کیش ادائیگی', cash_in_hand: 'کل کیش (دراز)',
                 online_paid: 'آن لائن ادائیگی', bills_issued: 'کل بلز', registered_items: 'کل رجسٹرڈ اشیاء:',
-                cooked_portions: "روزانہ تیار اسٹاک:", sold_portions: 'روزانہ فروخت پیس:', total_discounts: 'کل ڈسکاؤنٹ:',
+                cooked_portions: 'روزانہ تیار اسٹاک:', sold_portions: 'روزانہ فروخت پیس:', total_discounts: 'کل ڈسکاؤنٹ:',
                 total_delivery_charges: 'کل ڈیلیوری چارجز:', low_stock_alert: 'کم اسٹاک والی اشیاء:',
                 stock_carousel: 'باقی اسٹاک کیروسل', servings_left: 'باقی پیس', plates_sold: 'فروخت شدہ',
                 pos_terminal: 'پی او ایس بلنگ کاؤنٹر', manage_cooked: 'کچن اسٹاک مینج کریں',
@@ -1482,13 +1551,12 @@
 
         /* ==========================================================================
            INDEXEDDB + FILE SYSTEM ACCESS API (COMPUTER FOLDER STORAGE ENGINE)
-           Guaranteed serialized writes so deletions & fetches never make mistakes
            ========================================================================== */
         const IDB_NAME = 'AlphaPOS_FolderDB';
         const IDB_STORE = 'handles';
         const IDB_KEY = 'storageFolderHandle';
         let activeDirHandle = null;
-        let folderStatus = 'unselected'; // 'unselected' | 'prompt' | 'connected'
+        let folderStatus = 'unselected';
         let writeChain = Promise.resolve();
         let lastSyncStr = '';
 
@@ -1603,9 +1671,6 @@
             if (mRes.exists && mRes.data && Array.isArray(mRes.data.items) && mRes.data.version === CATALOG_VERSION) {
                 menuItems = mRes.data.items;
                 saveMenuLocal();
-            } else if (mRes.exists && Array.isArray(mRes.data)) {
-                menuItems = mRes.data;
-                saveMenuLocal();
             } else {
                 await writeJsonToFolder('pos_menu.json', { version: CATALOG_VERSION, items: menuItems });
             }
@@ -1653,7 +1718,7 @@
                 return;
             }
             try {
-                const handle = await window.showDirectoryPicker({ id: 'alpha_fastfood_pos_data', mode: 'readwrite' });
+                const handle = await window.showDirectoryPicker({ id: 'alpha_restaurant_pos_data', mode: 'readwrite' });
                 const perm = await handle.requestPermission({ mode: 'readwrite' });
                 if (perm !== 'granted') {
                     alert('Folder write permission was not granted.');
@@ -1852,7 +1917,6 @@
                 }
             });
 
-            // Touch fallback: tapping left 24px edge opens/shows the dock
             sensor.addEventListener('touchstart', (e) => {
                 e.preventDefault();
                 showDock();
@@ -1861,7 +1925,7 @@
         })();
 
         /* ==========================================================================
-           SETTINGS MODAL & APPLYING ALL SETTINGS (PERSISTS ACROSS RELOADS)
+           SETTINGS MODAL & APPLYING ALL SETTINGS
            ========================================================================== */
         let pendingLogoUpload = null;
 
@@ -1889,7 +1953,7 @@
         };
 
         function populateSettingsForm() {
-            byId('set-shop-name').value = settings.shopName || 'ALPHA FAST FOOD';
+            byId('set-shop-name').value = settings.shopName || 'ALPHA RESTAURANT';
             byId('set-tagline').value = settings.tagline || '';
             byId('set-address').value = settings.address || '';
             byId('set-phone').value = settings.phone || '';
@@ -1951,7 +2015,7 @@
         };
 
         window.saveAllSettings = function () {
-            settings.shopName = byId('set-shop-name').value.trim() || 'ALPHA FAST FOOD';
+            settings.shopName = byId('set-shop-name').value.trim() || 'ALPHA RESTAURANT';
             settings.tagline = byId('set-tagline').value.trim();
             settings.address = byId('set-address').value.trim();
             settings.phone = byId('set-phone').value.trim() || '03000000000';
@@ -2002,7 +2066,6 @@
             const ownerPhoneInp = byId('owner-phone-input');
             if (ownerPhoneInp) ownerPhoneInp.value = settings.phone || '03000000000';
 
-            // Apply receipt print CSS variables
             const rootStyle = document.documentElement.style;
             const is58 = settings.paperWidth === '58mm';
             rootStyle.setProperty('--page-size', is58 ? '58mm' : '80mm');
@@ -2024,7 +2087,6 @@
             setViewMode(settings.viewMode || 'computer', true);
         }
 
-        /* Manual Export / Import Backup */
         window.exportFullBackupFile = function () {
             const payload = {
                 exportedAt: new Date().toISOString(),
@@ -2072,7 +2134,7 @@
         };
 
         /* ==========================================================================
-           LOCK CONSOLE (OFFLINE PASSWORD)
+           LOCK CONSOLE
            ========================================================================== */
         window.lockSystemConsole = function () {
             byId('lock-screen-input').value = '';
@@ -2092,8 +2154,9 @@
         };
 
         /* ==========================================================================
-           WEIGHT-BASED ITEMS SUPPORT
+           SIZE-BASED PIZZA (S / M / L) & WEIGHT-BASED ITEMS SUPPORT
            ========================================================================== */
+        const SIZE_LABELS = { S: 'Small', M: 'Medium', L: 'Large' };
         const WUNITS = {
             '1kg':  { kg: 1,    key: 'p1000', short: '1 KG',  label: '1 KG' },
             '500g': { kg: 0.5,  key: 'p500',  short: '½ KG',  label: '½ KG' },
@@ -2104,6 +2167,34 @@
             return activeCart.filter(c => Number(c.id) === Number(itemId)).reduce((t, c) => t + c.qty * (c.unitKg || 1), 0);
         }
         function sameLine(c, id, unit) { return Number(c.id) === Number(id) && String(c.unit || '') === String(unit || ''); }
+
+        function sizeChips(item) {
+            const sp = item.sizePrices || {};
+            const keys = ['S', 'M', 'L'].filter(k => sp[k] != null && sp[k] > 0);
+            const cols = keys.length === 2 ? 'grid-cols-2' : 'grid-cols-3';
+            return `<div class="grid ${cols} gap-1.5 mt-3">` + keys.map(k =>
+                `<button type="button" onclick="event.stopPropagation();addFoodToCart(${item.id},'${k}')" class="py-1.5 px-1 rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-700 hover:text-white text-blue-800 text-[10px] font-extrabold leading-tight transition-all"><span class="block">${SIZE_LABELS[k]}</span><span class="block text-[11px]">${curr()}${sp[k]}</span></button>`
+            ).join('') + `</div>`;
+        }
+
+        window.openSizePicker = function (itemId) {
+            const it = menuItems.find(i => Number(i.id) === Number(itemId)); if (!it || !it.sizeBased) return;
+            const old = byId('size-picker'); if (old) old.remove();
+            const avail = (parseFloat(it.cooked) || 0) - (parseFloat(it.sold) || 0) - cartKgFor(it.id);
+            const safeName = String(it.name).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+            const sp = it.sizePrices || {};
+            const keys = ['S', 'M', 'L'].filter(k => sp[k] != null && sp[k] > 0);
+            const m = document.createElement('div'); m.id = 'size-picker';
+            m.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px';
+            m.onclick = (e) => { if (e.target === m) m.remove(); };
+            const btns = keys.map(k => {
+                const off = avail < 1;
+                return `<button type="button" ${off ? 'disabled' : ''} onclick="addFoodToCart(${it.id},'${k}');document.getElementById('size-picker').remove()" style="display:flex;justify-content:space-between;width:100%;padding:12px 14px;margin-bottom:8px;border-radius:12px;border:1px solid #bfdbfe;background:${off ? '#f1f5f9' : '#eff6ff'};color:${off ? '#94a3b8' : '#1e3a8a'};font-weight:800;font-size:14px;cursor:${off ? 'not-allowed' : 'pointer'}"><span>${SIZE_LABELS[k]} (${k})</span><span>${curr()} ${sp[k]}</span></button>`;
+            }).join('');
+            m.innerHTML = `<div style="background:#fff;border-radius:16px;max-width:340px;width:100%;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.3)"><div style="font-weight:900;font-size:16px;color:#1e3a8a">${safeName}</div><div style="font-size:11px;color:#64748b;margin:2px 0 12px">Select Pizza Size · ${Math.max(0, avail)} left</div>${btns}<button type="button" onclick="document.getElementById('size-picker').remove()" style="width:100%;padding:9px;border-radius:12px;border:0;background:#f1f5f9;color:#475569;font-weight:800;font-size:12px;cursor:pointer">Cancel</button></div>`;
+            document.body.appendChild(m);
+        };
+
         function weightChips(item) {
             const mk = (k) => { const u = WUNITS[k]; return `<button type="button" onclick="event.stopPropagation();addFoodToCart(${item.id},'${k}')" class="py-1.5 px-1 rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-700 hover:text-white text-blue-800 text-[10px] font-extrabold leading-tight transition-all"><span class="block">${u.short}</span><span class="block text-[11px]">${curr()}${item[u.key]}</span></button>`; };
             return `<div class="grid grid-cols-3 gap-1.5 mt-3">${mk('1kg')}${mk('500g')}${mk('250g')}</div>`;
@@ -2125,7 +2216,14 @@
         };
         window.toggleWeightedNewItem = function () {
             const on = !!(byId('new-item-weighted') && byId('new-item-weighted').checked);
+            if (on && byId('new-item-sized')) { byId('new-item-sized').checked = false; byId('new-item-size-box').classList.add('hidden'); }
             const box = byId('new-item-weight-box'); if (box) box.classList.toggle('hidden', !on);
+            const pr = byId('new-item-price'); if (pr) { pr.disabled = on; pr.style.opacity = on ? '0.4' : '1'; }
+        };
+        window.toggleSizedNewItem = function () {
+            const on = !!(byId('new-item-sized') && byId('new-item-sized').checked);
+            if (on && byId('new-item-weighted')) { byId('new-item-weighted').checked = false; byId('new-item-weight-box').classList.add('hidden'); }
+            const box = byId('new-item-size-box'); if (box) box.classList.toggle('hidden', !on);
             const pr = byId('new-item-price'); if (pr) { pr.disabled = on; pr.style.opacity = on ? '0.4' : '1'; }
         };
 
@@ -2289,7 +2387,7 @@
         function populateNewItemCategoryDropdown() {
             const catSel = byId('new-item-category');
             if (!catSel) return;
-            const allCats = [...new Set([...FAST_FOOD_CATEGORIES, ...menuItems.map(i => i.category)])].filter(c => c && c !== 'All');
+            const allCats = [...new Set([...MENU_CATEGORIES, ...menuItems.map(i => i.category)])].filter(c => c && c !== 'All');
             catSel.innerHTML = allCats.map(c => `<option value="${c}">${c}</option>`).join('') + '<option value="__other__">Other</option>';
         }
         window.toggleOtherCategoryInput = function () {
@@ -2306,18 +2404,31 @@
             if (!list.length) { box.innerHTML = '<div class="col-span-full text-center py-8 text-slate-400 text-xs font-bold">No items found.</div>'; return; }
             const inp = 'w-full bg-white border border-slate-200 rounded p-1.5 text-xs text-slate-800 focus:outline-none focus:border-blue-500';
             const lbl = 'text-[9px] text-slate-400 font-bold uppercase block';
-            box.innerHTML = list.map(i => `<div data-prep-id="${i.id}" class="p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-2 text-xs">
-                <div class="flex justify-between items-start gap-2">
-                    <b class="text-slate-800 leading-tight">${i.name}</b>
-                    <button type="button" onclick="deleteMenuItem(${i.id})" class="text-red-500 hover:text-red-700" title="Delete item"><i class="fa-solid fa-trash-can"></i></button>
-                </div>
-                <div class="text-[9px] text-slate-400 uppercase font-bold">${i.category} · Sold: ${fmtKg(i.sold || 0)}${i.weightBased ? ' KG' : ''}</div>
-                <div class="grid grid-cols-2 gap-2">
-                    <div><label class="${lbl}">Ready${i.weightBased ? ' (KG)' : ''}</label><input type="number" min="0" step="${i.weightBased ? '0.25' : '1'}" class="prep-cooked ${inp}" value="${fmtKg(i.cooked || 0)}"></div>
-                    ${i.weightBased ? `<div class="col-span-2 grid grid-cols-3 gap-2"><div><label class="${lbl}">1 KG</label><input type="number" class="prep-p1000 ${inp}" value="${i.p1000}"></div><div><label class="${lbl}">½ KG</label><input type="number" class="prep-p500 ${inp}" value="${i.p500}"></div><div><label class="${lbl}">1 Pao</label><input type="number" class="prep-p250 ${inp}" value="${i.p250}"></div></div>` : `<div><label class="${lbl}">Price</label><input type="number" class="prep-price ${inp}" value="${i.price}"></div>`}
-                </div>
-                <div><label class="${lbl}">Barcode</label><input type="text" data-barcode-field="1" value="${i.barcode || ''}" onchange="setItemBarcode(${i.id}, this.value)" placeholder="Barcode" class="${inp} font-mono"></div>
-            </div>`).join('');
+            box.innerHTML = list.map(i => {
+                let priceInputs = `<div><label class="${lbl}">Price</label><input type="number" class="prep-price ${inp}" value="${i.price}"></div>`;
+                if (i.weightBased) {
+                    priceInputs = `<div class="col-span-2 grid grid-cols-3 gap-2"><div><label class="${lbl}">1 KG</label><input type="number" class="prep-p1000 ${inp}" value="${i.p1000}"></div><div><label class="${lbl}">½ KG</label><input type="number" class="prep-p500 ${inp}" value="${i.p500}"></div><div><label class="${lbl}">1 Pao</label><input type="number" class="prep-p250 ${inp}" value="${i.p250}"></div></div>`;
+                } else if (i.sizeBased && i.sizePrices) {
+                    const sp = i.sizePrices;
+                    priceInputs = `<div class="col-span-2 grid grid-cols-3 gap-2">
+                        <div><label class="${lbl}">Small</label><input type="number" class="prep-pS ${inp}" value="${sp.S ?? ''}" placeholder="-"></div>
+                        <div><label class="${lbl}">Medium</label><input type="number" class="prep-pM ${inp}" value="${sp.M ?? ''}" placeholder="-"></div>
+                        <div><label class="${lbl}">Large</label><input type="number" class="prep-pL ${inp}" value="${sp.L ?? ''}" placeholder="-"></div>
+                    </div>`;
+                }
+                return `<div data-prep-id="${i.id}" class="p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-2 text-xs">
+                    <div class="flex justify-between items-start gap-2">
+                        <b class="text-slate-800 leading-tight">${i.name}</b>
+                        <button type="button" onclick="deleteMenuItem(${i.id})" class="text-red-500 hover:text-red-700" title="Delete item"><i class="fa-solid fa-trash-can"></i></button>
+                    </div>
+                    <div class="text-[9px] text-slate-400 uppercase font-bold">${i.category} · Sold: ${fmtKg(i.sold || 0)}${i.weightBased ? ' KG' : ''}</div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div><label class="${lbl}">Ready${i.weightBased ? ' (KG)' : ''}</label><input type="number" min="0" step="${i.weightBased ? '0.25' : '1'}" class="prep-cooked ${inp}" value="${fmtKg(i.cooked || 0)}"></div>
+                        ${priceInputs}
+                    </div>
+                    <div><label class="${lbl}">Barcode</label><input type="text" data-barcode-field="1" value="${i.barcode || ''}" onchange="setItemBarcode(${i.id}, this.value)" placeholder="Barcode" class="${inp} font-mono"></div>
+                </div>`;
+            }).join('');
         };
 
         window.deleteMenuItem = function (id) {
@@ -2339,9 +2450,21 @@
                         const v = parseFloat(card.querySelector(sel).value); if (!isNaN(v)) it[k] = v;
                     });
                     it.price = it.p1000;
+                } else if (it.sizeBased) {
+                    const sp = {};
+                    [['S', '.prep-pS'], ['M', '.prep-pM'], ['L', '.prep-pL']].forEach(([k, sel]) => {
+                        const el = card.querySelector(sel);
+                        const v = el ? parseFloat(el.value) : NaN;
+                        if (!isNaN(v) && v > 0) sp[k] = v;
+                    });
+                    if (Object.keys(sp).length) {
+                        it.sizePrices = sp;
+                        it.price = sp.L || sp.M || sp.S;
+                    }
+                } else {
+                    const pe = card.querySelector('.prep-price'); const p = pe ? parseFloat(pe.value) : NaN;
+                    if (!isNaN(p)) it.price = p;
                 }
-                const pe = card.querySelector('.prep-price'); const p = pe ? parseFloat(pe.value) : NaN;
-                if (!isNaN(p) && !it.weightBased) it.price = p;
             });
             persistMenuEverywhere();
             refreshEntireUI();
@@ -2368,13 +2491,25 @@
         window.submitAddNewMenuItem = function () {
             const name = byId('new-item-name').value.trim();
             const weighted = !!(byId('new-item-weighted') && byId('new-item-weighted').checked);
+            const sized = !!(byId('new-item-sized') && byId('new-item-sized').checked);
             let price = parseFloat(byId('new-item-price').value);
-            let wp = null;
+            let wp = null, sp = null;
             if (weighted) {
                 wp = { p1000: parseFloat(byId('new-item-p1000').value), p500: parseFloat(byId('new-item-p500').value), p250: parseFloat(byId('new-item-p250').value) };
                 if (!name || isNaN(wp.p1000) || isNaN(wp.p500) || isNaN(wp.p250)) { alert('Please enter item name and 1 KG, 1/2 KG & 1 Pao prices.'); return; }
                 price = wp.p1000;
+            } else if (sized) {
+                const pS = parseFloat(byId('new-item-pS').value);
+                const pM = parseFloat(byId('new-item-pM').value);
+                const pL = parseFloat(byId('new-item-pL').value);
+                sp = {};
+                if (!isNaN(pS) && pS > 0) sp.S = pS;
+                if (!isNaN(pM) && pM > 0) sp.M = pM;
+                if (!isNaN(pL) && pL > 0) sp.L = pL;
+                if (!name || !Object.keys(sp).length) { alert('Please enter item name and at least one size price.'); return; }
+                price = sp.L || sp.M || sp.S;
             } else if (!name || isNaN(price)) { alert('Please enter item name and price.'); return; }
+
             let cat = byId('new-item-category').value;
             if (cat === '__other__') cat = byId('new-item-category-other').value.trim();
             if (!cat) { alert('Please enter a category name.'); return; }
@@ -2387,6 +2522,7 @@
                 cooked: Math.max(0, weighted ? Math.round((parseFloat(byId('new-item-cooked').value) || 0) * 100) / 100 : (parseInt(byId('new-item-cooked').value) || 0)),
                 sold: 0, barcode,
                 ...(weighted ? { weightBased: true, p1000: wp.p1000, p500: wp.p500, p250: wp.p250 } : {}),
+                ...(sized ? { sizeBased: true, sizePrices: sp } : {}),
                 image: newItemBase64Image || byId('new-item-image-url').value.trim(),
                 description: byId('new-item-desc').value.trim()
             });
@@ -2394,6 +2530,7 @@
             ['new-item-name', 'new-item-price', 'new-item-barcode', 'new-item-category-other', 'new-item-image-url', 'new-item-desc'].forEach(id => byId(id).value = '');
             byId('new-item-cooked').value = 50; byId('new-item-image-file').value = '';
             if (byId('new-item-weighted')) { byId('new-item-weighted').checked = false; ['new-item-p1000', 'new-item-p500', 'new-item-p250'].forEach(id => byId(id).value = ''); toggleWeightedNewItem(); }
+            if (byId('new-item-sized')) { byId('new-item-sized').checked = false; ['new-item-pS', 'new-item-pM', 'new-item-pL'].forEach(id => byId(id).value = ''); toggleSizedNewItem(); }
             byId('new-item-img-preview').classList.add('hidden'); newItemBase64Image = '';
             refreshEntireUI();
             switchPrepTab('stocklist');
@@ -2401,11 +2538,28 @@
         };
 
         /* ==========================================================================
-           CART & CHECKOUT (100% OFFLINE + FOLDER PERSISTENCE)
+           CART & CHECKOUT
            ========================================================================== */
         window.addFoodToCart = function (itemId, unit) {
             const item = menuItems.find(i => Number(i.id) === Number(itemId));
             if (!item) return;
+
+            if (item.sizeBased) {
+                if (!unit) { window.openSizePicker(itemId); return; }
+                const sp = item.sizePrices || {};
+                if (sp[unit] == null) return;
+                const remaining = (parseFloat(item.cooked) || 0) - (parseFloat(item.sold) || 0);
+                if (cartKgFor(itemId) + 1 > remaining + 1e-9) {
+                    alert(`Cannot add more! Only ${remaining} of ${item.name} left in stock.`);
+                    return;
+                }
+                const line = activeCart.find(c => sameLine(c, itemId, unit));
+                if (line) line.qty += 1;
+                else activeCart.push({ ...item, baseName: item.name, name: `${item.name} (${SIZE_LABELS[unit] || unit})`, unit: unit, unitKg: 1, price: parseFloat(sp[unit]) || 0, qty: 1 });
+                renderCartUI();
+                return;
+            }
+
             if (item.weightBased && !unit) { window.openWeightPicker(itemId); return; }
             const u = item.weightBased ? WUNITS[unit] : null;
             if (item.weightBased && !u) return;
@@ -2482,7 +2636,7 @@
                 const textStyle = item.price < 0 ? 'text-red-500 font-extrabold' : 'text-blue-700 font-extrabold';
                 return `<div class="py-2 flex justify-between items-center text-xs">
                     <div class="w-2/5">
-                        <p class="font-bold ${textClass} truncate">${item.name}</p>
+                        <p class="font-bold ${textClass} truncate" title="${item.name}">${item.name}</p>
                         ${item.description ? `<p class="text-[9px] text-slate-400 truncate leading-tight">${item.description}</p>` : ''}
                         <div class="flex items-center gap-1 mt-0.5">
                             <span class="text-[9px] ${labelTextClass}">${settings.language === 'ur' ? 'قیمت' : 'Price'}:</span>
@@ -2516,7 +2670,7 @@
                 const m = String(o.invoiceNum || '').match(/(\d+)$/);
                 if (m) max = Math.max(max, parseInt(m[1]));
             });
-            return 'AFF-' + (max + 1);
+            return 'ALR-' + (max + 1);
         }
 
         window.processCheckoutBill = async function () {
@@ -2539,7 +2693,7 @@
                 customer: byId('cust-name-input').value.trim() || 'Walk-In Customer',
                 date: getShiftedBusinessDate(new Date()).dateStr,
                 orderType: type, paymentMethod: byId('payment-method-select').value,
-                items: activeCart.map(i => ({ id: i.id, name: i.name, price: parseFloat(i.price), qty: parseInt(i.qty), category: i.category, ...(i.isCustom ? { isCustom: true } : {}), ...(i.unitKg ? { unit: i.unit, unitKg: i.unitKg } : {}) })),
+                items: activeCart.map(i => ({ id: i.id, name: i.name, price: parseFloat(i.price), qty: parseInt(i.qty), category: i.category, ...(i.isCustom ? { isCustom: true } : {}), ...(i.unit ? { unit: i.unit, unitKg: i.unitKg || 1 } : {}) })),
                 grossPrice: gross, discount, deliveryCharge: delivery,
                 netPayable: Math.max(0, gross - discount + delivery),
                 ownerPhone: settings.phone || '03000000000',
@@ -2578,7 +2732,8 @@
                     const n = String(item.name || '').toLowerCase();
                     if (n.startsWith(q)) return 0;
                     if (n.split(/[\s&\/\-\(\)]+/).some(w => w.startsWith(q))) return 1;
-                    if (/^\d+$/.test(q) && item.barcode && String(item.barcode).includes(q)) return 2;
+                    if (n.includes(q)) return 2;
+                    if (/^\d+$/.test(q) && item.barcode && String(item.barcode).includes(q)) return 3;
                     return -1;
                 };
                 filtered = filtered.map(it => ({ it, r: rank(it) })).filter(x => x.r >= 0)
@@ -2599,17 +2754,28 @@
                 const isLow = remaining <= 5;
                 const leftText = (settings.language === 'ur') ? translations.ur.left : translations.en.left;
                 const isDiscountItem = item.price < 0;
-                const priceLabel = isDiscountItem ? `${item.price}` : (item.weightBased ? `${curr()}${item.p1000}/KG` : `${curr()}${item.price}`);
+                let priceLabel = isDiscountItem ? `${item.price}` : `${curr()}${item.price}`;
+                if (item.weightBased) priceLabel = `${curr()}${item.p1000}/KG`;
+                else if (item.sizeBased && item.sizePrices) {
+                    const sp = item.sizePrices;
+                    const minP = sp.S || sp.M || sp.L;
+                    const maxP = sp.L || sp.M || sp.S;
+                    priceLabel = minP === maxP ? `${curr()}${maxP}` : `${curr()}${minP}-${maxP}`;
+                }
                 const hasImage = item.image && item.image.length > 2;
-                return `<div onclick="${item.weightBased ? 'openWeightPicker(' + item.id + ')' : 'addFoodToCart(' + item.id + ')'}" class="p-4 rounded-xl border transition-all flex flex-col justify-between select-none relative overflow-hidden ${cardBgClass} hover:border-blue-700 cursor-pointer hover:scale-[1.01] active:scale-[0.98] premium-shadow">
+                const clickAction = item.sizeBased
+                    ? `openSizePicker(${item.id})`
+                    : (item.weightBased ? `openWeightPicker(${item.id})` : `addFoodToCart(${item.id})`);
+                return `<div onclick="${clickAction}" class="p-4 rounded-xl border transition-all flex flex-col justify-between select-none relative overflow-hidden ${cardBgClass} hover:border-blue-700 cursor-pointer hover:scale-[1.01] active:scale-[0.98] premium-shadow">
                     ${hasImage ? `<img src="${item.image}" onerror="this.style.display='none'" class="h-28 w-full object-cover rounded-lg mb-2 border border-slate-100">` : ''}
                     <div>
                         <div class="flex justify-between items-start gap-2">
                             <h4 class="font-extrabold ${textClass} text-xs md:text-sm tracking-wide leading-tight">${item.name}</h4>
-                            <span class="${isDiscountItem ? 'text-red-500 font-extrabold' : 'text-blue-700 font-black'} text-xs md:text-sm">${priceLabel}</span>
+                            <span class="${isDiscountItem ? 'text-red-500 font-extrabold' : 'text-blue-700 font-black'} text-xs md:text-sm whitespace-nowrap">${priceLabel}</span>
                         </div>
                         ${item.description ? `<p class="text-[10px] text-slate-400 mt-1 font-semibold leading-relaxed">${item.description}</p>` : ''}
                     </div>
+                    ${item.sizeBased ? sizeChips(item) : ''}
                     ${item.weightBased ? weightChips(item) : ''}
                     <div class="mt-4 flex items-center justify-between">
                         <span class="text-[9px] ${badgeBgClass} px-2 py-0.5 rounded border uppercase tracking-widest font-bold">${item.category}</span>
@@ -2644,7 +2810,7 @@
                 slipLogo.src = settings.logo || DEFAULT_LOGO_SVG;
                 slipLogo.style.display = settings.showLogoOnPrint === false ? 'none' : 'block';
             }
-            byId('slip-shop-name').textContent = settings.shopName || 'ALPHA FAST FOOD';
+            byId('slip-shop-name').textContent = settings.shopName || 'ALPHA RESTAURANT';
             byId('slip-shop-tagline').textContent = settings.tagline || '';
             byId('slip-shop-address').textContent = settings.address || '';
             byId('slip-footer-title').textContent = settings.footerTitle || '';
@@ -2665,10 +2831,10 @@
 
             byId('slip-items-list').innerHTML = orderObject.items.map(item => {
                 const itemPriceLabel = item.price < 0 ? `${curr()} ${item.price}` : `${curr()} ${item.price * item.qty}`;
-                const menuItem = menuItems.find(m => m.name === item.name);
+                const menuItem = menuItems.find(m => m.name === item.name || (item.id && Number(m.id) === Number(item.id)));
                 const isSpecialDiscount = menuItem && menuItem.category === 'Special Discount';
                 const discountBadge = isSpecialDiscount ? `<div style="font-size: 7.5px; font-weight: 900; background: #000000; color: #ffffff; padding: 1px 3px; display: inline-block; margin-top: 1px;">⭐ [SPECIAL DISCOUNT]</div>` : '';
-                const itemDescHtml = (menuItem && menuItem.description) ? `<div style="font-size: 7.5px; color: #222222; font-style: italic; margin-top: 1px;">(${menuItem.description})</div>` : '';
+                const itemDescHtml = (menuItem && menuItem.description && !menuItem.sizeBased) ? `<div style="font-size: 7.5px; color: #222222; font-style: italic; margin-top: 1px;">(${menuItem.description})</div>` : '';
                 return `<tr style="border-bottom: 1px dashed #cccccc;">
                     <td style="width: 50%; text-align: left; vertical-align: top; padding: 2px 0; word-break: break-word;">${item.name}${discountBadge}${itemDescHtml}</td>
                     <td style="width: 15%; text-align: center; vertical-align: top; padding: 2px 0;">x${item.qty}</td>
@@ -2692,10 +2858,10 @@
                 } else {
                     const totalItemsCount = orderObject.items.length;
                     kitchenTokensContainer.innerHTML = orderObject.items.map((item, index) => {
-                        const menuItem = menuItems.find(m => m.name === item.name);
+                        const menuItem = menuItems.find(m => m.name === item.name || (item.id && Number(m.id) === Number(item.id)));
                         const isSpecialDiscount = menuItem && menuItem.category === 'Special Discount';
                         const discountBadge = isSpecialDiscount ? `<div style="font-size: 7.5px; border: 1px solid #000000; padding: 1px 3px; font-weight: 900; display: inline-block; margin-top: 1px;">⭐ [SPECIAL DISCOUNT]</div>` : '';
-                        const itemDescHtml = (menuItem && menuItem.description) ? `<div style="font-size: 7.5px; color: #333333; font-weight: normal; margin-top: 1px;">(${menuItem.description})</div>` : '';
+                        const itemDescHtml = (menuItem && menuItem.description && !menuItem.sizeBased) ? `<div style="font-size: 7.5px; color: #333333; font-weight: normal; margin-top: 1px;">(${menuItem.description})</div>` : '';
                         return `<div class="page-break"></div>
                         <div class="kitchen-token-block">
                             <div style="text-align: center; margin-bottom: 4px;">
@@ -3177,6 +3343,7 @@
                     toast('❌ Barcode not registered: <b>' + esc(code) + '</b><br><button class="scan-toast-btn" onclick="__scanRegister(\'' + esc(code) + '\')">➕ Register New Item</button>', true, 7000);
                     return;
                 }
+                if (item.sizeBased) { beep(true); window.openSizePicker(item.id); return; }
                 if (item.weightBased) { beep(true); window.openWeightPicker(item.id); return; }
                 const remaining = item.cooked - item.sold;
                 const inCart = activeCart.find(c => Number(c.id) === Number(item.id));
@@ -3270,27 +3437,24 @@
         }
 
         function bootOfflineSystem() {
-            // Load cached menu (Fast Food catalog)
             try {
                 const rawMenu = JSON.parse(localStorage.getItem(LS_MENU_KEY) || 'null');
                 if (rawMenu && rawMenu.version === CATALOG_VERSION && Array.isArray(rawMenu.items)) {
                     menuItems = rawMenu.items;
                 } else {
-                    menuItems = DEFAULT_MENU_ITEMS.map(i => ({ ...i }));
+                    menuItems = DEFAULT_MENU_ITEMS.map(i => ({ ...i, ...(i.sizePrices ? { sizePrices: { ...i.sizePrices } } : {}) }));
                     saveMenuLocal();
                 }
             } catch (e) {
-                menuItems = DEFAULT_MENU_ITEMS.map(i => ({ ...i }));
+                menuItems = DEFAULT_MENU_ITEMS.map(i => ({ ...i, ...(i.sizePrices ? { sizePrices: { ...i.sizePrices } } : {}) }));
                 saveMenuLocal();
             }
 
-            // Load cached orders
             try {
                 const rawOrders = JSON.parse(localStorage.getItem(LS_ORDERS_KEY) || '[]');
                 orders = Array.isArray(rawOrders) ? rawOrders : [];
             } catch (e) { orders = []; }
 
-            // Load cached meta
             try {
                 const rawMeta = JSON.parse(localStorage.getItem(LS_META_KEY) || '{}');
                 openingCash = parseFloat(rawMeta.openingCash) || 0;
