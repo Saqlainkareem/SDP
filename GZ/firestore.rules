@@ -1,0 +1,50 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email == 'gzstore0129@gmail.com';
+    }
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    match /products/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /categories/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /settings/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /coupons/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /blocked/{id} {
+      allow read: if isAdmin() || (isSignedIn() && request.auth.uid == id);
+      allow write: if isAdmin();
+    }
+    match /users/{uid} {
+      allow read: if isAdmin() || (isSignedIn() && request.auth.uid == uid);
+      allow create, update: if isAdmin() || (isSignedIn() && request.auth.uid == uid);
+      allow delete: if isAdmin();
+    }
+    match /orders/{id} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow create: if isAdmin() || (
+        (request.resource.data.uid == null || (isSignedIn() && request.resource.data.uid == request.auth.uid))
+        && request.resource.data.status in ['pending', 'verifying']
+      );
+      allow update, delete: if isAdmin();
+    }
+    match /reviews/{id} {
+      allow read: if true;
+      allow create: if isSignedIn() && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+  }
+}

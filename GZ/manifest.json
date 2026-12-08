@@ -1,0 +1,31 @@
+{
+  "name": "GZVELVET Store — Luxury Fashion, Beauty & Lifestyle",
+  "short_name": "GZVELVET",
+  "description": "Luxury multi-category fashion, intimates, beauty, accessories, and lifestyle flagship store.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#641C32",
+  "background_color": "#2A0610",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

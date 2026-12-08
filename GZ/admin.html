@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>GZVELVET Store Admin</title>
+<link rel="icon" type="image/png" href="./icons/favicon-64.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" />
+<style>
+:root{--p:#641C32;--p2:#832441;--bg:#FAF8F5;--b:#EAE2DC;--m:#7C7577;--g:#C6A46C;--gd:#A68246;--glow:0 0 22px rgba(198,164,108,.4);--serif:'Playfair Display',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.55 'Poppins','Inter',system-ui,sans-serif;background:var(--bg);color:#1F1B1D}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;outline:none}
+input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--b);border-radius:10px;background:var(--bg)}
+input:focus,select:focus,textarea:focus{border-color:var(--g);background:#fff;box-shadow:0 0 0 4px rgba(198,164,108,.18)}
+input[type=checkbox]{width:auto;accent-color:var(--p)}
+button{cursor:pointer;border:1px solid rgba(198,164,108,.45);background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;border-radius:999px;padding:8px 18px;font-size:13px;font-weight:600;transition:.25s}
+button:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(100,28,50,.25),var(--glow)}
+button.alt{background:#fff;color:var(--p);border:1.5px solid var(--p)}
+button.ok{background:linear-gradient(135deg,#1E7A46,#279B59);color:#fff;border-color:#279B59}
+button.bad{background:#fff;color:#C0392B;border:1.5px solid #C0392B}
+button:disabled{opacity:.5}
+h1,h2,h3{font-family:var(--serif)}
+h3{margin:6px 0 8px}
+.loginwrap{min-height:100vh;display:grid;place-items:center;padding:16px;background:linear-gradient(135deg,#2A0D17,#641C32 55%,#3B0E1C)}
+.login{width:100%;max-width:410px;padding:34px 28px;background:linear-gradient(160deg,#fff,#FDF7F8);border:1.5px solid rgba(198,164,108,.6);border-radius:24px;box-shadow:0 30px 70px rgba(0,0,0,.4),var(--glow);display:grid;gap:12px;text-align:center}
+.brand-mark{display:flex;align-items:center;justify-content:center;gap:10px}
+.brand-mark img{width:46px;height:46px;border-radius:12px;border:1.5px solid var(--g);object-fit:cover;box-shadow:var(--glow)}
+.logo{font-family:var(--serif);font-size:28px;font-weight:700;letter-spacing:.12em;color:var(--p)}
+.logo span{color:var(--g)}
+.login button{padding:12px}
+.app{display:grid;grid-template-columns:255px 1fr;min-height:100vh}
+nav{background:linear-gradient(180deg,#3A0D1B,#1A1416);color:#fff;padding:20px 12px;display:flex;flex-direction:column;gap:3px;position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid rgba(198,164,108,.35)}
+nav .brand-mark{justify-content:flex-start;padding:0 8px 4px}
+nav .brand-mark img{width:36px;height:36px;border-radius:10px}
+nav .logo{color:#fff;font-size:20px;padding:0}
+nav small{color:var(--g);letter-spacing:.22em;text-transform:uppercase;font-size:10px;padding:0 8px 14px}
+nav button{background:none;border:0;text-align:left;color:#E8C7CD;border-radius:12px;padding:10px 14px;flex-shrink:0}
+nav button i{width:24px;color:var(--g)}
+nav button:hover{background:rgba(255,255,255,.07);box-shadow:none}
+nav button.on{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;box-shadow:var(--glow)}
+nav em{float:right;background:var(--g);color:#2A0D17;border-radius:99px;padding:0 8px;font-style:normal;font-size:12px;font-weight:700}
+main{min-width:0}
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 24px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--b)}
+.bar small{color:var(--m);overflow:hidden;text-overflow:ellipsis}
+#menuBtn{display:none}
+#view{padding:24px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.top h1{font-size:26px;color:var(--p)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>input,.row>select{width:auto;min-width:150px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}
+.card{background:#fff;border:1px solid var(--b);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 4px 16px rgba(100,28,50,.05)}
+.cards .card{margin:0;border-top:3px solid var(--g);transition:.25s;color:var(--m)}
+.cards .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(100,28,50,.12),var(--glow)}
+.card b.big{display:block;font-family:var(--serif);font-size:27px;color:var(--p)}
+.hello{background:linear-gradient(135deg,#3B0E1C,#641C32 60%,#4A1224);color:#fff;border-color:rgba(198,164,108,.5)}
+.hello h2{color:#F9E2B8}
+.scroll{overflow-x:auto;background:#fff;border:1px solid var(--b);border-radius:16px;margin-bottom:18px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:11px 13px;border-bottom:1px solid #F3EEE9;text-align:left;vertical-align:middle}
+th{background:#F9EFF2;color:var(--p);font-size:11px;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
+tbody tr:hover{background:#FDFAFB}
+td img{width:44px;height:54px;object-fit:cover;border-radius:8px}
+.tag{display:inline-block;padding:3px 11px;border-radius:99px;background:#F9EFF2;color:var(--p);font-size:12px;font-weight:600}
+.tag.verify{background:#FFF4D9;color:#9A6300;border:1px solid #F2C96B}
+.tag.good{background:#E8F7EE;color:#1E7A46}
+.tag.bad{background:#FDECEC;color:#C0392B}
+.bars{display:flex;align-items:flex-end;gap:10px;height:170px;margin-top:10px}
+.bars div{flex:1;text-align:center;font-size:11px;color:var(--m);display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.bars i{display:block;background:linear-gradient(180deg,var(--g),var(--p));border-radius:8px 8px 0 0;min-height:3px}
+dialog{width:min(780px,94vw);max-height:90vh;border:1.5px solid rgba(198,164,108,.5);border-radius:22px;padding:24px;margin:auto;overflow-y:auto}
+dialog::backdrop{background:rgba(20,12,16,.65);backdrop-filter:blur(4px)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.form label{display:grid;gap:5px;font-weight:600;font-size:13px;align-content:start}
+.form .full{grid-column:1/-1}
+.qr-preview-box{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:16px;border-radius:14px;background:#FCF9F5;border:1.5px dashed rgba(198,164,108,.75)}
+.qr-frame{background:#fff;padding:10px;border-radius:12px;border:1px solid var(--b);box-shadow:0 6px 18px rgba(0,0,0,.06);line-height:0}
+.pay-box{background:#FDF7F8;border:1px solid rgba(100,28,50,.22);border-radius:12px;padding:12px 14px;margin:10px 0}
+#toast{position:fixed;right:16px;bottom:16px;background:#1F1B1D;color:#fff;padding:12px 18px;border-radius:12px;border-left:4px solid var(--g);z-index:99}
+@media(max-width:800px){.app{grid-template-columns:1fr}nav{position:fixed;left:0;width:255px;z-index:50;transform:translateX(-100%);transition:.25s}body.menu nav{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.45)}#menuBtn{display:inline-block}.form{grid-template-columns:1fr}#view,.bar{padding:14px}}
+@media print{body *{visibility:hidden}dialog,dialog *{visibility:visible}dialog button,dialog .noprint,dialog .noprint *{display:none}}
+</style>
+</head>
+<body>
+<div class="loginwrap" id="loginWrap">
+<form class="login" id="login">
+  <div class="brand-mark"><img src="./icons/logo.png" alt="GZ"><div class="logo">GZ<span>VELVET</span></div></div>
+  <h2>Admin Panel</h2>
+  <input type="email" id="lEmail" placeholder="Admin email" required autocomplete="username">
+  <input type="password" id="lPass" placeholder="Password" required autocomplete="current-password">
+  <button><i class="fa-solid fa-lock"></i> Login</button>
+  <p id="lMsg" style="color:#C0392B;word-break:break-all"></p>
+</form>
+</div>
+<div class="app" id="app" hidden>
+  <nav id="nav"></nav>
+  <main><div class="bar"><button id="menuBtn" onclick="document.body.classList.toggle('menu')">☰ Menu</button><b>Store Management</b><small id="who"></small></div><div id="view"></div></main>
+</div>
+<dialog id="dlg"></dialog>
+<div id="toast" hidden></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script src="qr.js"></script>
+<script>
+/* GZVELVET Store - Firebase setup (index.html aur admin.html dono yahi config use karte hain) */
+const firebaseConfig = {
+  apiKey: "AIzaSyDyYwAW9OafYLOtLXRmeCMGOyDUgjVbZ_w",
+  authDomain: "gzstore.firebaseapp.com",
+  projectId: "gzstore",
+  storageBucket: "gzstore.firebasestorage.app",
+  messagingSenderId: "279023104038",
+  appId: "1:279023104038:web:8407912089c3c94e2cb6e7",
+  measurementId: "G-X9RRYMEDEX"
+};
+let auth = null, db = null;
+if (window.firebase) {
+  firebase.initializeApp(firebaseConfig);
+  auth = firebase.auth();
+  db = firebase.firestore();
+}
+function cleanText(v) {
+  return String(v == null ? '' : v).replace(/\\/g, '').replace(/</g, '‹').replace(/>/g, '›').replace(/"/g, '”').replace(/'/g, '’').replace(/`/g, '’');
+}
+function cleanUrl(u) {
+  u = String(u || '').trim();
+  return /^(https:\/\/|data:image\/(jpeg|png|webp);base64,)[^\s"'<>`\\]+$/.test(u) ? u : '';
+}
+</script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const rs = n => 'Rs. ' + Number(n || 0).toLocaleString('en-PK');
+const val = id => ($(id)?.value || '').trim();
+const num = id => Math.max(0, Number($(id)?.value) || 0);
+const split = s => s.split(',').map(x => x.trim()).filter(Boolean);
+const dateOf = o => o.createdAt && o.createdAt.toDate ? o.createdAt.toDate() : null;
+const fmt = o => dateOf(o) ? dateOf(o).toLocaleString('en-PK') : '-';
+const day = d => d.toLocaleDateString('en-CA');
+const STATUS = ['verifying', 'pending', 'confirmed', 'shipped', 'delivered', 'cancelled'];
+const ADMIN_EMAIL = 'gzstore0129@gmail.com';
+const TABS = {
+  dashboard: '<i class="fa-solid fa-chart-pie"></i> Dashboard',
+  orders: '<i class="fa-solid fa-receipt"></i> Orders',
+  products: '<i class="fa-solid fa-shirt"></i> Products',
+  categories: '<i class="fa-solid fa-layer-group"></i> Categories',
+  hotsale: '<i class="fa-solid fa-fire"></i> Hot Sale',
+  discounts: '<i class="fa-solid fa-tags"></i> Discounts',
+  coupons: '<i class="fa-solid fa-ticket"></i> Coupons',
+  reviews: '<i class="fa-solid fa-star"></i> Reviews',
+  users: '<i class="fa-solid fa-users"></i> Users',
+  banners: '<i class="fa-solid fa-images"></i> Banners',
+  reports: '<i class="fa-solid fa-chart-line"></i> Reports',
+  pages: '<i class="fa-solid fa-file-lines"></i> Pages & FAQ',
+  settings: '<i class="fa-solid fa-gear"></i> Settings'
+};
+const picked = new Set();
+const data = { orders: [], products: [], categories: [], users: [], coupons: [], blocked: [], reviews: [], settings: {} };
+const q = { orders: '', status: 'all', products: '', cat: 'all', users: '', hot: '', from: '', to: '' };
+let tab = 'dashboard', stops = [], editImages = [];
+
+function toast(m) { const t = $('toast'); t.textContent = m; t.hidden = false; clearTimeout(t.timer); t.timer = setTimeout(() => t.hidden = true, 3500); }
+async function run(fn, ok) {
+  try { await fn(); if (ok) toast(ok); return true; }
+  catch (e) { console.error(e); toast('Error: ' + (e.code || e.message)); return false; }
+}
+
+/* ---------- login ---------- */
+if (!auth) $('lMsg').textContent = 'Firebase load nahi hua. Internet check karein.';
+$('login').onsubmit = async e => {
+  e.preventDefault();
+  $('lMsg').textContent = '';
+  try { await auth.signInWithEmailAndPassword(val('lEmail'), $('lPass').value); }
+  catch (err) { $('lMsg').textContent = 'Login nahi hua: ' + (err.code || err.message); }
+};
+if (auth) auth.onAuthStateChanged(async user => {
+  stops.forEach(s => s()); stops = [];
+  $('app').hidden = true; $('loginWrap').hidden = false;
+  if (!user) return;
+  let ok = false;
+  if ((user.email || '').toLowerCase() !== ADMIN_EMAIL) { await auth.signOut(); $('lMsg').textContent = 'Is account ko admin access nahi hai.'; return; }
+  let why = '';
+  try { await db.collection('blocked').get(); ok = true; } catch (e) { console.error(e); why = e.code || e.message; }
+  if (!ok) {
+    $('lMsg').textContent = why === 'permission-denied'
+      ? 'Firebase mein naye rules abhi Publish nahi hue.'
+      : 'Database se connect nahi hua (' + why + ').';
+    return;
+  }
+  $('loginWrap').hidden = true; $('app').hidden = false; $('who').textContent = user.email; $('lPass').value = '';
+  start();
+});
+
+function start() {
+  const watch = (name, key) => stops.push(db.collection(name).onSnapshot(
+    s => {
+      data[key] = s.docs.map(d => ({ ...d.data(), id: d.id })).filter(d => !/["'<>`&\\]/.test(d.id));
+      if (key === 'orders') data.orders.forEach(o => o.items = (Array.isArray(o.items) ? o.items : []).filter(i => i && typeof i === 'object'));
+      render();
+    },
+    e => { console.error(e); toast(name + ' load nahi hua: ' + e.code); }));
+  ['orders', 'products', 'categories', 'users', 'coupons', 'blocked', 'reviews'].forEach(n => watch(n, n));
+  stops.push(db.collection('settings').doc('store').onSnapshot(d => { data.settings = d.data() || {}; render(); }));
+  nav(); render();
+}
+function nav() {
+  const attention = data.orders.filter(o => o.status === 'verifying' || o.status === 'pending').length;
+  $('nav').innerHTML = '<div class="brand-mark"><img src="./icons/logo.png" alt="GZ"><div class="logo">GZ<span>VELVET</span></div></div><small>Store Admin</small>'
+    + Object.entries(TABS).map(([k, v]) => `<button class="${k === tab ? 'on' : ''}" onclick="go('${k}')">${v}${k === 'orders' && attention ? ` <em>${attention}</em>` : ''}</button>`).join('')
+    + '<button onclick="window.open(\'index.html\')"><i class="fa-solid fa-store"></i> View Store</button><button onclick="auth.signOut()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>';
+}
+function go(t) { tab = t; picked.clear(); $('view').innerHTML = ''; document.body.classList.remove('menu'); render(); window.scrollTo(0, 0); }
+function render() {
+  nav();
+  /* live snapshot updates ko user typing ke dauran overwrite karne se bachayein */
+  if ((tab === 'settings' && $('sShip')) || (tab === 'pages' && $('pAbout')) || (tab === 'banners' && $('bannerForm')) || (tab === 'hotsale' && document.activeElement?.closest('#hotForm')) || (tab === 'discounts' && $('dPct'))) {
+    if (tab === 'hotsale') VIEWS.hotsale();
+    return;
+  }
+  const a = document.activeElement, keep = a && a.dataset.keep ? a.id : null;
+  VIEWS[tab]();
+  if (keep && $(keep)) { const el = $(keep); el.focus(); if (el.type === 'text') el.setSelectionRange(el.value.length, el.value.length); }
+}
+const table = (heads, rows) => `<div class="scroll"><table><thead><tr>${heads.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('') || `<tr><td colspan="${heads.length}">Abhi koi record nahi.</td></tr>`}</tbody></table></div>`;
+const head = (title, right = '') => `<div class="top"><h1>${title}</h1><div class="row">${right}</div></div>`;
+const statusTag = s => {
+  const cls = s === 'verifying' ? 'verify' : (['confirmed', 'delivered'].includes(s) ? 'good' : (s === 'cancelled' ? 'bad' : ''));
+  return `<span class="tag ${cls}">${esc(s)}</span>`;
+};
+const orderRow = o => `<tr><td><b>${esc(o.orderNo)}</b>${o.paymentRef ? `<br><small style="color:var(--m)">Ref: ${esc(o.paymentRef)}</small>` : ''}</td><td>${esc(fmt(o))}</td><td>${esc(o.customer?.name)}<br>${esc(o.customer?.phone)}</td><td>${rs(o.total)}${priceIssue(o) ? ' ⚠️' : ''}<br><small style="color:var(--m)">${esc(o.payment)}</small></td><td>${statusTag(o.status)}</td><td><button class="alt" onclick="viewOrder('${o.id}')">Open</button></td></tr>`;
+const sorted = () => [...data.orders].sort((a, b) => (dateOf(b) || 0) - (dateOf(a) || 0));
+const ORDER_HEADS = ['Order / Ref', 'Date', 'Customer', 'Total / Pay', 'Status', ''];
+
+/* order browser se aata hai, is liye prices aur discounts dobara check karte hain */
+function priceIssue(o) {
+  if (!['verifying', 'pending'].includes(o.status)) return '';
+  const bad = [];
+  let sum = 0;
+  (o.items || []).forEach(i => {
+    const p = data.products.find(x => x.id === i.id);
+    if (!p) bad.push(`${i.name}: product maujood nahi`);
+    else if (p.price !== i.price) bad.push(`${i.name}: order price ${rs(i.price)}, abhi ki price ${rs(p.price)}`);
+    if (!Number.isInteger(i.qty) || i.qty < 1) bad.push(`${i.name}: ghalat quantity`);
+    sum += i.price * i.qty;
+  });
+  if (sum !== o.subtotal) bad.push('Subtotal items se match nahi karta');
+  const c = data.coupons.find(x => x.id === o.coupon);
+  const couponMax = c ? (c.type === 'percent' ? Math.round(o.subtotal * c.value / 100) : c.value) : 0;
+  const s = data.settings;
+  let newUserMax = 0;
+  if (o.newUserDiscount?.applied) {
+    const item = (o.items || []).find(i => i.id === o.newUserDiscount.productId);
+    const pct = Number(s.newUserDiscountPct) || 10;
+    if (s.newUserDiscountOn && item) newUserMax = Math.round(item.price * pct / 100);
+    else bad.push('New user discount abhi active nahi ya product match nahi');
+  }
+  if ((o.discount || 0) > couponMax + newUserMax) bad.push('Discount limit se zyada hai');
+  const ship = o.subtotal >= (s.freeShippingThreshold ?? 5000) ? 0 : (s.shippingFee ?? 250);
+  if (o.shipping !== ship) bad.push(`Shipping ${rs(ship)} honi chahiye`);
+  return bad.join('; ');
+}
+
+const VIEWS = {
+  dashboard() {
+    const live = data.orders.filter(o => o.status !== 'cancelled');
+    const today = day(new Date());
+    const sales = list => list.reduce((n, o) => n + (Number(o.total) || 0), 0);
+    const days = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return { label: d.toLocaleDateString('en-PK', { weekday: 'short' }), total: sales(live.filter(o => dateOf(o) && day(dateOf(o)) === day(d))) }; });
+    const max = Math.max(1, ...days.map(d => d.total));
+    const low = data.products.filter(p => (p.stock || 0) <= 5);
+    const stat = (label, v) => `<div class="card">${label}<b class="big">${v}</b></div>`;
+    const best = new Map();
+    data.orders.filter(o => o.status === 'delivered').forEach(o => o.items.forEach(i => best.set(i.name, (best.get(i.name) || 0) + i.qty)));
+    $('view').innerHTML = head('Dashboard') + `<div class="card hello"><h2>Khush Aamdeed, Admin</h2><p>${new Date().toLocaleDateString('en-PK', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p></div><div class="cards">
+      ${stat('Verifying Payments', data.orders.filter(o => o.status === 'verifying').length)}
+      ${stat('Aaj ke orders', data.orders.filter(o => dateOf(o) && day(dateOf(o)) === today).length)}
+      ${stat('Pending orders', data.orders.filter(o => o.status === 'pending').length)}
+      ${stat('Delivered sales', rs(sales(data.orders.filter(o => o.status === 'delivered'))))}
+      ${stat('Total orders', data.orders.length)}
+      ${stat('Products', data.products.length)}
+      ${stat('Customers', data.users.length)}
+      ${stat('Reviews', data.reviews.length)}
+      ${STATUS.slice(2).map(x => stat(x[0].toUpperCase() + x.slice(1), data.orders.filter(o => o.status === x).length)).join('')}
+      ${stat('Hot Sale items', data.products.filter(p => p.isFlashSale).length)}
+      ${stat('Out of stock', data.products.filter(p => !p.stock).length)}</div>
+      <h3>Best sellers (delivered)</h3>${table(['Product', 'Qty'], [...best].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([n, c]) => `<tr><td>${esc(n)}</td><td>${c}</td></tr>`))}
+      <div class="card"><b>Pichle 7 din (cancelled ke ilawa orders ki value)</b><div class="bars">${days.map(d => `<div title="${rs(d.total)}"><span>${d.total ? d.total.toLocaleString() : ''}</span><i style="height:${d.total / max * 75}%"></i>${d.label}</div>`).join('')}</div></div>
+      <h3>Naye / Verifying orders</h3>${table(ORDER_HEADS, sorted().slice(0, 6).map(orderRow))}
+      <h3>Kam stock (5 ya kam)</h3>${table(['Product', 'Stock', ''], low.map(p => `<tr><td>${esc(p.name)}</td><td>${p.stock || 0}</td><td><button class="alt" onclick="editProduct('${p.id}')">Edit</button></td></tr>`))}`;
+  },
+  orders() {
+    const s = q.orders.toLowerCase();
+    const list = sorted().filter(o => (q.status === 'all' || o.status === q.status) && [o.orderNo, o.paymentRef, o.customer?.name, o.customer?.phone, o.customer?.city].join(' ').toLowerCase().includes(s));
+    $('view').innerHTML = head('Orders', `<input type="text" id="oq" data-keep="1" placeholder="Order, Till ID, naam, phone..." value="${esc(q.orders)}" oninput="q.orders=this.value;render()">
+      <select onchange="q.status=this.value;render()">${['all', ...STATUS].map(x => `<option ${x === q.status ? 'selected' : ''}>${x}</option>`).join('')}</select>
+      <button class="alt" onclick="exportCsv()">CSV Download</button>`) + table(ORDER_HEADS, list.map(orderRow));
+  },
+  products() {
+    const s = q.products.toLowerCase();
+    const cats = [...new Set(data.products.map(p => p.category))];
+    const list = data.products.filter(p => (q.cat === 'all' || p.category === q.cat) && [p.name, p.brand, p.subcategory].join(' ').toLowerCase().includes(s));
+    $('view').innerHTML = head('Products', `<input type="text" id="pq" data-keep="1" placeholder="Search..." value="${esc(q.products)}" oninput="q.products=this.value;render()">
+      <select onchange="q.cat=this.value;render()"><option value="all">All categories</option>${cats.map(c => `<option ${c === q.cat ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
+      <button onclick="editProduct()">+ Naya Product</button>
+      <button class="alt" onclick="bulk('show')">Show</button><button class="alt" onclick="bulk('hide')">Hide</button><button class="bad" onclick="bulk('delete')">Delete selected</button>
+      ${data.products.length ? '' : '<button class="alt" onclick="importDemo()">Demo products import karein</button>'}`)
+      + table(['✓', 'Photo', 'Name', 'Category', 'Price', 'Stock', 'Status', ''], list.map(p => `<tr><td><input type="checkbox" ${picked.has(p.id) ? 'checked' : ''} onchange="this.checked?picked.add('${p.id}'):picked.delete('${p.id}')"></td><td><img src="${cleanUrl(p.images?.[0])}" alt=""></td><td><b>${esc(p.name)}</b><br>${esc(p.brand)}</td><td>${esc(p.category)}<br>${esc(p.subcategory)}</td><td>${rs(p.price)}</td><td>${p.stock || 0}</td><td><span class="tag">${p.active ? 'Live' : 'Hidden'}</span>${p.isFlashSale ? ' <span class="tag">Flash</span>' : ''}</td><td><button class="alt" onclick="editProduct('${p.id}')">Edit</button> <button class="alt" onclick="copyProduct('${p.id}')">Copy</button> <button class="bad" onclick="remove('products','${p.id}')">Delete</button></td></tr>`));
+  },
+  categories() {
+    if ($('cName')) { $('catList').innerHTML = catTable(); return; }
+    $('view').innerHTML = head('Categories') + `<form class="card row" onsubmit="addCategory(event)">
+      <input id="cName" placeholder="Category (e.g. Women)" required maxlength="40">
+      <input id="cSubs" placeholder="Subcategories, comma se" style="flex:1;min-width:180px">
+      <input id="cOrder" type="number" min="0" placeholder="Order (1,2..)" style="width:110px">
+      <input id="cIcon" placeholder="FA Icon (e.g. fa-shirt)" style="width:160px">
+      <button>Save</button></form><div id="catList">${catTable()}</div>`;
+  },
+  coupons() {
+    if ($('kCode')) { $('kList').innerHTML = couponTable(); return; }
+    $('view').innerHTML = head('Coupons') + `<form class="card row" onsubmit="addCoupon(event)">
+      <input id="kCode" placeholder="CODE" required pattern="[A-Za-z0-9_\\-]{2,20}">
+      <select id="kType"><option value="percent">Percent %</option><option value="fixed">Fixed Rs.</option></select>
+      <input id="kValue" type="number" min="1" placeholder="Value" required>
+      <input id="kMin" type="number" min="0" placeholder="Min order Rs.">
+      <input id="kExp" type="date" title="Expiry (optional)"><button>Save</button></form><div id="kList">${couponTable()}</div>`;
+  },
+  hotsale() {
+    const s = data.settings;
+    if (!$('hotForm')) $('view').innerHTML = head('Hot Sale') + `<form class="card form" id="hotForm" onsubmit="saveHot(event)">
+      <label>Sale ka naam<input id="hTitle" value="${esc(s.flashTitle || 'GZVELVET Hot Sale')}"></label>
+      <label>Khatam hone ka waqt (timer)<input id="hEnd" type="datetime-local" value="${esc(s.flashEnd || '')}"></label>
+      <label class="full"><span><input type="checkbox" id="hOn" ${s.flashOn === false ? '' : 'checked'}> Hot Sale store par chalu</span></label>
+      <div class="full"><button>Save</button></div></form>
+      <div class="card row"><input id="hq" type="text" data-keep="1" placeholder="Product search..." oninput="q.hot=this.value;render()">
+      <input id="hPct" type="number" min="1" max="90" placeholder="Discount % (optional)"></div>
+      <p>"Add" dabane par % likha ho to wo discount bhi lag jata hai. Timer khatam hone par section chhup jata hai, lekin prices khud wapas nahi hotin; "Remove" dabayein.</p><div id="hotList"></div>`;
+    const list = data.products.filter(p => String(p.name).toLowerCase().includes(q.hot.toLowerCase())).sort((a, b) => !!b.isFlashSale - !!a.isFlashSale);
+    $('hotList').innerHTML = table(['Product', 'Original', 'Sale price', 'Hot Sale', ''], list.map(p => `<tr><td>${esc(p.name)}</td><td>${rs(p.regularPrice || p.price)}</td><td>${rs(p.price)}</td><td>${p.isFlashSale ? '<span class="tag">Yes</span>' : 'No'}</td><td>${p.isFlashSale ? `<button class="bad" onclick="hot('${p.id}',false)">Remove</button>` : `<button onclick="hot('${p.id}',true)">Add</button>`}</td></tr>`));
+  },
+  discounts() {
+    const s = data.settings;
+    const cats = [...new Set(data.products.map(p => p.category))];
+    const on = data.products.filter(p => p.price < p.regularPrice);
+    const list = table(['Product', 'Category', 'Original', 'Abhi', 'Off', ''], on.map(p => `<tr><td>${esc(p.name)}</td><td>${esc(p.category)}</td><td>${rs(p.regularPrice)}</td><td>${rs(p.price)}</td><td>${Math.round((1 - p.price / p.regularPrice) * 100)}%</td><td><button class="bad" onclick="unDiscount('${p.id}')">Discount hatayein</button></td></tr>`));
+    if ($('dPct')) { $('dList').innerHTML = list; return; }
+    $('view').innerHTML = head('Discounts')
+      + `<form class="card form" onsubmit="saveNewUserDiscount(event)">
+          <h3 class="full">New User Welcome Discount (1 Product, 1 Time)</h3>
+          <label><span><input type="checkbox" id="dNewOn" ${s.newUserDiscountOn ? 'checked' : ''}> New User Discount ON (Naye account ko apni pasand ki 1 product par discount milega)</span></label>
+          <label>Discount %<input id="dNewPct" type="number" min="1" max="90" value="${esc(s.newUserDiscountPct ?? 10)}"></label>
+          <div class="full"><button>Save New User Discount</button></div>
+        </form>`
+      + `<div class="card row"><select id="dCat"><option value="all">Tamam products</option>${cats.map(c => `<option>${esc(c)}</option>`).join('')}</select>
+      <input id="dPct" type="number" min="1" max="90" placeholder="Discount %"><button onclick="bulkDiscount(false)">Discount lagayein</button><button class="bad" onclick="bulkDiscount(true)">Discount khatam karein</button></div><div id="dList">${list}</div>`;
+  },
+  reviews() {
+    const rows = [...data.reviews].sort((a, b) => (dateOf(b) || 0) - (dateOf(a) || 0)).map(r => `<tr>
+      <td>${esc(fmt(r))}</td>
+      <td><b>${esc(r.productName || r.productId)}</b></td>
+      <td>${esc(r.userName || 'Customer')}<br><small style="color:var(--m)">Order: ${esc(r.orderNo || '-')}</small></td>
+      <td><span class="tag">${'★'.repeat(Math.max(1, Math.min(5, Number(r.rating) || 5)))} (${esc(r.rating)})</span></td>
+      <td style="max-width:300px">${esc(r.comment)}</td>
+      <td><button class="bad" onclick="remove('reviews','${esc(r.id)}')">Delete</button></td>
+    </tr>`);
+    $('view').innerHTML = head('Customer Reviews') + table(['Date', 'Product', 'Customer', 'Rating', 'Comment', ''], rows);
+  },
+  users() {
+    const s = q.users.toLowerCase();
+    const isBlocked = id => data.blocked.some(b => b.id === id);
+    const rows = data.users.filter(u => [u.name, u.email, u.phone].join(' ').toLowerCase().includes(s)).map(u => {
+      const mine = data.orders.filter(o => o.uid === u.id);
+      return `<tr><td><b>${esc(u.name)}</b><br><small style="color:var(--m)">${u.newUserDiscountUsed ? 'Welcome disc used' : 'Welcome disc unused'}</small></td><td>${esc(u.email)}</td><td>${esc(u.phone)}</td><td>${mine.length}</td><td>${rs(mine.filter(o => o.status === 'delivered').reduce((n, o) => n + o.total, 0))}</td><td><span class="tag">${isBlocked(u.id) ? 'Blocked' : 'Active'}</span></td>
+        <td><button class="alt" onclick="editUser('${u.id}')">Edit</button> <button class="alt" onclick="resetUser('${u.id}')">Password reset</button> <button class="alt" onclick="blockUser('${u.id}')">${isBlocked(u.id) ? 'Unblock' : 'Block'}</button> <button class="bad" onclick="removeUser('${u.id}')">Remove</button></td></tr>`;
+    });
+    const gone = data.blocked.filter(b => !data.users.some(u => u.id === b.id));
+    $('view').innerHTML = head('Users', `<input id="uq" type="text" data-keep="1" placeholder="Naam, email, phone..." value="${esc(q.users)}" oninput="q.users=this.value;render()"><button onclick="editUser()">+ Naya User</button>`)
+      + table(['Name', 'Email', 'Phone', 'Orders', 'Delivered spend', 'Status', ''], rows)
+      + (gone.length ? '<h3>Removed users</h3>' + table(['Email', ''], gone.map(b => `<tr><td>${esc(b.email || b.id)}</td><td><button class="alt" onclick="restoreUser('${b.id}')">Wapas layein</button></td></tr>`)) : '');
+  },
+  banners() {
+    const list = data.settings.banners || [];
+    $('view').innerHTML = head('Banners', '<button class="alt" onclick="addBanner()">+ Naya Banner</button>') + `<form id="bannerForm" onsubmit="saveBanners(event)"><div id="bannerRows"></div><button>Save Banners</button></form><p>Koi banner na ho to store ke purane 2 banners dikhte hain.</p>`;
+    list.filter(b => b.image || b.title).forEach(addBanner);
+  },
+  reports() {
+    const inRange = data.orders.filter(o => { const d = dateOf(o); return d && (!q.from || day(d) >= q.from) && (!q.to || day(d) <= q.to); });
+    const sold = inRange.filter(o => o.status === 'delivered');
+    const group = (list, key) => { const m = new Map(); list.forEach(x => { const [k, qty, amt] = key(x); const v = m.get(k) || [0, 0]; m.set(k, [v[0] + qty, v[1] + amt]); }); return [...m].sort((a, b) => b[1][1] - a[1][1]); };
+    const rows = g => g.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v[0]}</td><td>${rs(v[1])}</td></tr>`);
+    const total = sold.reduce((n, o) => n + o.total, 0);
+    $('view').innerHTML = head('Reports', `<input type="date" value="${esc(q.from)}" onchange="q.from=this.value;render()"><input type="date" value="${esc(q.to)}" onchange="q.to=this.value;render()">`)
+      + `<div class="cards"><div class="card">Orders<b class="big">${inRange.length}</b></div><div class="card">Delivered sales<b class="big">${rs(total)}</b></div><div class="card">Average order<b class="big">${rs(sold.length ? Math.round(total / sold.length) : 0)}</b></div></div>
+      <h3>Top products (delivered)</h3>${table(['Product', 'Qty', 'Sales'], rows(group(sold.flatMap(o => o.items), i => [i.name, i.qty, i.qty * i.price])))}
+      <h3>Status ke hisab se</h3>${table(['Status', 'Orders', 'Value'], rows(group(inRange, o => [o.status, 1, o.total])))}
+      <h3>City ke hisab se (delivered)</h3>${table(['City', 'Orders', 'Sales'], rows(group(sold, o => [o.customer?.city || '-', 1, o.total])))}`;
+  },
+  pages() {
+    const s = data.settings;
+    const area = (label, id, v, hint = '') => `<label class="full">${label}<textarea id="${id}" rows="5" maxlength="4000" placeholder="${hint}">${esc(v || '')}</textarea></label>`;
+    $('view').innerHTML = head('Pages & FAQ') + `<form class="card form" onsubmit="savePages(event)">
+      ${area('About Us', 'pAbout', s.about, 'Apne store ke baare mein likhein')}
+      ${area('Delivery Information', 'pDelivery', s.deliveryInfo, 'Delivery kitne din mein hoti hai')}
+      ${area('Return & Exchange Policy', 'pReturn', s.returnPolicy)}
+      ${area('Privacy Policy', 'pPrivacy', s.privacy)}
+      ${area('FAQ (har line: Sawal | Jawab)', 'pFaq', s.faq, 'COD hai? | Ji haan')}
+      <div class="full"><button>Save Pages</button></div></form><p>Jo box khali hoga wo store par nazar nahi aayega.</p>`;
+  },
+  settings() {
+    const s = data.settings;
+    const f = (label, id, v, type = 'text', cls = '', extra = '') => `<label class="${cls}">${label}<input id="${id}" type="${type}" value="${esc(v)}" ${extra}></label>`;
+    const c = (label, id, on, extra = '') => `<label><span><input type="checkbox" id="${id}" ${on ? 'checked' : ''} ${extra}> ${label}</span></label>`;
+    $('view').innerHTML = head('Settings') + `<form class="card form" onsubmit="saveSettings(event)">
+      <h3 class="full">Store & Welcome Offer</h3>
+      ${c('Store orders ke liye khula hai', 'sOpen', s.storeOpen !== false)}${f('Band hone par message', 'sClosed', s.closedMessage || '')}
+      ${c('New User 10% Welcome Discount ON (1 product par 1 baar)', 'sNewDiscOn', !!s.newUserDiscountOn)}
+      ${f('New User Discount %', 'sNewDiscPct', s.newUserDiscountPct ?? 10, 'number', '', 'min="1" max="90"')}
+      ${f('Announcement (upar wali patti)', 'sAnn', s.announcement || '', 'text', 'full')}
+
+      <h3 class="full">Delivery</h3>
+      ${f('Delivery fee (Rs.)', 'sShip', s.shippingFee ?? 250, 'number')}${f('Free delivery is amount se', 'sFree', s.freeShippingThreshold ?? 5000, 'number')}
+      ${f('Cities (comma se)', 'sCities', s.cities || 'Lahore, Karachi, Islamabad', 'text', 'full')}
+
+      <h3 class="full">Payment Methods & Till ID / QR Code</h3>
+      ${c('Cash on Delivery (COD)', 'sCod', s.cod !== false)}
+      ${c('Bank Transfer', 'sBank', s.bank !== false)}
+      <label class="full">Bank account details<textarea id="sBankInfo" rows="2">${esc(s.bankDetails || '')}</textarea></label>
+
+      <div class="full" style="border-top:1px dashed var(--b);padding-top:12px;margin-top:4px;"></div>
+      ${c('Till ID / QR Code Payment ON', 'sTillOn', !!s.tillOn, 'onchange="previewAdminQr()"')}
+      ${f('Till ID (Customer scan karega)', 'sTillId', s.tillId || '', 'text', '', 'placeholder="e.g. 12345678" oninput="previewAdminQr()"')}
+      ${f('Wallet / Bank Channel (e.g. JazzCash / Easypaisa / Raast)', 'sTillLabel', s.tillLabel || 'JazzCash / Easypaisa', 'text', '', 'oninput="previewAdminQr()"')}
+      ${f('Merchant / Account Title', 'sTillTitle', s.tillTitle || 'GZVELVET Store', 'text', '', 'oninput="previewAdminQr()"')}
+      ${f('Optional: Raw Base QR Code String (agar apni static Till QR scan text paste karni ho)', 'sTillQrRaw', s.tillQrRaw || '', 'text', 'full', 'placeholder="000201... (khali chhorein to Till ID se auto QR banega)" oninput="previewAdminQr()"')}
+      <div class="full qr-preview-box" id="adminQrWrap">
+        <div class="qr-frame" id="adminQrBox"></div>
+        <div style="flex:1;min-width:200px">
+          <b>Live Till QR Code Preview</b>
+          <p id="adminQrText" style="color:var(--m);font-size:13px;margin:6px 0 10px">Till ID ON karke ID likhein — niche QR automatically ban jayega. User ke checkout par exact order amount auto-encode hoga.</p>
+          <button type="button" class="alt" onclick="downloadAdminQr()"><i class="fa-solid fa-download"></i> QR PNG Download</button>
+        </div>
+      </div>
+
+      <div class="full" style="border-top:1px dashed var(--b);padding-top:12px;margin-top:4px;"></div>
+      ${c('Manual Payment Number ON (Number show/hide)', 'sManualOn', !!s.manualNumOn)}
+      ${f('Manual Payment Number', 'sManualNum', s.manualNumber || '', 'text', '', 'placeholder="03XX-XXXXXXX"')}
+      ${f('Account Title / Wallet Name', 'sManualLabel', s.manualLabel || 'Easypaisa / JazzCash', 'text', 'full')}
+      <label class="full">Manual Payment Instructions<textarea id="sManualNote" rows="2" placeholder="Payment bhej kar apni Till / Trx ID likhein">${esc(s.manualNote || '')}</textarea></label>
+
+      <h3 class="full">Contact & Social</h3>
+      ${f('Email', 'sEmail', s.email || '', 'email')}${f('Phone', 'sPhone', s.phone || '')}${f('WhatsApp', 'sWa', s.whatsapp || '')}
+      ${f('Facebook link', 'sFb', s.facebook || '', 'url')}${f('Instagram link', 'sIg', s.instagram || '', 'url')}${f('TikTok link', 'sTt', s.tiktok || '', 'url')}
+      <div class="full"><button>Save Settings</button></div></form>`;
+    previewAdminQr();
+  }
+};
+
+function previewAdminQr() {
+  const box = $('adminQrBox'), txt = $('adminQrText');
+  if (!box) return;
+  const on = $('sTillOn')?.checked, till = val('sTillId'), raw = val('sTillQrRaw');
+  if (!on || (!till && !raw)) {
+    box.innerHTML = '<div style="width:140px;height:140px;display:grid;place-items:center;color:#999;font-size:12px;text-align:center">Till QR Off</div>';
+    if (txt) txt.textContent = on ? 'QR generate karne ke liye Till ID likhein.' : 'Till ID / QR payment abhi OFF hai.';
+    return;
+  }
+  try {
+    const payload = GZQR.buildEmvPayload({ tillId: till, label: val('sTillLabel'), title: val('sTillTitle'), rawBase: raw, amount: 0, orderRef: 'GZ-TILL' });
+    box.innerHTML = GZQR.toSvg(payload, 150);
+    if (txt) txt.innerHTML = `Till ID: <b>${esc(till || 'Raw QR')}</b> · Channel: <b>${esc(val('sTillLabel') || 'Wallet')}</b><br><small>Checkout par customer jo item select karega uski exact qeemat QR mein auto-set ho jayegi.</small>`;
+  } catch (e) {
+    box.innerHTML = '<div style="width:140px;height:140px;display:grid;place-items:center;color:#C0392B;font-size:12px">QR error</div>';
+  }
+}
+function downloadAdminQr() {
+  const till = val('sTillId'), raw = val('sTillQrRaw');
+  if (!till && !raw) return toast('Pehle Till ID likhein');
+  const payload = GZQR.buildEmvPayload({ tillId: till, label: val('sTillLabel'), title: val('sTillTitle'), rawBase: raw, amount: 0, orderRef: 'GZ-TILL' });
+  const a = document.createElement('a');
+  a.href = GZQR.toPngDataUrl(payload, 10);
+  a.download = `gzvelvet-till-${till || 'qr'}.png`;
+  a.click();
+}
+
+/* ---------- orders ---------- */
+function viewOrder(id) {
+  const o = data.orders.find(x => x.id === id);
+  if (!o) return;
+  const c = o.customer || {}, issue = priceIssue(o);
+  let wa = String(c.phone || '').replace(/\D/g, '');
+  if (wa.startsWith('0')) wa = '92' + wa.slice(1);
+  const msg = encodeURIComponent(`Assalam o Alaikum ${c.name}, GZVELVET Store se aap ke order ${o.orderNo} (${rs(o.total)}) ke baare mein.`);
+  $('dlg').innerHTML = `<div class="top"><h2>GZVELVET Store - ${esc(o.orderNo)}</h2><button class="alt" onclick="$('dlg').close()">Close</button></div>
+    <p>${esc(fmt(o))} · <b>${esc(o.payment)}</b> · ${statusTag(o.status)}</p>
+    ${o.paymentRef ? `<div class="pay-box"><b>Customer Till / Transaction ID:</b> <span class="tag verify" style="font-size:14px">${esc(o.paymentRef)}</span><br><small style="color:var(--m)">Payable amount: ${rs(o.total)}</small></div>` : ''}
+    <p><b>${esc(c.name)}</b> · ${esc(c.phone)} ${esc(c.email)}<br>${esc(c.address)}, ${esc(c.city)}${c.note ? '<br>Customer Note: ' + esc(c.note) : ''}</p>
+    ${issue ? `<p class="card noprint" style="color:#C0392B">⚠️ Verify karne se pehle check karein: ${esc(issue)}</p>` : ''}
+    ${table(['Item', 'Size / Color', 'Qty', 'Price', 'Total'], (o.items || []).map(i => `<tr><td>${esc(i.name)}</td><td>${esc(i.size)} / ${esc(i.color)}</td><td>${esc(i.qty)}</td><td>${rs(i.price)}</td><td>${rs(i.price * i.qty)}</td></tr>`))}
+    <p style="text-align:right">Subtotal ${rs(o.subtotal)}<br>
+    ${o.newUserDiscount?.applied ? `New User (${esc(o.newUserDiscount.percent)}% on ${esc(o.newUserDiscount.productName)}): -${rs(o.newUserDiscount.amount)}<br>` : ''}
+    Discount ${rs(o.discount)} ${esc(o.coupon)}<br>Shipping ${rs(o.shipping)}<br><b>Total ${rs(o.total)}</b></p>
+    <div class="noprint" style="margin:12px 0">
+      <label style="display:grid;gap:5px;font-weight:600;font-size:13px">Admin Note (User ko Order Page par nazar aayega)
+        <textarea id="oAdminNote" rows="2" maxlength="500" placeholder="e.g. Payment verify ho gayi hai! Aapka parcel aaj dispatch hoga.">${esc(o.adminNote || '')}</textarea>
+      </label>
+    </div>
+    <div class="row noprint">
+      ${['verifying', 'pending'].includes(o.status) ? `<button class="ok" onclick="verifyAndAccept('${o.id}')"><i class="fa-solid fa-check"></i> Verify &amp; Accept</button>` : ''}
+      <select id="oStatus">${STATUS.map(s => `<option ${s === o.status ? 'selected' : ''}>${s}</option>`).join('')}</select>
+      <button onclick="setStatus('${o.id}')">Save Status &amp; Note</button>
+      <button class="alt" onclick="window.print()">Print Invoice</button>
+      <button class="alt" onclick="window.open('https://wa.me/${wa}?text=${msg.replace(/'/g, '%27')}','_blank','noopener')">WhatsApp</button>
+      <button class="bad" onclick="deleteOrder('${o.id}')">Delete</button>
+    </div>`;
+  if (!$('dlg').open) $('dlg').showModal();
+}
+function verifyAndAccept(id) {
+  if ($('oStatus')) $('oStatus').value = 'confirmed';
+  if ($('oAdminNote') && !$('oAdminNote').value.trim()) {
+    $('oAdminNote').value = 'Payment verify ho gayi aur aapka order confirm kar diya gaya hai!';
+  }
+  setStatus(id);
+}
+/* confirm par stock kam, cancel/pending/verifying par wapas */
+async function setStatus(id) {
+  const status = $('oStatus').value;
+  const adminNote = val('oAdminNote');
+  const done = await run(() => db.runTransaction(async t => {
+    const ref = db.collection('orders').doc(id), o = (await t.get(ref)).data();
+    if (!o) throw new Error('Order nahi mila');
+    const need = ['confirmed', 'shipped', 'delivered'].includes(status);
+    const update = { status, adminNote };
+    if (status === 'confirmed' && !o.verifiedAt) update.verifiedAt = firebase.firestore.FieldValue.serverTimestamp();
+    if (status === 'delivered' && !o.deliveredAt) update.deliveredAt = firebase.firestore.FieldValue.serverTimestamp();
+    if (need !== !!o.stockDeducted) {
+      const qty = {};
+      (o.items || []).forEach(i => {
+        if (!Number.isInteger(i.qty) || i.qty < 1) throw new Error('Order mein ghalat quantity hai');
+        qty[i.id] = (qty[i.id] || 0) + i.qty;
+      });
+      const refs = Object.keys(qty).map(k => db.collection('products').doc(k));
+      const snaps = [];
+      for (const r of refs) snaps.push(await t.get(r));
+      snaps.forEach((s, n) => {
+        if (!s.exists) return;
+        const left = (s.data().stock || 0) + (need ? -1 : 1) * qty[refs[n].id];
+        if (left < 0) throw new Error('Stock kam hai: ' + s.data().name);
+        t.update(refs[n], { stock: left });
+      });
+      update.stockDeducted = need;
+    }
+    t.update(ref, update);
+  }), 'Order update ho gaya');
+  if (done) $('dlg').close();
+}
+async function deleteOrder(id) {
+  if (!confirm('Yeh order hamesha ke liye delete karein? (Agar stock kata tha to wapas add ho jayega)')) return;
+  const done = await run(() => db.runTransaction(async t => {
+    const ref = db.collection('orders').doc(id), snap = await t.get(ref);
+    if (!snap.exists) return;
+    const o = snap.data();
+    if (o.stockDeducted) {
+      const qty = {};
+      (o.items || []).forEach(i => { if (i.id && Number.isInteger(i.qty)) qty[i.id] = (qty[i.id] || 0) + i.qty; });
+      const refs = Object.keys(qty).map(k => db.collection('products').doc(k));
+      const snaps = [];
+      for (const r of refs) snaps.push(await t.get(r));
+      snaps.forEach((s, n) => {
+        if (s.exists) t.update(refs[n], { stock: (s.data().stock || 0) + qty[refs[n].id] });
+      });
+    }
+    t.delete(ref);
+  }), 'Order delete ho gaya');
+  if (done) $('dlg').close();
+}
+function exportCsv() {
+  const cell = v => { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+  const rows = [['Order', 'Date', 'Name', 'Phone', 'City', 'Address', 'Items', 'Total', 'Payment', 'Till/Trx ID', 'Status', 'Admin Note']]
+    .concat(sorted().map(o => [o.orderNo, fmt(o), o.customer?.name, o.customer?.phone, o.customer?.city, o.customer?.address, (o.items || []).map(i => `${i.qty}x ${i.name} (${i.size})`).join('; '), o.total, o.payment, o.paymentRef || '', o.status, o.adminNote || '']));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\uFEFF' + rows.map(r => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv' }));
+  a.download = 'orders.csv'; a.click(); URL.revokeObjectURL(a.href);
+}
+
+/* ---------- products ---------- */
+function editProduct(id) {
+  const p = data.products.find(x => x.id === id) || { active: true, stock: 10 };
+  editImages = [...(p.images || [])];
+  const f = (label, fid, v, extra = '', cls = '') => `<label class="${cls}">${label}<input id="${fid}" value="${esc(v)}" ${extra}></label>`;
+  const cats = [...new Set([...data.categories.map(c => c.name), ...data.products.map(x => x.category)])];
+  const subs = [...new Set([...data.categories.flatMap(c => c.subs || []), ...data.products.map(x => x.subcategory)])];
+  $('dlg').innerHTML = `<div class="top"><h2>${id ? 'Product Edit' : 'Naya Product'}</h2><button class="alt" onclick="$('dlg').close()">Close</button></div>
+    <form class="form" onsubmit="saveProduct(event,'${id || ''}')">
+      ${f('Name', 'fName', p.name, 'required maxlength="100"', 'full')}
+      ${f('Brand', 'fBrand', p.brand)}
+      ${f('Category', 'fCat', p.category, 'required list="catOpts"')}
+      ${f('Subcategory', 'fSub', p.subcategory, 'required list="subOpts"')}
+      ${f('Fabric / Material', 'fFab', p.fabric)}
+      ${f('Sale price (Rs.)', 'fPrice', p.price, 'type="number" min="1" required')}
+      ${f('Original price (Rs.)', 'fReg', p.regularPrice, 'type="number" min="0"')}
+      ${f('Stock', 'fStock', p.stock, 'type="number" min="0" step="1" required')}
+      ${f('Badge (New, Sale...)', 'fBadge', p.badge, 'maxlength="20"')}
+      ${f('Sizes (comma se)', 'fSizes', (p.sizes || []).join(', '))}
+      ${f('Colors (comma se)', 'fColors', (p.colors || []).join(', '))}
+      <label class="full">Description<textarea id="fDesc" rows="3" maxlength="1500">${esc(p.description)}</textarea></label>
+      <label class="full">Photo upload (max 4)<input type="file" accept="image/*" multiple onchange="addFiles(this)"></label>
+      <label class="full">Ya photo ka link<span class="row"><input id="fUrl" type="text" placeholder="https://..." style="flex:1"><button type="button" class="alt" onclick="addUrl()">Add</button></span></label>
+      <div class="full row" id="thumbs"></div>
+      <label><span><input type="checkbox" id="fActive" ${p.active ? 'checked' : ''}> Store par dikhayein</span></label>
+      <label><span><input type="checkbox" id="fFlash" ${p.isFlashSale ? 'checked' : ''}> Flash sale mein shamil</span></label>
+      <div class="full"><button id="fSave">Save Product</button></div>
+      <datalist id="catOpts">${cats.map(c => `<option value="${esc(c)}">`).join('')}</datalist>
+      <datalist id="subOpts">${subs.map(c => `<option value="${esc(c)}">`).join('')}</datalist>
+    </form>`;
+  thumbs();
+  $('dlg').showModal();
+}
+function thumbs() {
+  $('thumbs').innerHTML = editImages.map((u, i) => `<span style="text-align:center"><img src="${cleanUrl(u)}" alt="" style="width:70px;height:88px;object-fit:cover;border-radius:6px;display:block"><button type="button" class="bad" onclick="editImages.splice(${i},1);thumbs()">×</button></span>`).join('');
+}
+function addUrl() {
+  const u = cleanUrl(val('fUrl'));
+  if (!u) return toast('Sahi https:// link dalein');
+  if (editImages.length >= 4) return toast('Max 4 photos');
+  editImages.push(u); $('fUrl').value = ''; thumbs();
+}
+function shrink(file) {
+  return new Promise((ok, fail) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const scale = Math.min(1, 800 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+      const g = c.getContext('2d');
+      g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+      g.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); ok(c.toDataURL('image/jpeg', 0.72));
+    };
+    img.onerror = () => fail(new Error('Photo parhi nahi gayi'));
+    img.src = url;
+  });
+}
+async function addFiles(input) {
+  for (const file of input.files) {
+    if (editImages.length >= 4) { toast('Max 4 photos'); break; }
+    await run(async () => editImages.push(await shrink(file)));
+  }
+  input.value = ''; thumbs();
+}
+async function saveProduct(e, id) {
+  e.preventDefault();
+  if (editImages.join('').length > 900000) return toast('Photos bohat bari hain, kuch hata dein');
+  const price = num('fPrice');
+  const doc = {
+    name: val('fName'), brand: val('fBrand'), category: val('fCat'), subcategory: val('fSub'), fabric: val('fFab'),
+    price, regularPrice: Math.max(num('fReg'), price), stock: Math.floor(num('fStock')), badge: val('fBadge'),
+    sizes: split(val('fSizes')), colors: split(val('fColors')), description: val('fDesc'), images: editImages,
+    active: $('fActive').checked, isFlashSale: $('fFlash').checked
+  };
+  $('fSave').disabled = true;
+  const col = db.collection('products');
+  const done = await run(async () => {
+    await (id ? col.doc(id).update(doc) : col.add(doc));
+    await ensureSettings();
+  }, 'Product save ho gaya');
+  if (done) $('dlg').close(); else $('fSave').disabled = false;
+}
+function ensureSettings() { return db.collection('settings').doc('store').set({ initialized: true }, { merge: true }); }
+async function importDemo() {
+  if (!confirm('index.html ke demo products Firestore mein add karein? (Stock 20 hoga, baad mein edit/delete kar sakte hain)')) return;
+  await run(async () => {
+    const html = await (await fetch('index.html')).text();
+    const m = html.match(/let PRODUCTS = (\[[\s\S]*?\n    \]);/);
+    if (!m) throw new Error('Demo list nahi mili');
+    const list = Function('return ' + m[1])();
+    const batch = db.batch();
+    list.forEach(({ id, colors, inStock, discountPercent, ...p }) => batch.set(db.collection('products').doc(id), { ...p, colors: colors.map(c => c.name), stock: 20, active: true }));
+    [...new Set(list.map(p => p.category))].forEach((name, idx) => batch.set(db.collection('categories').doc(slug(name)), { name, subs: [...new Set(list.filter(p => p.category === name).map(p => p.subcategory))], order: idx + 1 }));
+    batch.set(db.collection('settings').doc('store'), { initialized: true }, { merge: true });
+    await batch.commit();
+  }, 'Demo products import ho gaye');
+}
+
+/* ---------- categories, coupons, settings ---------- */
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'cat';
+const catTable = () => table(['Order', 'Category', 'Subcategories', 'Icon', 'Products', ''], [...data.categories].sort((a, b) => (a.order || 0) - (b.order || 0)).map(c => `<tr><td>${esc(c.order || 0)}</td><td><b>${esc(c.name)}</b></td><td>${esc((c.subs || []).join(', '))}</td><td>${esc(c.icon || 'fa-tag')}</td><td>${data.products.filter(p => p.category === c.name).length}</td><td><button class="alt" onclick="editCategory('${esc(c.id)}')">Edit</button> <button class="bad" onclick="remove('categories','${esc(c.id)}')">Delete</button></td></tr>`));
+function editCategory(id) {
+  const c = data.categories.find(x => x.id === id);
+  $('cName').value = c.name; $('cSubs').value = (c.subs || []).join(', ');
+  $('cOrder').value = c.order || 0; $('cIcon').value = c.icon || '';
+  $('cName').focus();
+}
+async function addCategory(e) {
+  e.preventDefault();
+  const form = e.target;
+  if (await run(() => db.collection('categories').doc(slug(val('cName'))).set({ name: val('cName'), subs: split(val('cSubs')), order: Math.floor(num('cOrder')), icon: val('cIcon') || 'fa-tag' }), 'Category save ho gayi')) form.reset();
+}
+const couponTable = () => table(['Code', 'Discount', 'Min order', 'Expiry', 'Status', ''], data.coupons.map(c => `<tr><td><b>${esc(c.id)}</b></td><td>${c.type === 'percent' ? esc(c.value) + '%' : rs(c.value)}</td><td>${rs(c.minSpend)}</td><td>${esc(c.expires || '-')}</td><td><span class="tag">${c.active ? 'Active' : 'Off'}</span></td><td><button class="alt" onclick="toggleCoupon('${esc(c.id)}')">${c.active ? 'Band karein' : 'Chalu karein'}</button> <button class="bad" onclick="remove('coupons','${esc(c.id)}')">Delete</button></td></tr>`));
+async function addCoupon(e) {
+  e.preventDefault();
+  const form = e.target, type = val('kType'), value = num('kValue');
+  if (type === 'percent' && value > 90) return toast('Percent 90 se zyada nahi');
+  if (await run(() => db.collection('coupons').doc(val('kCode').toUpperCase()).set({ type, value, minSpend: num('kMin'), expires: val('kExp'), active: true }), 'Coupon save ho gaya')) form.reset();
+}
+function toggleCoupon(id) { const c = data.coupons.find(x => x.id === id); run(() => db.collection('coupons').doc(id).update({ active: !c.active })); }
+
+async function saveNewUserDiscount(e) {
+  e.preventDefault();
+  const pct = Math.min(90, Math.max(1, Math.floor(num('dNewPct') || 10)));
+  await run(() => db.collection('settings').doc('store').set({
+    initialized: true,
+    newUserDiscountOn: $('dNewOn').checked,
+    newUserDiscountPct: pct
+  }, { merge: true }), 'New User Discount settings save ho gayi');
+}
+
+async function saveSettings(e) {
+  e.preventDefault();
+  const cod = $('sCod').checked, bank = $('sBank').checked, tillOn = $('sTillOn').checked, manualNumOn = $('sManualOn').checked;
+  if (!cod && !bank && !tillOn && !manualNumOn) return toast('Kam az kam ek payment tareeqa chalu rakhein');
+  if (tillOn && !val('sTillId') && !val('sTillQrRaw')) return toast('Till ID ON hai — Till ID ya QR string likhein');
+  if (manualNumOn && !val('sManualNum')) return toast('Manual Number ON hai — number likhein');
+  const pct = Math.min(90, Math.max(1, Math.floor(num('sNewDiscPct') || 10)));
+  await run(() => db.collection('settings').doc('store').set({
+    initialized: true,
+    storeOpen: $('sOpen').checked, closedMessage: val('sClosed'), announcement: val('sAnn'),
+    newUserDiscountOn: $('sNewDiscOn').checked, newUserDiscountPct: pct,
+    shippingFee: num('sShip'), freeShippingThreshold: num('sFree'), cities: val('sCities'),
+    cod, bank, bankDetails: val('sBankInfo'),
+    tillOn, tillId: val('sTillId'), tillLabel: val('sTillLabel'), tillTitle: val('sTillTitle'), tillQrRaw: val('sTillQrRaw'),
+    manualNumOn, manualNumber: val('sManualNum'), manualLabel: val('sManualLabel'), manualNote: val('sManualNote'),
+    email: val('sEmail'), phone: val('sPhone'), whatsapp: val('sWa'), facebook: val('sFb'), instagram: val('sIg'), tiktok: val('sTt')
+  }, { merge: true }), 'Settings save ho gayi');
+}
+
+async function savePages(e) {
+  e.preventDefault();
+  await run(() => db.collection('settings').doc('store').set({ initialized: true, about: val('pAbout'), deliveryInfo: val('pDelivery'), returnPolicy: val('pReturn'), privacy: val('pPrivacy'), faq: val('pFaq') }, { merge: true }), 'Pages save ho gaye');
+}
+
+/* ---------- hot sale & discounts ---------- */
+async function saveHot(e) {
+  e.preventDefault();
+  await run(() => db.collection('settings').doc('store').set({ initialized: true, flashTitle: val('hTitle'), flashEnd: val('hEnd'), flashOn: $('hOn').checked }, { merge: true }), 'Hot Sale save ho gayi');
+}
+const off = (p, pct) => ({ regularPrice: p.regularPrice || p.price, price: Math.max(1, Math.round((p.regularPrice || p.price) * (1 - pct / 100))) });
+function hot(id, add) {
+  const p = data.products.find(x => x.id === id), pct = num('hPct');
+  if (pct > 90) return toast('Discount 90% se zyada nahi');
+  const change = add ? { isFlashSale: true, ...(pct ? off(p, pct) : {}) } : { isFlashSale: false, price: p.regularPrice || p.price };
+  if (!add && !confirm('Hot Sale se hata kar original price wapas karein?')) return;
+  run(() => db.collection('products').doc(id).update(change), add ? 'Hot Sale mein add ho gaya' : 'Hata diya');
+}
+async function batched(list, fn) {
+  for (let i = 0; i < list.length; i += 400) {
+    const b = db.batch();
+    list.slice(i, i + 400).forEach(x => fn(b, x));
+    await b.commit();
+  }
+}
+async function bulkDiscount(clear) {
+  const cat = val('dCat'), pct = num('dPct');
+  if (!clear && (pct < 1 || pct > 90)) return toast('1 se 90 ke darmiyan % likhein');
+  const list = data.products.filter(p => cat === 'all' || p.category === cat);
+  if (!list.length || !confirm(`${list.length} products par ${clear ? 'discount khatam' : pct + '% discount'} karein?`)) return;
+  await run(() => batched(list, (b, p) => b.update(db.collection('products').doc(p.id), off(p, clear ? 0 : pct))), 'Ho gaya');
+}
+function unDiscount(id) { const p = data.products.find(x => x.id === id); run(() => db.collection('products').doc(id).update(off(p, 0)), 'Discount hata diya'); }
+
+/* ---------- products bulk ---------- */
+async function bulk(action) {
+  const ids = [...picked].filter(id => data.products.some(p => p.id === id));
+  if (!ids.length) return toast('Pehle products par tick lagayein');
+  if (action === 'delete' && !confirm(ids.length + ' products delete karein?')) return;
+  await run(() => batched(ids, (b, id) => action === 'delete' ? b.delete(db.collection('products').doc(id)) : b.update(db.collection('products').doc(id), { active: action === 'show' })), 'Ho gaya');
+  picked.clear(); render();
+}
+function copyProduct(id) {
+  const { id: _, ...p } = data.products.find(x => x.id === id);
+  run(() => db.collection('products').add({ ...p, name: p.name + ' (copy)', active: false }), 'Copy ban gayi (hidden hai)');
+}
+
+/* ---------- users ---------- */
+function editUser(id) {
+  const u = data.users.find(x => x.id === id) || {};
+  $('dlg').innerHTML = `<div class="top"><h2>${id ? 'User Edit' : 'Naya User'}</h2><button class="alt" onclick="$('dlg').close()">Close</button></div>
+    <form class="form" onsubmit="saveUser(event,'${id || ''}')">
+    <label>Name<input id="uName" required value="${esc(u.name)}"></label><label>Phone<input id="uPhone" value="${esc(u.phone)}"></label>
+    <label>Email<input id="uEmail" type="email" value="${esc(u.email)}" ${id ? 'readonly' : 'required'}></label>
+    ${id ? `<label><span><input type="checkbox" id="uDiscUsed" ${u.newUserDiscountUsed ? 'checked' : ''}> New User Discount Used</span></label>` : '<label>Password (kam az kam 6)<input id="uPass" type="password" minlength="6" required></label>'}
+    <div class="full"><button>Save</button></div></form>`;
+  $('dlg').showModal();
+}
+let second;
+async function saveUser(e, id) {
+  e.preventDefault();
+  const info = { name: val('uName'), phone: val('uPhone') };
+  const done = await run(async () => {
+    if (id) {
+      info.newUserDiscountUsed = !!$('uDiscUsed')?.checked;
+      return db.collection('users').doc(id).update(info);
+    }
+    second = second || firebase.initializeApp(firebaseConfig, 'second');
+    await second.auth().setPersistence('none');
+    const cred = await second.auth().createUserWithEmailAndPassword(val('uEmail'), $('uPass').value);
+    await db.collection('users').doc(cred.user.uid).set({ ...info, email: val('uEmail'), newUserDiscountUsed: false, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+    await second.auth().signOut();
+  }, 'User save ho gaya');
+  if (done) $('dlg').close();
+}
+function resetUser(id) {
+  const u = data.users.find(x => x.id === id);
+  if (!u?.email) return toast('Is user ka email nahi (phone/OTP account hai)');
+  run(() => auth.sendPasswordResetEmail(u.email), 'Reset email bhej di');
+}
+function blockUser(id) {
+  const u = data.users.find(x => x.id === id), ref = db.collection('blocked').doc(id);
+  const blocked = data.blocked.some(b => b.id === id);
+  if (!blocked && !confirm(u.name + ' ko block karein?')) return;
+  run(() => blocked ? ref.delete() : ref.set({ email: u.email || '', phone: u.phone || '' }), blocked ? 'Unblock ho gaya' : 'Block ho gaya');
+}
+async function removeUser(id) {
+  const u = data.users.find(x => x.id === id);
+  if (!confirm(u.name + ' ko remove karein? Wo block ho jayega aur list se hat jayega.')) return;
+  await run(async () => {
+    await db.collection('blocked').doc(id).set({ email: u.email || '', name: u.name || '', phone: u.phone || '' });
+    await db.collection('users').doc(id).delete();
+  }, 'User remove ho gaya');
+}
+async function restoreUser(id) {
+  const b = data.blocked.find(x => x.id === id);
+  await run(async () => {
+    await db.collection('users').doc(id).set({ name: b.name || b.email || b.phone || 'User', phone: b.phone || '', email: b.email || '' });
+    await db.collection('blocked').doc(id).delete();
+  }, 'User wapas aa gaya');
+}
+
+/* ---------- banners ---------- */
+function addBanner(b) {
+  b = b && b.image !== undefined ? b : {};
+  const row = document.createElement('div');
+  row.className = 'card form banner';
+  row.innerHTML = `<label class="full">Image link (https://)<input class="bi" value="${esc(b.image)}" placeholder="https://..."></label>
+    <label class="full">Ya photo upload<input type="file" accept="image/*"></label>
+    <label>Title<input class="bt" value="${esc(b.title)}"></label><label>Text<input class="bx" value="${esc(b.text)}"></label>
+    <div class="full"><button type="button" class="bad">Banner hatayein</button></div>`;
+  row.querySelector('[type=file]').onchange = e => run(async () => row.querySelector('.bi').value = await shrink(e.target.files[0]), 'Photo lag gayi, ab Save karein');
+  row.querySelector('button').onclick = () => row.remove();
+  $('bannerRows').appendChild(row);
+}
+async function saveBanners(e) {
+  e.preventDefault();
+  const rows = [...document.querySelectorAll('.banner')].map(r => ({ image: r.querySelector('.bi').value.trim(), title: r.querySelector('.bt').value.trim(), text: r.querySelector('.bx').value.trim() }));
+  if (rows.some(b => !cleanUrl(b.image))) return toast('Har banner mein sahi photo ya https:// link zaroori hai');
+  if (rows.map(b => b.image).join('').length > 800000) return toast('Banner photos bohat bari hain, link use karein');
+  await run(() => db.collection('settings').doc('store').set({ initialized: true, banners: rows }, { merge: true }), 'Banners save ho gaye');
+}
+
+function remove(col, id) {
+  if (confirm('Pakka delete karna hai?')) run(() => db.collection(col).doc(id).delete(), 'Delete ho gaya');
+}
+</script>
+</body>
+</html>
