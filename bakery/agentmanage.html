@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alpha Bakers · Agent Manage</title>
+<script src="ab-sync.js" data-pos="0"></script>
+<script src="frame.js"></script>
+<script type="module" src="firebase-core.js"></script>
+<style>
+:root{--bg:#f8fafc;--line:#e2e8f0;--ink:#1e293b;--mute:#64748b;--gold:#b8892a;--goldd:#8a6418;--goldl:#fbf5e6;--bad:#dc2626;--ok:#16a34a}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font:14px 'DM Sans',system-ui,Segoe UI,sans-serif;min-height:100vh}
+main{padding:24px 30px}.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:14px}
+.top h1{font:800 26px Georgia,serif;color:var(--goldd)}.top p{color:var(--mute);font-size:12px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 1px 2px #0000000a}.stat small{color:var(--mute);text-transform:uppercase;letter-spacing:.08em;font-size:10px;font-weight:700}.stat b{display:block;font-size:22px;margin-top:5px}
+button,select,input,textarea{font:inherit;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 11px}input,select,textarea{width:100%}input:focus,select:focus,textarea:focus{outline:2px solid #ecd391;border-color:var(--gold)}
+button{cursor:pointer;background:var(--gold);color:#fff;font-weight:700;border:0}button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}button.red{background:#fee2e2;color:var(--bad)}button.sm{padding:5px 9px;font-size:12px}button:hover{filter:brightness(.96)}
+label{display:block;font-size:10px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>*{flex:1;min-width:145px}.row>button{flex:0 0 auto}.sc{overflow:auto}
+table{width:100%;border-collapse:collapse}th{text-align:left;color:var(--mute);font-size:10px;text-transform:uppercase;letter-spacing:.07em;background:#f8fafc}th,td{padding:10px 8px;border-bottom:1px solid var(--line)}tr:hover td{background:#fffdf7}
+.tag{display:inline-block;padding:3px 8px;border-radius:99px;font-size:11px;font-weight:800;background:#f1f5f9}.active{background:#dcfce7;color:#166534}.inactive{background:#e2e8f0;color:#475569}
+.modal{display:none;position:fixed;z-index:100;inset:0;background:#0f172a88;align-items:center;justify-content:center;padding:15px}.modal.open{display:flex}.box{background:#fff;border-radius:16px;width:min(680px,100%);max-height:92vh;overflow:auto;padding:20px}.box h2{font:800 21px Georgia,serif;color:var(--goldd);margin-bottom:14px}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.notice{color:var(--mute);font-size:12px;margin:12px 0}
+@media(max-width:850px){main{padding:14px}.top h1{font-size:21px}}
+@media print{.np,.top button{display:none!important}main{padding:0}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><div><h1>Agent Manage</h1><p>Create and manage bakery agent records and review each agent's shift history.</p></div><button onclick="openEditor()">+ Add Agent</button></div>
+  <div class="grid" id="stats" style="margin-bottom:14px"></div>
+  <div class="card">
+    <div class="row np" style="margin-bottom:10px"><input id="search" placeholder="Search name, Agent ID, mobile or email..." oninput="renderAgents()"><select id="statusFilter" onchange="renderAgents()"><option value="">All statuses</option><option value="active">Active</option><option value="inactive">Inactive</option></select></div>
+    <div class="sc"><table><thead><tr><th>Agent</th><th>Agent ID</th><th>Phone</th><th>Email</th><th>Total shifts</th><th>Working hours</th><th>Pending</th><th>Status</th><th>Actions</th></tr></thead><tbody id="agentRows"></tbody></table></div>
+    <p class="notice">Agent records are retained when set inactive; previous shift and transaction history is not deleted.</p>
+  </div>
+</main>
+<div class="modal" id="editor"><div class="box"><h2 id="editorTitle">Add Agent</h2><input id="agentKey" type="hidden">
+  <div class="row"><div><label>Full name *</label><input id="agentName" maxlength="120" required></div><div><label>Mobile number *</label><input id="agentPhone" maxlength="30" required></div></div>
+  <div class="row" style="margin-top:12px"><div><label>Email / login (optional)</label><input id="agentEmail" type="email" maxlength="160"></div><div><label>Status</label><select id="agentStatus"><option value="active">Active</option><option value="inactive">Inactive</option></select></div></div>
+  <div style="margin-top:12px"><label>Notes</label><textarea id="agentNotes" rows="3" maxlength="500"></textarea></div>
+  <div class="actions"><button class="ghost" onclick="closeEditor()">Cancel</button><button onclick="saveAgent()">Save Agent</button></div>
+</div></div>
+<div class="modal" id="profile"><div class="box"><h2 id="profileTitle">Agent profile</h2><div id="profileContent"></div><div class="actions"><button class="ghost" onclick="document.getElementById('profile').classList.remove('open')">Close</button></div></div></div>
+<script>
+const AGENTS_KEY='ab_agents',SHIFTS_KEY='ab_shifts',AUDIT_KEY='ab_audit';
+const read=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key)||'null');return v==null?fallback:v}catch(e){return fallback}};
+const write=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
+const safe=value=>String(value==null?'':value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const amount=value=>(Number(value)||0).toLocaleString('en-PK',{minimumFractionDigits:2,maximumFractionDigits:2});
+const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7).toUpperCase();
+const agents=()=>read(AGENTS_KEY,[]),shifts=()=>read(SHIFTS_KEY,[]);
+function audit(action,agent,details){const rows=read(AUDIT_KEY,[]);rows.push({id:id(),action,agentId:agent.id,details,actor:localStorage.getItem('fb_user')||'Admin',at:new Date().toISOString()});write(AUDIT_KEY,rows)}
+function duration(shift){const start=new Date(shift.startAt||shift.actualStartTime||0),end=shift.closedAt?new Date(shift.closedAt):new Date();return Math.max(0,(end-start)/3600000)}
+function openEditor(agent){document.getElementById('editorTitle').textContent=agent?'Edit Agent':'Add Agent';document.getElementById('agentKey').value=agent?agent.id:'';document.getElementById('agentName').value=agent?agent.name||'':'';document.getElementById('agentPhone').value=agent?agent.phone||'':'';document.getElementById('agentEmail').value=agent?agent.email||'':'';document.getElementById('agentStatus').value=agent&&agent.status==='inactive'?'inactive':'active';document.getElementById('agentNotes').value=agent?agent.notes||'':'';document.getElementById('editor').classList.add('open')}
+function closeEditor(){document.getElementById('editor').classList.remove('open')}
+function saveAgent(){const key=document.getElementById('agentKey').value,name=document.getElementById('agentName').value.trim(),phone=document.getElementById('agentPhone').value.trim(),email=document.getElementById('agentEmail').value.trim(),status=document.getElementById('agentStatus').value,notes=document.getElementById('agentNotes').value.trim();if(!name||!phone)return alert('Agent full name and mobile number are required.');const list=agents();const duplicate=list.find(a=>a.id!==key&&a.phone===phone);if(duplicate)return alert('This mobile number is already assigned to '+duplicate.name+'.');const old=list.find(a=>a.id===key);const agent={...(old||{}),id:old?old.id:id(),agentId:old?old.agentId:'AG-'+Date.now().toString().slice(-8),name,phone,email,status,notes,createdAt:old?old.createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};if(old){write(AGENTS_KEY,list.map(a=>a.id===key?agent:a));audit('AGENT_UPDATED',agent,'Agent details updated')}else{write(AGENTS_KEY,[...list,agent]);audit('AGENT_CREATED',agent,'Agent registered')}closeEditor();render()}
+function renderStats(){const list=agents(),allShifts=shifts(),working=allShifts.filter(s=>s.status==='active');const totals=[['Total agents',list.length],['Active agents',list.filter(a=>a.status!=='inactive').length],['Currently working',working.length],['Total recorded shifts',allShifts.length]];document.getElementById('stats').innerHTML=totals.map(t=>'<div class="card stat"><small>'+safe(t[0])+'</small><b>'+t[1]+'</b></div>').join('')}
+function renderAgents(){const q=document.getElementById('search').value.trim().toLowerCase(),filter=document.getElementById('statusFilter').value;const list=agents().filter(a=>(!q||[a.name,a.agentId,a.phone,a.email].join(' ').toLowerCase().includes(q))&&(!filter||(filter==='active'?a.status!=='inactive':a.status==='inactive')));document.getElementById('agentRows').innerHTML=list.length?list.map(a=>{const rows=shifts().filter(s=>s.agentId===a.id),pending=rows.reduce((n,s)=>n+(Number(s.pendingAmount)||0),0),hours=rows.reduce((n,s)=>n+duration(s),0),active=rows.some(s=>s.status==='active');return '<tr><td><b>'+safe(a.name)+'</b></td><td>'+safe(a.agentId||'-')+'</td><td>'+safe(a.phone)+'</td><td>'+safe(a.email||'-')+'</td><td>'+rows.length+'</td><td>'+hours.toFixed(1)+' h</td><td>Rs. '+amount(pending)+'</td><td><span class="tag '+(a.status==='inactive'?'inactive':active?'active':'')+'">'+(a.status==='inactive'?'Inactive':active?'Working':'Active')+'</span></td><td><button class="sm ghost" onclick="editAgent('+JSON.stringify(a.id)+')">Edit</button> <button class="sm ghost" onclick="viewAgent('+JSON.stringify(a.id)+')">History</button></td></tr>'}).join(''):'<tr><td colspan="9" style="color:var(--mute)">No agents found.</td></tr>'}
+function editAgent(key){const agent=agents().find(a=>a.id===key);if(agent)openEditor(agent)}
+function viewAgent(key){const agent=agents().find(a=>a.id===key);if(!agent)return;const rows=shifts().filter(s=>s.agentId===key).sort((a,b)=>String(b.shiftDate||'').localeCompare(String(a.shiftDate||'')));document.getElementById('profileTitle').textContent=agent.name+' · '+(agent.agentId||'');document.getElementById('profileContent').innerHTML='<div class="grid"><div class="card stat"><small>Phone</small><b>'+safe(agent.phone)+'</b></div><div class="card stat"><small>Recorded shifts</small><b>'+rows.length+'</b></div><div class="card stat"><small>Total hours</small><b>'+rows.reduce((n,s)=>n+duration(s),0).toFixed(1)+' h</b></div><div class="card stat"><small>Pending balance</small><b>Rs. '+amount(rows.reduce((n,s)=>n+(Number(s.pendingAmount)||0),0))+'</b></div></div><div class="card sc" style="margin-top:14px"><table><thead><tr><th>Date</th><th>Shift</th><th>Started</th><th>Closed</th><th>Sales</th><th>Pending</th><th>Status</th></tr></thead><tbody>'+(rows.length?rows.map(s=>'<tr><td>'+safe(s.shiftDate||'-')+'</td><td>'+safe(s.shiftType||'-')+'</td><td>'+safe(s.startAt?new Date(s.startAt).toLocaleString():'-')+'</td><td>'+safe(s.closedAt?new Date(s.closedAt).toLocaleString():'-')+'</td><td>Rs. '+amount(s.totalSales)+'</td><td>Rs. '+amount(s.pendingAmount)+'</td><td>'+safe(s.status||'-')+'</td></tr>').join(''):'<tr><td colspan="7">No shift history yet.</td></tr>')+'</tbody></table></div>';document.getElementById('profile').classList.add('open')}
+function render(){renderStats();renderAgents()}
+window.__fbReady.then(FB=>{FB.authReady.then(user=>{if(!user)return;render()}).catch(error=>console.error('Agent authentication check failed',error))}).catch(error=>console.error('Agent page initialization failed',error));
+</script>
+</body>
+</html>

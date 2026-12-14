@@ -1541,11 +1541,16 @@
             const delivery = type === 'Delivery' ? (parseFloat(byId('delivery-charge-input').value) || 0) : 0;
             const gross = activeCart.reduce((s, i) => s + (parseFloat(i.price) * parseInt(i.qty)), 0);
             const id = Date.now();
+            let shiftContext = null;
+            try { shiftContext = JSON.parse(localStorage.getItem('ab_active_shift_context') || 'null'); } catch (e) {}
             return {
                 id, _fbKey: String(id), invoiceNum: nextInvoiceNum(),
                 customer: byId('cust-name-input').value.trim() || 'Walk-In Customer',
                 date: getShiftedBusinessDate(new Date()).dateStr,
                 orderType: type, paymentMethod: byId('payment-method-select').value,
+                agentId: shiftContext ? (shiftContext.agentId || '') : '',
+                agentName: shiftContext ? (shiftContext.agentName || '') : '',
+                shiftId: shiftContext ? (shiftContext.shiftId || '') : '',
                 items: activeCart.map(i => ({ id: i.id, name: i.name, price: parseFloat(i.price), qty: parseInt(i.qty), category: i.category, ...(i.isCustom ? { isCustom: true } : {}), ...(i.unitKg ? { unit: i.unit, unitKg: i.unitKg } : {}) })),
                 grossPrice: gross, discount, deliveryCharge: delivery,
                 netPayable: Math.max(0, gross - discount + delivery),

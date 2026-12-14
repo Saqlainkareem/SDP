@@ -2,7 +2,7 @@
    - opened on its own  -> jumps to index.html#<page> so the menu is always there
    - opened in the frame -> hides its own sidebar / "home" buttons and sends "home" clicks to the dashboard */
 (function () {
-  var ID = { 'dashboard.html': 'dashboard', 'pos.html': 'pos', 'ordermanage.html': 'online', 'stock.html': 'stock', 'kitchen.html': 'kitchen', 'staffmanage.html': 'staff', 'production.html': 'production', 'suppliers.html': 'suppliers', 'accounts.html': 'accounts', 'reports.html': 'reports', 'settings.html': 'settings' };
+  var ID = { 'dashboard.html': 'dashboard', 'pos.html': 'pos', 'ordermanage.html': 'online', 'stock.html': 'stock', 'kitchen.html': 'kitchen', 'staffmanage.html': 'staff', 'production.html': 'production', 'suppliers.html': 'suppliers', 'accounts.html': 'accounts', 'reports.html': 'reports', 'agentmanage.html': 'agentmanage', 'agentshifts.html': 'agentshifts', 'settings.html': 'settings' };
   var page = location.pathname.split('/').pop() || 'index.html', framed = true;
   try { framed = window.top !== window; } catch (e) {}
   if (!framed) {

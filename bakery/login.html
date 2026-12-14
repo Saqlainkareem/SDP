@@ -33,7 +33,7 @@ body{align-items:center;justify-content:center;background:linear-gradient(135deg
 if(location.protocol==='file:'){document.addEventListener('DOMContentLoaded',function(){var e=document.getElementById('err'),b=document.getElementById('b');
  e.style.whiteSpace='pre-line';e.textContent='Yeh page double-click (file://) se nahi chalta - browser Firebase block kar deta hai.\nIs folder mein terminal kholen aur chalayen:\n  python -m http.server 8000\nphir browser mein kholen: http://localhost:8000/login.html\n(ya: firebase serve / VS Code "Live Server" / firebase deploy)';
  if(b){b.disabled=true;b.textContent='Open via http://localhost'}})}
-function nextUrl(){var n=new URLSearchParams(location.search).get('next');return (n&&/^[A-Za-z0-9_.\-]+\.html(\?.*)?$/.test(n))?n:'index.html'}
+function nextUrl(){var n=new URLSearchParams(location.search).get('next');return (n&&/^[A-Za-z0-9_.\-]+\.html(\?.*)?(#[A-Za-z0-9_.\-]+)?$/.test(n))?n:'index.html#agentshifts'}
 window.__fbReady.then(function(FB){return FB.authReady}).then(function(u){if(u){try{localStorage.setItem('fb_user',u.email||'1')}catch(e){}location.replace(nextUrl())}}).catch(function(){});
 function go(ev){ev.preventDefault();var b=document.getElementById('b');b.disabled=true;b.textContent='Please wait...';document.getElementById('err').textContent='';
  var t=setTimeout(function(){document.getElementById('err').textContent='The connection is slow or Firebase failed to load. Please try again';b.disabled=false;b.textContent='Login'},20000);

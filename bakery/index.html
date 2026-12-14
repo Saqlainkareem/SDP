@@ -28,7 +28,9 @@ const MODS=[
  {id:'online',f:'ordermanage.html',n:'Online Orders',i:'🛒'},{id:'orderpage',f:'order.html',n:'Order Page (website)',i:'🌐',ext:true,always:true},
  {id:'stock',f:'stock.html',n:'Stock & Materials',i:'📦'},{id:'kitchen',f:'kitchen.html',n:'Kitchen Usage',i:'🍳'},{id:'staff',f:'staffmanage.html',n:'Staff & Salary',i:'👥'},
  {id:'production',f:'production.html',n:'Production',i:'🍞'},{id:'suppliers',f:'suppliers.html',n:'Suppliers',i:'🚚'},{id:'accounts',f:'accounts.html',n:'Accounts',i:'💰'},
- {id:'reports',f:'reports.html',n:'Reports',i:'📊'},{id:'settings',f:'settings.html',n:'Settings',i:'⚙️',always:true}];
+ {id:'reports',f:'reports.html',n:'Reports',i:'📊'},{id:'agentmanage',f:'agentmanage.html',n:'Agent Manage',i:'👤',always:true},
+ {id:'agentshifts',f:'agentshifts.html',n:'Agent Shifts',i:'🕒',always:true},
+ {id:'settings',f:'settings.html',n:'Settings',i:'⚙️',always:true}];
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function cfg(){try{return Object.assign({biz:'ALPHA BAKERS',hidden:[]},JSON.parse(localStorage.getItem('ab_settings')||'{}'))}catch(e){return{biz:'ALPHA BAKERS',hidden:[]}}}
 const fileOf=p=>(p||'').split('/').pop().split('?')[0];
@@ -51,5 +53,5 @@ sb.addEventListener('click',e=>{const a=e.target.closest('a.m');if(!a)return;e.p
 window.addEventListener('message',e=>{if(e.source===fr.contentWindow&&e.data&&e.data.go)openMod(e.data.go)});
 window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(id&&id!=cur)openMod(id)});
 window.addEventListener('storage',e=>{if(e.key=='ab_settings'||e.key==null)draw()});
-draw();openMod(location.hash.slice(1)||'dashboard');
+draw();openMod(location.hash.slice(1)||'agentshifts');
 </script><script src="ping.js"></script></body></html>
