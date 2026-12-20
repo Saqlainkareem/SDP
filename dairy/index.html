@@ -239,7 +239,7 @@
               <div><label class="lbl" data-i18n="dispatch_qty">Quantity (Ltr / KG)</label><input type="number" step="any" min="0.01" inputmode="decimal" id="saleQty" required oninput="calcSale()" class="inp" placeholder="1000"></div>
               <div id="saleFatCol"><label class="lbl" data-i18n="avg_fat">Average Fat (%)</label><input type="number" step="any" min="0.01" max="25" inputmode="decimal" id="saleFat" oninput="calcSale()" class="inp" placeholder="6.2"></div>
               <div id="saleLrCol"><label class="lbl" data-i18n="avg_lr">Average LR</label><input type="number" step="any" min="1" max="100" inputmode="decimal" id="saleLR" oninput="calcSale()" class="inp" placeholder="28.5"></div>
-              <div id="saleFixedCol" class="hidden sm:col-span-2"><label class="lbl" data-i18n="fixed_kg_rate">Price per KG (Rs)</label><input type="number" step="any" inputmode="decimal" id="saleKgPrice" oninput="calcSale()" class="inp" placeholder="195"></div>
+              <div id="saleFixedCol" class="hidden sm:col-span-2"><label class="lbl" data-i18n="fixed_kg_rate">Price per KG (Rs)</label><input type="number" step="any" min="0.01" inputmode="decimal" id="saleKgPrice" oninput="calcSale()" class="inp" placeholder="195"></div>
             </div>
             <div class="bg-gradient-to-r from-sky-50 to-cyan-50 border border-sky-200 rounded-2xl p-4 flex flex-wrap justify-between items-center gap-3 text-xs">
               <div><span class="text-slate-500 block">13 TS Equivalent:</span><strong class="text-base font-extrabold text-[#071e54]" id="saleTsVol">0.0 Ltr</strong></div>
@@ -650,7 +650,12 @@
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const fmt = n => 'Rs. ' + Math.round(n || 0).toLocaleString();
     const num = v => parseFloat(v) || 0;
-    const calcTS = (f, l) => f + (l / 4) + (0.22 * f) + 0.72;
+    const calcTS = (fat, lr) => {
+      const f = num(fat), l = num(lr);
+      if(f <= 0 || l <= 0) return 0;
+      const snf = (l / 4) + (0.22 * f) + 0.72;
+      return +(f + snf).toFixed(2);
+    };
     const localDate = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
     const waPhone = raw => { let p = String(raw || '').replace(/\D/g, ''); if(p.startsWith('0')) p = '92' + p.slice(1); return p; };
     let started = false, unsubs = [], currentView = 'dashboard', partyTab = 'Farmer', drType = 'Farmer', expTab = 'all';
@@ -759,16 +764,26 @@
       const { db, doc, runTransaction, increment } = window.FB;
       if(!S.cfgLoaded || !S.ratesLoaded || !S.partiesLoaded) return;
       for(const c of S.collections) {
-        if(S.rates[c.id] || stamping.has(c.id)) continue;
+        const existing = S.rates[c.id];
+        if((existing && num(existing.rate) > 0) || stamping.has(c.id)) continue;
         stamping.add(c.id);
         const r = calcRate(c), rref = doc(db, COL.rates, c.id), fref = c.farmerId ? doc(db, COL.parties, c.farmerId) : null;
+        if(r.rate <= 0 || r.total <= 0) { stamping.delete(c.id); continue; }
         try {
           await runTransaction(db, async tx => {
             const rs = await tx.get(rref), fs = fref ? await tx.get(fref) : null;
-            if(rs.exists()) return;
+            if(rs.exists()) {
+              const old = rs.data();
+              if(num(old.rate) > 0) return;
+              const oldTotal = num(old.total);
+              tx.set(rref, { rate: r.rate, total: r.total, farmerId: c.farmerId || '', stampedAt: Date.now() }, { merge: true });
+              if(fs && fs.exists() && r.total !== oldTotal) tx.update(fref, { currentBalance: increment(r.total - oldTotal) });
+              return;
+            }
             tx.set(rref, { rate: r.rate, total: r.total, farmerId: c.farmerId || '', stampedAt: Date.now() });
-            if(fs && fs.exists() && r.total > 0) tx.update(fref, { currentBalance: increment(r.total) });
+            if(fs && fs.exists()) tx.update(fref, { currentBalance: increment(r.total) });
           });
+          stamping.delete(c.id);
         } catch(e) { stamping.delete(c.id); }
       }
     }
@@ -1224,7 +1239,7 @@
           <td class="py-3 px-3 text-right font-bold text-[#0b2a6f]">${r.isCustomKg ? 'Rs. ' + r.rKg : '<span class="text-slate-400 font-normal">Not set</span>'}</td>
           <td class="py-3 px-3 text-right font-mono">${fmt(p.openingBalance)}</td>
           <td class="py-3 px-3 text-right font-black ${bal < 0 ? 'text-rose-600' : 'text-[#0088cc]'}">${fmt(bal)} <span class="text-[10px] font-semibold text-slate-400">${isF ? 'payable' : 'receivable'}</span></td>
-          <td class="py-3 px-3"><div class="flex justify-center gap-1.5"><button onclick="openPartyModal('${esc(p.id)}')" class="btn bg-sky-50 hover:bg-sky-100 text-[#124ec9] border border-sky-200"><i class="fa-solid fa-pen"></i></button><button onclick="openCashVoucher('${esc(p.id)}')" class="btn bg-sky-50 hover:bg-sky-100 text-[#0b2a6f] border border-sky-200"><i class="fa-solid fa-money-bill-wave text-[#0099e6]"></i> Voucher</button><button onclick="openStatement('${esc(p.id)}')" class="btn-ssg"><i class="fa-solid fa-file-lines"></i> Statement</button><button onclick="openReminder('${esc(p.id)}')" class="btn bg-emerald-600 hover:bg-emerald-700 text-white" title="Send reminder"><i class="fa-solid fa-bell"></i> Remind</button></div></td></tr>`;
+          <td class="py-3 px-3"><div class="flex justify-center gap-1.5"><button onclick="openPartyModal('${esc(p.id)}')" class="btn bg-sky-50 hover:bg-sky-100 text-[#124ec9] border border-sky-200" title="Edit party"><i class="fa-solid fa-pen"></i></button><button onclick="deleteParty('${esc(p.id)}')" class="btn bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200" title="Delete party"><i class="fa-solid fa-trash"></i></button><button onclick="openCashVoucher('${esc(p.id)}')" class="btn bg-sky-50 hover:bg-sky-100 text-[#0b2a6f] border border-sky-200"><i class="fa-solid fa-money-bill-wave text-[#0099e6]"></i> Voucher</button><button onclick="openStatement('${esc(p.id)}')" class="btn-ssg"><i class="fa-solid fa-file-lines"></i> Statement</button><button onclick="openReminder('${esc(p.id)}')" class="btn bg-emerald-600 hover:bg-emerald-700 text-white" title="Send reminder"><i class="fa-solid fa-bell"></i> Remind</button></div></td></tr>`;
       }).join('') : `<tr><td colspan="7" class="text-center py-8 text-slate-400">No ${isF ? 'farmers' : 'buyers'} found.</td></tr>`;
     }
     function openPartyModal(id, defaultType) {
@@ -1250,6 +1265,20 @@
         }
         closeModal('addPartyModal');
       } catch(err) { toast('Failed: ' + err.message); } finally { btn.disabled = false; }
+    }
+    async function deleteParty(id) {
+      if(!needOnline()) return;
+      const p = S.parties.find(x => x.id === id); if(!p) return;
+      const hasActivity = S.collections.some(c => c.farmerId === id)
+        || S.sales.some(s => s.buyerId === id)
+        || S.vouchers.some(v => v.partyId === id)
+        || S.bills.some(b => b.customerId === id);
+      if(hasActivity) return toast('Party cannot be deleted because transactions/ledger entries exist', false);
+      if(!confirm(`Delete ${p.type.toLowerCase()} "${p.name}"?`)) return;
+      try {
+        await window.FB.deleteDoc(window.FB.doc(window.FB.db, COL.parties, id));
+        toast(`${p.type} deleted`, true);
+      } catch(e) { toast('Delete failed: ' + e.message); }
     }
     function openDailyRatesModal(type) {
       drType = type || 'Farmer'; const isF = drType === 'Farmer';

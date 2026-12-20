@@ -966,7 +966,12 @@
       computeLivePreview();
     }
 
-    const calcTS = (fat, lr) => fat + (lr / 4) + (0.22 * fat) + 0.72;
+    const calcTS = (fat, lr) => {
+      const f = parseFloat(fat) || 0, l = parseFloat(lr) || 0;
+      if(f <= 0 || l <= 0) return 0;
+      const snf = (l / 4) + (0.22 * f) + 0.72;
+      return +(f + snf).toFixed(2);
+    };
 
     function computeLivePreview() {
       if($('entryMode').value === 'DirectKG') return;
