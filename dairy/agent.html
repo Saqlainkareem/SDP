@@ -966,12 +966,14 @@
       computeLivePreview();
     }
 
+    const TS_BENCHMARK = 13, TS_LR_FACTOR = 0.22;
     const calcTS = (fat, lr) => {
       const f = parseFloat(fat) || 0, l = parseFloat(lr) || 0;
       if(f <= 0 || l <= 0) return 0;
-      const snf = (l / 4) + (0.22 * f) + 0.72;
+      const snf = (TS_LR_FACTOR * l) + (0.22 * f) + 0.72;
       return +(f + snf).toFixed(2);
     };
+    const calcTSVolume = (qty, ts) => (parseFloat(qty) || 0) * (parseFloat(ts) || 0) / TS_BENCHMARK;
 
     function computeLivePreview() {
       if($('entryMode').value === 'DirectKG') return;
@@ -979,7 +981,7 @@
       if(fat > 0 && lr > 0) {
         const ts = calcTS(fat, lr);
         $('calcTSDisplay').innerText = ts.toFixed(2) + " %";
-        $('calcVolDisplay').innerText = ((qty * ts) / 13).toFixed(1) + " Ltr";
+        $('calcVolDisplay').innerText = calcTSVolume(qty, ts).toFixed(2) + " Ltr";
       } else {
         $('calcTSDisplay').innerText = "0.00 %";
         $('calcVolDisplay').innerText = "0.0 Ltr";
@@ -1003,7 +1005,7 @@
       let ts = 0, tsVol = qty;
       if(mode === '13TS') {
         ts = parseFloat(calcTS(fat, lr).toFixed(2));
-        tsVol = parseFloat(((qty * ts) / 13).toFixed(2));
+        tsVol = calcTSVolume(qty, ts);
       }
 
       if(!pendingEntryId) pendingEntryId = (currentAgent.id || 'AGT') + '_' + Date.now();
@@ -1019,6 +1021,7 @@
         lr,
         ts,
         ts13Vol: tsVol,
+        tsFormulaVersion: 2,
         timestamp: Date.now(),
         date: localDate(),
         time: now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
@@ -1151,7 +1154,7 @@
         $('slipFat').innerText = d.fat + "%";
         $('slipLR').innerText = d.lr;
         $('slipTS').innerText = d.ts + "%";
-        $('slipTsVol').innerText = d.ts13Vol + " Ltr";
+        $('slipTsVol').innerText = Number(d.ts13Vol).toFixed(2) + " Ltr";
       }
       $('receiptModal').classList.remove('hidden');
       $('receiptModal').classList.add('flex');
@@ -1169,7 +1172,7 @@
       const biz = dairyInfo.bizName || 'Dairy Milk Traders';
       const bizPhone = dairyInfo.bizPhone || DEFAULT_BIZ_PHONE;
       let t = `*${biz} - Receipt #${String(d.id).slice(-6).toUpperCase()}*\n${d.date} ${d.time} (${d.shift})\nFarmer: ${d.farmerName}\nQty: ${d.qty} Ltr/Kg`;
-      if(d.mode === '13TS') t += `\nFat: ${d.fat}%  LR: ${d.lr}\nTS: ${d.ts}%  13TS Vol: ${d.ts13Vol} Ltr`;
+      if(d.mode === '13TS') t += `\nFat: ${d.fat}%  LR: ${d.lr}\nTS: ${d.ts}%  13TS Vol: ${Number(d.ts13Vol).toFixed(2)} Ltr`;
       t += `\nAgent: ${d.agentName}\nContact: ${bizPhone}`;
       return t;
     }
@@ -1210,7 +1213,7 @@
           </div>
           <div class="text-right">
             <span class="font-black text-[#124ec9] text-sm">${esc(i.qty)} Ltr/Kg</span>
-            <span class="text-[10px] text-[#0088cc] font-semibold block">${i.mode === '13TS' ? '13TS: ' + esc(i.ts13Vol) + 'L' : 'Weight Basis'}</span>
+            <span class="text-[10px] text-[#0088cc] font-semibold block">${i.mode === '13TS' ? '13TS: ' + Number(i.ts13Vol).toFixed(2) + 'L' : 'Weight Basis'}</span>
           </div>
           <button type="button" onclick="reopenSlip('${esc(i.id)}')" class="w-8 h-8 rounded-xl bg-sky-50 hover:bg-sky-100 text-[#124ec9] border border-sky-200 flex items-center justify-center flex-shrink-0" title="View / Print Slip">
             <i class="fa-solid fa-receipt"></i>

@@ -219,7 +219,7 @@
             <div class="ml-auto text-xs text-right bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200"><span class="text-slate-400 block text-[10px] uppercase font-bold">Filtered totals</span><strong id="inwTotals" class="text-[#071e54]">-</strong></div>
           </div>
         </div>
-        <div class="card overflow-hidden"><div class="overflow-x-auto"><table class="w-full text-left text-xs text-slate-600"><thead class="thead"><tr><th class="th">Date/Time</th><th class="th">Agent</th><th class="th">Farmer</th><th class="th">Shift</th><th class="th">Mode</th><th class="th text-[#124ec9]">Qty</th><th class="th">Fat %</th><th class="th">LR</th><th class="th">13 TS Vol</th><th class="th text-[#124ec9]">Rate</th><th class="th text-[#0088cc]">Total</th><th class="th text-center">Actions</th></tr></thead><tbody id="inwardTableBody" class="divide-y divide-sky-100"></tbody></table></div></div>
+        <div class="card overflow-hidden"><div class="overflow-x-auto"><table class="w-full text-left text-xs text-slate-600"><thead class="thead"><tr><th class="th">Date/Time</th><th class="th">Agent</th><th class="th">Farmer</th><th class="th">Shift</th><th class="th">Mode</th><th class="th text-[#124ec9]">Qty</th><th class="th">Fat %</th><th class="th">LR</th><th class="th">13 TS Vol</th><th class="th text-[#124ec9]">13 TS / KG Rate</th><th class="th text-[#0088cc]">Total</th><th class="th text-center">Actions</th></tr></thead><tbody id="inwardTableBody" class="divide-y divide-sky-100"></tbody></table></div></div>
       </section>
 
       <!-- SALES -->
@@ -242,14 +242,14 @@
               <div id="saleFixedCol" class="hidden sm:col-span-2"><label class="lbl" data-i18n="fixed_kg_rate">Price per KG (Rs)</label><input type="number" step="any" min="0.01" inputmode="decimal" id="saleKgPrice" oninput="calcSale()" class="inp" placeholder="195"></div>
             </div>
             <div class="bg-gradient-to-r from-sky-50 to-cyan-50 border border-sky-200 rounded-2xl p-4 flex flex-wrap justify-between items-center gap-3 text-xs">
-              <div><span class="text-slate-500 block">13 TS Equivalent:</span><strong class="text-base font-extrabold text-[#071e54]" id="saleTsVol">0.0 Ltr</strong></div>
+              <div><span class="text-slate-500 block">13 TS Volume:</span><strong class="text-base font-extrabold text-[#071e54]" id="saleTsVol">0.00 Ltr</strong></div>
               <div><span class="text-slate-500 block" data-i18n="effective_rate">Effective Rate / Ltr:</span><strong class="text-xl font-extrabold text-[#124ec9]" id="saleEffRate">Rs. 0</strong></div>
               <div class="text-right"><span class="text-slate-500 block" data-i18n="total_sale_bill">Total Invoice:</span><strong class="text-2xl font-black text-[#071e54]" id="saleTotalBill">Rs. 0</strong></div>
             </div>
             <button id="saleSaveBtn" class="btn-ssg w-full py-3.5 text-sm"><i class="fa-solid fa-truck-ramp-box"></i> <span data-i18n="save_sale_dispatch">Save Sale & Update Buyer Ledger</span></button>
           </form>
         </div>
-        <div class="card p-5"><h4 class="font-extrabold text-xs uppercase text-[#0b2a6f] mb-3">Recent Milk Sales</h4><div class="overflow-x-auto"><table class="w-full text-left text-xs text-slate-600"><thead class="thead"><tr><th class="th">Date</th><th class="th">Buyer</th><th class="th">Mode</th><th class="th">Qty</th><th class="th">Rate</th><th class="th">Total</th><th class="th"></th></tr></thead><tbody id="salesTbody" class="divide-y divide-sky-100"></tbody></table></div></div>
+        <div class="card p-5"><h4 class="font-extrabold text-xs uppercase text-[#0b2a6f] mb-3">Recent Milk Sales</h4><div class="overflow-x-auto"><table class="w-full text-left text-xs text-slate-600"><thead class="thead"><tr><th class="th">Date</th><th class="th">Buyer</th><th class="th">Mode</th><th class="th">Qty</th><th class="th">13 TS / KG Rate</th><th class="th">Total</th><th class="th"></th></tr></thead><tbody id="salesTbody" class="divide-y divide-sky-100"></tbody></table></div></div>
       </section>
 
       <!-- POS -->
@@ -574,7 +574,7 @@
 
   <div id="agentModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50"><div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-sky-200"><div class="flex justify-between items-center mb-3"><h3 class="text-base font-extrabold text-[#071e54]" id="agentModalTitle">Create New Agent</h3><button onclick="closeModal('agentModal')" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button></div><form onsubmit="saveAgent(event)" class="space-y-3"><input type="hidden" id="agEditId"><div><label class="lbl">Agent Full Name</label><input id="agName" required class="inp" placeholder="e.g. Ghulam Fareed"></div><div class="grid grid-cols-2 gap-3"><div><label class="lbl">Agent Login ID</label><input id="agLoginId" required class="inp" placeholder="fareed01"></div><div><label class="lbl">Password</label><input id="agPassword" required class="inp" placeholder="123456"></div></div><div><label class="lbl">Mobile Number</label><input id="agPhone" type="tel" class="inp" placeholder="0300-1234567"></div><div><label class="lbl">Vehicle No / Route</label><input id="agVehicle" class="inp" placeholder="Route 3"></div><div class="flex gap-2 pt-1"><button type="button" onclick="closeModal('agentModal')" class="btn w-1/2 bg-sky-50 hover:bg-sky-100 text-[#0b2a6f] border border-sky-200">Cancel</button><button id="agSaveBtn" class="btn-ssg w-1/2">Save Agent</button></div></form></div></div>
 
-  <div id="editInwardModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50"><div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-sky-200"><div class="flex justify-between items-center mb-3 border-b border-sky-100 pb-3"><div><h3 class="text-base font-extrabold text-[#071e54]">Edit Milk Inward Entry</h3><p class="text-[11px] text-slate-400" id="eiMeta">-</p></div><button onclick="closeModal('editInwardModal')" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button></div><form onsubmit="saveEditInward(event)" class="space-y-3"><input type="hidden" id="eiId"><div class="grid grid-cols-2 gap-3"><div class="col-span-2"><label class="lbl">Farmer / Supplier</label><select id="eiFarmer" required onchange="recalcEditInward(true)" class="inp"></select></div><div><label class="lbl">Date</label><input type="date" id="eiDate" required class="inp"></div><div><label class="lbl">Shift</label><select id="eiShift" class="inp"><option value="Morning">Morning</option><option value="Evening">Evening</option></select></div><div><label class="lbl">Mode</label><select id="eiMode" onchange="toggleEditInwardMode(true)" class="inp"><option value="13TS">13TS (Fat + LR)</option><option value="DirectKG">DirectKG</option></select></div><div><label class="lbl">Quantity (Ltr / Kg)</label><input type="number" step="any" min="0.01" inputmode="decimal" id="eiQty" required oninput="recalcEditInward(false)" class="inp !font-black !text-[#124ec9]"></div></div><div id="eiQualityRow" class="grid grid-cols-2 gap-3"><div><label class="lbl">FAT (%)</label><input type="number" step="any" min="0.01" max="25" inputmode="decimal" id="eiFat" oninput="recalcEditInward(true)" class="inp"></div><div><label class="lbl">LR Reading</label><input type="number" step="any" min="1" max="100" inputmode="decimal" id="eiLR" oninput="recalcEditInward(true)" class="inp"></div></div><div class="grid grid-cols-2 gap-3 items-end"><div><label class="lbl">Rate (Rs / Ltr or Kg)</label><input type="number" step="any" min="0" inputmode="decimal" id="eiRate" required oninput="recalcEditInward(false)" class="inp !bg-white !font-extrabold !text-[#0b2a6f]"></div><div><button type="button" onclick="recalcEditInward(true)" class="btn w-full bg-sky-50 hover:bg-sky-100 text-[#124ec9] border border-sky-200"><i class="fa-solid fa-rotate"></i> Auto Farmer Rate</button></div></div><div class="bg-sky-50 border border-sky-200 rounded-2xl p-3 flex justify-between items-center text-xs"><div><span class="text-slate-500 block text-[10px]">TS% / 13 TS Vol</span><strong id="eiTsPreview" class="text-[#071e54]">-</strong></div><div class="text-right"><span class="text-slate-500 block text-[10px]">New Total Payable</span><strong id="eiTotalPreview" class="text-lg font-black text-[#0088cc]">Rs. 0</strong></div></div><div class="flex gap-2 pt-2"><button type="button" onclick="closeModal('editInwardModal')" class="btn w-1/2 bg-sky-50 hover:bg-sky-100 text-[#0b2a6f] border border-sky-200">Cancel</button><button id="eiSaveBtn" class="btn-ssg w-1/2">Save & Update Ledger</button></div></form></div></div>
+  <div id="editInwardModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50"><div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-sky-200"><div class="flex justify-between items-center mb-3 border-b border-sky-100 pb-3"><div><h3 class="text-base font-extrabold text-[#071e54]">Edit Milk Inward Entry</h3><p class="text-[11px] text-slate-400" id="eiMeta">-</p></div><button onclick="closeModal('editInwardModal')" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button></div><form onsubmit="saveEditInward(event)" class="space-y-3"><input type="hidden" id="eiId"><div class="grid grid-cols-2 gap-3"><div class="col-span-2"><label class="lbl">Farmer / Supplier</label><select id="eiFarmer" required onchange="recalcEditInward(true)" class="inp"></select></div><div><label class="lbl">Date</label><input type="date" id="eiDate" required class="inp"></div><div><label class="lbl">Shift</label><select id="eiShift" class="inp"><option value="Morning">Morning</option><option value="Evening">Evening</option></select></div><div><label class="lbl">Mode</label><select id="eiMode" onchange="toggleEditInwardMode(true)" class="inp"><option value="13TS">13TS (Fat + LR)</option><option value="DirectKG">DirectKG</option></select></div><div><label class="lbl">Quantity (Ltr / Kg)</label><input type="number" step="any" min="0.01" inputmode="decimal" id="eiQty" required oninput="recalcEditInward(false)" class="inp !font-black !text-[#124ec9]"></div></div><div id="eiQualityRow" class="grid grid-cols-2 gap-3"><div><label class="lbl">FAT (%)</label><input type="number" step="any" min="0.01" max="25" inputmode="decimal" id="eiFat" oninput="recalcEditInward(true)" class="inp"></div><div><label class="lbl">LR Reading</label><input type="number" step="any" min="1" max="100" inputmode="decimal" id="eiLR" oninput="recalcEditInward(true)" class="inp"></div></div><div class="grid grid-cols-2 gap-3 items-end">  <div><label class="lbl">13 TS Benchmark Rate / Direct KG Rate (Rs)</label><input type="number" step="any" min="0" inputmode="decimal" id="eiRate" required oninput="recalcEditInward(false)" class="inp !bg-white !font-extrabold !text-[#0b2a6f]"></div><div><button type="button" onclick="recalcEditInward(true)" class="btn w-full bg-sky-50 hover:bg-sky-100 text-[#124ec9] border border-sky-200"><i class="fa-solid fa-rotate"></i> Auto Farmer Rate</button></div></div><div class="bg-sky-50 border border-sky-200 rounded-2xl p-3 flex justify-between items-center text-xs"><div><span class="text-slate-500 block text-[10px]">TS% / 13 TS Vol</span><strong id="eiTsPreview" class="text-[#071e54]">-</strong></div><div class="text-right"><span class="text-slate-500 block text-[10px]">New Total Payable</span><strong id="eiTotalPreview" class="text-lg font-black text-[#0088cc]">Rs. 0</strong></div></div><div class="flex gap-2 pt-2"><button type="button" onclick="closeModal('editInwardModal')" class="btn w-1/2 bg-sky-50 hover:bg-sky-100 text-[#0b2a6f] border border-sky-200">Cancel</button><button id="eiSaveBtn" class="btn-ssg w-1/2">Save & Update Ledger</button></div></form></div></div>
 
   <div id="dailyRatesModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50"><div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-sky-200 flex flex-col max-h-[90vh]"><div class="border-b border-sky-100 pb-3 mb-3 flex justify-between items-center"><div><h3 class="text-base font-black text-[#071e54]" id="drTitle">Update Daily Rates</h3><p class="text-xs text-slate-400">Set rate per Farmer or Buyer. Applies to new entries/sales.</p></div><button onclick="closeModal('dailyRatesModal')" class="text-slate-400 hover:text-slate-700 text-lg px-2"><i class="fa-solid fa-xmark"></i></button></div><div class="flex gap-2 mb-3"><button onclick="openDailyRatesModal('Farmer')" id="drTabFarmer" class="btn flex-1">Farmers (Purchase)</button><button onclick="openDailyRatesModal('Buyer')" id="drTabBuyer" class="btn flex-1">Buyers (Sale)</button></div><div class="overflow-y-auto flex-1 border border-sky-100 rounded-2xl"><table class="w-full text-left text-xs text-slate-600"><thead class="thead sticky top-0"><tr><th class="th">Party Name</th><th class="th">Phone</th><th class="th text-right">13 TS Rate (Rs)</th><th class="th text-right">Direct KG Rate (Rs)</th></tr></thead><tbody id="drTbody" class="divide-y divide-sky-100"></tbody></table></div><div class="flex gap-2 mt-4"><button onclick="closeModal('dailyRatesModal')" class="btn w-1/3 bg-sky-50 hover:bg-sky-100 text-[#0b2a6f] border border-sky-200">Cancel</button><button id="drSaveBtn" onclick="saveDailyRates()" class="btn-ssg w-2/3 py-3"><i class="fa-solid fa-floppy-disk"></i> Save All Daily Rates</button></div></div></div>
 
@@ -650,12 +650,14 @@
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const fmt = n => 'Rs. ' + Math.round(n || 0).toLocaleString();
     const num = v => parseFloat(v) || 0;
+    const TS_BENCHMARK = 13, TS_LR_FACTOR = 0.22;
     const calcTS = (fat, lr) => {
       const f = num(fat), l = num(lr);
       if(f <= 0 || l <= 0) return 0;
-      const snf = (l / 4) + (0.22 * f) + 0.72;
+      const snf = (TS_LR_FACTOR * l) + (0.22 * f) + 0.72;
       return +(f + snf).toFixed(2);
     };
+    const calcTSVolume = (qty, ts) => num(qty) * num(ts) / TS_BENCHMARK;
     const localDate = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
     const waPhone = raw => { let p = String(raw || '').replace(/\D/g, ''); if(p.startsWith('0')) p = '92' + p.slice(1); return p; };
     let started = false, unsubs = [], currentView = 'dashboard', partyTab = 'Farmer', drType = 'Farmer', expTab = 'all';
@@ -754,8 +756,10 @@
     }
     function calcRate(c) {
       const b = partyPurchaseBase(c.farmerId);
-      const rate = c.mode === '13TS' ? (b.r13 > 0 ? +((b.r13 / 13) * (c.ts || 13)).toFixed(1) : 0) : b.rKg;
-      return { rate, total: Math.round((c.qty || 0) * rate) };
+      const ts = c.mode === '13TS' ? calcTS(c.fat, c.lr) : 0;
+      const tsVol = c.mode === '13TS' ? calcTSVolume(c.qty, ts) : num(c.qty);
+      const rate = c.mode === '13TS' ? b.r13 : b.rKg;
+      return { rate, ts, tsVol, total: Math.round(rate * tsVol) };
     }
     const entryRT = c => S.rates[c.id] ? { rate: S.rates[c.id].rate, total: S.rates[c.id].total, pending: false } : { ...calcRate(c), pending: true };
 
@@ -776,11 +780,11 @@
               const old = rs.data();
               if(num(old.rate) > 0) return;
               const oldTotal = num(old.total);
-              tx.set(rref, { rate: r.rate, total: r.total, farmerId: c.farmerId || '', stampedAt: Date.now() }, { merge: true });
+              tx.set(rref, { rate: r.rate, total: r.total, ts: r.ts, ts13Vol: r.tsVol, calculationVersion: 2, farmerId: c.farmerId || '', stampedAt: Date.now() }, { merge: true });
               if(fs && fs.exists() && r.total !== oldTotal) tx.update(fref, { currentBalance: increment(r.total - oldTotal) });
               return;
             }
-            tx.set(rref, { rate: r.rate, total: r.total, farmerId: c.farmerId || '', stampedAt: Date.now() });
+            tx.set(rref, { rate: r.rate, total: r.total, ts: r.ts, ts13Vol: r.tsVol, calculationVersion: 2, farmerId: c.farmerId || '', stampedAt: Date.now() });
             if(fs && fs.exists()) tx.update(fref, { currentBalance: increment(r.total) });
           });
           stamping.delete(c.id);
@@ -797,7 +801,9 @@
       if(c.farmerId && !farmers.some(f => f.id === c.farmerId)) fSel.innerHTML += `<option value="${esc(c.farmerId)}">${esc(c.farmerName || c.farmerId)}</option>`;
       $('eiId').value = c.id; $('eiMeta').textContent = `Agent: ${c.agentName || '-'} • Time: ${c.time || '-'}`;
       fSel.value = c.farmerId || ''; $('eiDate').value = c.date || localDate(); $('eiShift').value = c.shift || 'Morning';
-      $('eiMode').value = c.mode || '13TS'; $('eiQty').value = c.qty || 0; $('eiFat').value = c.fat || 0; $('eiLR').value = c.lr || 0; $('eiRate').value = r.rate || 0;
+      $('eiMode').value = c.mode || '13TS'; $('eiQty').value = c.qty || 0; $('eiFat').value = c.fat || 0; $('eiLR').value = c.lr || 0;
+      const legacyEffectiveRate = r.rate * TS_BENCHMARK / (num(c.ts) || TS_BENCHMARK);
+      $('eiRate').value = S.rates[id] && S.rates[id].calculationVersion !== 2 && c.mode === '13TS' ? legacyEffectiveRate : (r.rate || 0);
       toggleEditInwardMode(false); openModal('editInwardModal');
     }
     function toggleEditInwardMode(recalcRate) {
@@ -809,14 +815,14 @@
       const mode = $('eiMode').value, qty = num($('eiQty').value), fat = num($('eiFat').value), lr = num($('eiLR').value), fId = $('eiFarmer').value;
       let ts = 0, tsVol = qty;
       if(mode === '13TS' && fat > 0 && lr > 0) {
-        ts = +calcTS(fat, lr).toFixed(2); tsVol = +((qty * ts) / 13).toFixed(2);
+        ts = calcTS(fat, lr); tsVol = calcTSVolume(qty, ts);
         $('eiTsPreview').textContent = `${ts.toFixed(2)}% • ${tsVol.toFixed(1)} Ltr`;
       } else $('eiTsPreview').textContent = mode === 'DirectKG' ? 'Weight Basis' : 'Enter Fat & LR';
       if(recalcRate) {
         const b = partyPurchaseBase(fId);
-        $('eiRate').value = mode === '13TS' ? (b.r13 > 0 ? +((b.r13 / 13) * (ts || 13)).toFixed(1) : 0) : b.rKg;
+        $('eiRate').value = mode === '13TS' ? b.r13 : b.rKg;
       }
-      $('eiTotalPreview').textContent = fmt(Math.round(qty * num($('eiRate').value)));
+      $('eiTotalPreview').textContent = fmt(Math.round(num($('eiRate').value) * (mode === '13TS' ? tsVol : qty)));
     }
     async function saveEditInward(e) {
       e.preventDefault(); if(!needOnline()) return;
@@ -825,7 +831,7 @@
       const mode = $('eiMode').value, qty = num($('eiQty').value), rate = num($('eiRate').value);
       const fat = mode === '13TS' ? num($('eiFat').value) : 0, lr = mode === '13TS' ? num($('eiLR').value) : 0;
       if(!(qty > 0) || (mode === '13TS' && (!(fat > 0) || !(lr > 0)))) return toast('Enter valid Quantity, Fat & LR');
-      const ts = mode === '13TS' ? +calcTS(fat, lr).toFixed(2) : 0, ts13Vol = mode === '13TS' ? +((qty * ts) / 13).toFixed(2) : qty, newTotal = Math.round(qty * rate);
+      const ts = mode === '13TS' ? calcTS(fat, lr) : 0, ts13Vol = mode === '13TS' ? calcTSVolume(qty, ts) : qty, newTotal = Math.round(rate * ts13Vol);
       const { db, doc, runTransaction, increment } = window.FB, btn = $('eiSaveBtn'); btn.disabled = true;
       try {
         await runTransaction(db, async tx => {
@@ -834,7 +840,7 @@
           const oldFref = oldFarmerId ? doc(db, COL.parties, oldFarmerId) : null, newFref = newFarmerId ? doc(db, COL.parties, newFarmerId) : null;
           const oldFs = oldFref ? await tx.get(oldFref) : null, newFs = (newFref && newFarmerId !== oldFarmerId) ? await tx.get(newFref) : oldFs;
           tx.update(cref, { farmerId: newFarmerId, farmerName: newFarmerName, date: $('eiDate').value, shift: $('eiShift').value, mode, qty, fat, lr, ts, ts13Vol, editedAt: Date.now() });
-          tx.set(rref, { rate, total: newTotal, farmerId: newFarmerId, stampedAt: Date.now() });
+          tx.set(rref, { rate, total: newTotal, ts, ts13Vol, calculationVersion: 2, farmerId: newFarmerId, stampedAt: Date.now() });
           if(oldFarmerId === newFarmerId) { if(oldFs && oldFs.exists() && newTotal !== oldTotal) tx.update(oldFref, { currentBalance: increment(newTotal - oldTotal) }); }
           else { if(oldFs && oldFs.exists() && oldTotal) tx.update(oldFref, { currentBalance: increment(-oldTotal) }); if(newFs && newFs.exists() && newTotal) tx.update(newFref, { currentBalance: increment(newTotal) }); }
         });
@@ -1102,8 +1108,8 @@
       const f = $('bsFrom').value, t = $('bsTo').value, tp = $('bsType').value || 'ALL';
       const inRng = dt => (!f || (dt || '') >= f) && (!t || (dt || '') <= t);
       const rows = [];
-      S.collections.filter(c => inRng(c.date)).forEach(c => { const r = entryRT(c); rows.push({ ts: c.timestamp || 0, date: c.date, cat: 'Purchase', typeLbl: 'Milk Purchase', party: c.farmerName || '-', desc: `${c.qty} ${c.mode} @ Rs ${r.rate} (${c.agentName || '-'})`, cashIn: 0, cashOut: 0, tradeIn: 0, tradeOut: r.total, cashDelta: 0 }); });
-      S.sales.filter(s => inRng(s.date)).forEach(s => { rows.push({ ts: s.timestamp || 0, date: s.date, cat: 'Sale', typeLbl: 'Milk Sale', party: s.buyerName || '-', desc: `${s.qty} ${s.mode} @ Rs ${s.rate}`, cashIn: 0, cashOut: 0, tradeIn: num(s.total), tradeOut: 0, cashDelta: 0 }); });
+      S.collections.filter(c => inRng(c.date)).forEach(c => { const r = entryRT(c), rateUnit = S.rates[c.id] && S.rates[c.id].calculationVersion === 2 ? (c.mode === '13TS' ? ' / 13 TS' : ' / Kg') : ''; rows.push({ ts: c.timestamp || 0, date: c.date, cat: 'Purchase', typeLbl: 'Milk Purchase', party: c.farmerName || '-', desc: `${c.qty} ${c.mode} @ Rs ${r.rate}${rateUnit} (${c.agentName || '-'})`, cashIn: 0, cashOut: 0, tradeIn: 0, tradeOut: r.total, cashDelta: 0 }); });
+      S.sales.filter(s => inRng(s.date)).forEach(s => { const rateUnit = s.calculationVersion === 2 ? (s.mode === '13TS' ? ' / 13 TS' : ' / Kg') : ''; rows.push({ ts: s.timestamp || 0, date: s.date, cat: 'Sale', typeLbl: 'Milk Sale', party: s.buyerName || '-', desc: `${s.qty} ${s.mode} @ Rs ${s.rate}${rateUnit}`, cashIn: 0, cashOut: 0, tradeIn: num(s.total), tradeOut: 0, cashDelta: 0 }); });
       S.bills.filter(b => inRng(b.date)).forEach(b => { const isCash = b.payment === 'Cash'; rows.push({ ts: b.timestamp || 0, date: b.date, cat: 'POS', typeLbl: `POS (${b.payment})`, party: b.customerName || 'Walk-in', desc: `Bill #${b.no} (${(b.lines || []).length} items)`, cashIn: isCash ? num(b.total) : 0, cashOut: 0, tradeIn: num(b.total), tradeOut: 0, cashDelta: isCash ? num(b.total) : 0 }); });
       S.vouchers.filter(v => inRng(v.date)).forEach(v => { const rec = v.type === 'Received'; rows.push({ ts: v.timestamp || 0, date: v.date, cat: 'Voucher', typeLbl: `Cash ${v.type}`, party: `${v.partyName} (${v.partyType})`, desc: v.note && v.note !== '-' ? v.note : 'Settlement', cashIn: rec ? num(v.amount) : 0, cashOut: rec ? 0 : num(v.amount), tradeIn: 0, tradeOut: 0, cashDelta: rec ? num(v.amount) : -num(v.amount) }); });
       S.loanTxns.filter(l => inRng(l.date)).forEach(l => { const isGiven = l.type === 'Given'; rows.push({ ts: l.timestamp || 0, date: l.date, cat: 'Loan', typeLbl: isGiven ? 'Loan Given (Udhar)' : 'Loan Wapsi', party: l.accountName || '-', desc: l.note && l.note !== '-' ? l.note : (isGiven ? 'Udhar Diya' : 'Wapsi / Qist'), cashIn: !isGiven ? num(l.amount) : 0, cashOut: isGiven ? num(l.amount) : 0, tradeIn: 0, tradeOut: 0, cashDelta: num(l.cashDelta) }); });
@@ -1182,14 +1188,26 @@
     }
     function toggleSaleMode() { const fixed = $('adminSaleMode').value === 'FixedKG'; $('saleFatCol').classList.toggle('hidden', fixed); $('saleLrCol').classList.toggle('hidden', fixed); $('saleBase13Col').classList.toggle('hidden', fixed); $('saleFixedCol').classList.toggle('hidden', !fixed); calcSale(); }
     function saleCalc() {
-      const qty = num($('saleQty').value), base13 = num($('saleBase13').value); let rate = 0, fat = 0, lr = 0, tsVol = qty;
+      const qty = num($('saleQty').value), base13 = num($('saleBase13').value); let rate = 0, fat = 0, lr = 0, ts = 0, tsVol = qty, total = 0;
       if($('adminSaleMode').value === '13TS') {
         fat = num($('saleFat').value); lr = num($('saleLR').value);
-        if(fat > 0 && lr > 0) { const ts = calcTS(fat, lr); tsVol = +((qty * ts) / 13).toFixed(1); if(base13 > 0) rate = +((base13 / 13) * ts).toFixed(1); }
-      } else rate = num($('saleKgPrice').value);
-      return { qty, rate, fat, lr, base13, tsVol, total: Math.round(qty * rate) };
+        if(fat > 0 && lr > 0) {
+          ts = calcTS(fat, lr);
+          tsVol = calcTSVolume(qty, ts);
+          if(base13 > 0) { rate = base13; total = Math.round(rate * tsVol); }
+        }
+      } else {
+        rate = num($('saleKgPrice').value);
+        total = Math.round(qty * rate);
+      }
+      return { qty, rate, fat, lr, base13, ts, tsVol, total };
     }
-    function calcSale() { const r = saleCalc(); $('saleTsVol').textContent = r.tsVol + ' Ltr'; $('saleEffRate').textContent = 'Rs. ' + r.rate; $('saleTotalBill').textContent = fmt(r.total); }
+    function calcSale() {
+      const r = saleCalc();
+      $('saleTsVol').textContent = r.tsVol.toFixed(2) + ' Ltr';
+      $('saleEffRate').textContent = 'Rs. ' + (r.rate && r.ts ? (r.rate * r.ts / TS_BENCHMARK).toFixed(2) : r.rate);
+      $('saleTotalBill').textContent = fmt(r.total);
+    }
     async function handleSaveSale(e) {
       e.preventDefault(); if(!needOnline()) return;
       const buyer = S.parties.find(p => p.id === $('saleBuyerSelect').value), r = saleCalc();
@@ -1197,14 +1215,14 @@
       const { db, doc, collection, writeBatch, increment } = window.FB, btn = $('saleSaveBtn'); btn.disabled = true;
       try {
         const b = writeBatch(db);
-        b.set(doc(collection(db, COL.sales)), { buyerId: buyer.id, buyerName: buyer.name, mode: $('adminSaleMode').value, qty: r.qty, fat: r.fat, lr: r.lr, base13: r.base13, rate: r.rate, total: r.total, timestamp: Date.now(), date: localDate() });
+        b.set(doc(collection(db, COL.sales)), { buyerId: buyer.id, buyerName: buyer.name, mode: $('adminSaleMode').value, qty: r.qty, fat: r.fat, lr: r.lr, ts: r.ts, ts13Vol: r.tsVol, base13: r.base13, rate: r.rate, total: r.total, calculationVersion: 2, timestamp: Date.now(), date: localDate() });
         b.update(doc(db, COL.parties, buyer.id), { currentBalance: increment(r.total) });
         await b.commit(); toast(`Sale saved: ${fmt(r.total)} added to ${buyer.name}`, true);
         $('adminSaleForm').reset(); toggleSaleMode();
       } catch(err) { toast('Sale NOT saved: ' + err.message); } finally { btn.disabled = false; }
     }
     function renderSales() {
-      $('salesTbody').innerHTML = S.sales.length ? S.sales.slice(0, 25).map(s => `<tr class="hover:bg-sky-50/60"><td class="py-2.5 px-3">${esc(s.date)}</td><td class="py-2.5 px-3 font-bold text-[#071e54]">${esc(s.buyerName)}</td><td class="py-2.5 px-3">${esc(s.mode)}</td><td class="py-2.5 px-3">${esc(s.qty)}</td><td class="py-2.5 px-3">Rs. ${esc(s.rate)}</td><td class="py-2.5 px-3 font-black text-[#0088cc]">${fmt(s.total)}</td><td class="py-2.5 px-3"><button onclick="deleteSale('${esc(s.id)}')" class="text-rose-500 hover:text-rose-700"><i class="fa-solid fa-trash"></i></button></td></tr>`).join('') : `<tr><td colspan="7" class="text-center py-5 text-slate-400">No sales yet.</td></tr>`;
+      $('salesTbody').innerHTML = S.sales.length ? S.sales.slice(0, 25).map(s => `<tr class="hover:bg-sky-50/60"><td class="py-2.5 px-3">${esc(s.date)}</td><td class="py-2.5 px-3 font-bold text-[#071e54]">${esc(s.buyerName)}</td><td class="py-2.5 px-3">${esc(s.mode)}</td><td class="py-2.5 px-3">${esc(s.qty)}</td><td class="py-2.5 px-3">Rs. ${esc(s.rate)}${s.calculationVersion === 2 ? (s.mode === '13TS' ? ' / 13 TS' : ' / Kg') : ''}</td><td class="py-2.5 px-3 font-black text-[#0088cc]">${fmt(s.total)}</td><td class="py-2.5 px-3"><button onclick="deleteSale('${esc(s.id)}')" class="text-rose-500 hover:text-rose-700"><i class="fa-solid fa-trash"></i></button></td></tr>`).join('') : `<tr><td colspan="7" class="text-center py-5 text-slate-400">No sales yet.</td></tr>`;
     }
     async function deleteSale(id) {
       if(!needOnline() || !confirm('Delete this sale? Buyer balance will be reversed.')) return;
@@ -1323,8 +1341,8 @@
     function openStatement(id) {
       const p = S.parties.find(x => x.id === id); if(!p) return;
       const rows = [];
-      if(p.type === 'Farmer') S.collections.filter(c => c.farmerId === id).forEach(c => { const r = entryRT(c); rows.push({ ts: c.timestamp, date: c.date, desc: `Milk ${c.qty} ${c.mode === '13TS' ? `Ltr · Fat ${c.fat} · LR ${c.lr}` : 'Kg'} @ Rs ${r.rate}`, amt: r.pending ? 0 : r.total }); });
-      else S.sales.filter(s => s.buyerId === id).forEach(s => rows.push({ ts: s.timestamp, date: s.date, desc: `Sale ${s.qty} @ Rs ${s.rate} (${s.mode})`, amt: num(s.total) }));
+      if(p.type === 'Farmer') S.collections.filter(c => c.farmerId === id).forEach(c => { const r = entryRT(c), rateUnit = S.rates[c.id] && S.rates[c.id].calculationVersion === 2 ? (c.mode === '13TS' ? ' / 13 TS' : ' / Kg') : ''; rows.push({ ts: c.timestamp, date: c.date, desc: `Milk ${c.qty} ${c.mode === '13TS' ? `Ltr · Fat ${c.fat} · LR ${c.lr}` : 'Kg'} @ Rs ${r.rate}${rateUnit}`, amt: r.pending ? 0 : r.total }); });
+      else S.sales.filter(s => s.buyerId === id).forEach(s => { const rateUnit = s.calculationVersion === 2 ? (s.mode === '13TS' ? ' / 13 TS' : ' / Kg') : ''; rows.push({ ts: s.timestamp, date: s.date, desc: `Sale ${s.qty} @ Rs ${s.rate}${rateUnit} (${s.mode})`, amt: num(s.total) }); });
       S.vouchers.filter(v => v.partyId === id).forEach(v => rows.push({ ts: v.timestamp, date: v.date, desc: `Voucher: ${v.type}${v.note && v.note !== '-' ? ' – ' + v.note : ''}`, amt: v.delta }));
       S.bills.filter(b => b.customerId === id && b.payment === 'Credit').forEach(b => rows.push({ ts: b.timestamp, date: b.date, desc: `POS Credit Bill #${b.no}`, amt: p.type === 'Farmer' ? -num(b.total) : num(b.total) }));
       rows.sort((a, b) => a.ts - b.ts);
