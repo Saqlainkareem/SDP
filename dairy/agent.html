@@ -210,6 +210,8 @@
     </div>
   </main>
 
+  <div id="infoModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-[55]" onclick="if(event.target === this) closeInfo()"><div class="bg-white rounded-3xl max-w-xs w-full p-5 shadow-2xl border border-sky-200"><h3 class="font-black text-sm text-[#071e54] mb-2" id="infoTitle"></h3><p class="text-xs text-slate-600 leading-relaxed" id="infoText"></p><button type="button" onclick="closeInfo()" class="btn-ssg w-full text-white font-bold py-2.5 rounded-xl text-xs mt-4">Theek hai</button></div></div>
+
   <!-- Add Farmer -->
   <div id="newFarmerModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
     <div class="bg-white rounded-3xl max-w-xs w-full p-5 shadow-2xl border border-sky-200">
@@ -444,6 +446,8 @@
       migrating = true;
       let allOk = true, uploaded = 0;
       try {
+        await refreshSettings();
+        if (localStorage.getItem(MIG_FLAG)) return;
         for (const f of appFarmers) {
           try {
             const ref = FB.doc(FB.db, COL_PARTIES, f.id);
@@ -479,6 +483,8 @@
           localStorage.setItem(MIG_FLAG, '1');
           if (uploaded > 0) toast('Purana saved data Firebase mein upload ho gaya ✓ (' + uploaded + ')', true);
         }
+      } catch (e) {
+        console.warn('Migration later:', e.message);
       } finally {
         migrating = false;
         todayLogs = JSON.parse(localStorage.getItem('dairy_local_logs_' + localDate()) || '[]');
@@ -700,13 +706,14 @@
             dairyInfo = { bizName: d.bizName || 'DAIRY MILK TRADERS', bizPhone: d.bizPhone || DEFAULT_BIZ_PHONE };
             localStorage.setItem('dairy_biz_info', JSON.stringify(dairyInfo));
             applyDairyInfo();
+            applySettings(d);
           }
         }, () => {});
 
         onSnapshot(query(collection(db, COL_PARTIES), where("type", "==", "Farmer")), { includeMetadataChanges: true }, snap => {
           cloudLive = !snap.metadata.fromCache;
           const cloudFarmers = [];
-          snap.forEach(d => cloudFarmers.push({ id: d.id, ...d.data() }));
+          snap.forEach(d => cloudFarmers.push(noRates({ id: d.id, ...d.data() })));
           const pendingFarmers = appFarmers.filter(f => f.pendingSync && !cloudFarmers.some(c => c.id === f.id));
           appFarmers = [...cloudFarmers, ...pendingFarmers];
           localStorage.setItem('dairy_local_farmers', JSON.stringify(appFarmers));
@@ -966,14 +973,53 @@
       computeLivePreview();
     }
 
-    const TS_BENCHMARK = 13, TS_LR_FACTOR = 0.22;
+    // Formula admin panel ki Settings se aata hai; offline ke liye mobile mein save rehta hai
+    const DEFAULT_FORMULA = { lr: 0.25, fat: 0.22, c: 0.72, base: 13 };
+    const cleanFormula = x => { const o = { ...DEFAULT_FORMULA }; if(x) ['lr', 'fat', 'c', 'base'].forEach(k => { const v = parseFloat(x[k]); if(Number.isFinite(v) && v >= 0) o[k] = v; }); if(!(o.base > 0)) o.base = 13; if(!(o.lr > 0)) o.lr = 0.25; return o; };
+    let FORMULA = cleanFormula(JSON.parse(localStorage.getItem('dairy_formula') || 'null'));
     const calcTS = (fat, lr) => {
       const f = parseFloat(fat) || 0, l = parseFloat(lr) || 0;
       if(f <= 0 || l <= 0) return 0;
-      const snf = (TS_LR_FACTOR * l) + (0.22 * f) + 0.72;
+      const snf = (FORMULA.lr * l) + (FORMULA.fat * f) + FORMULA.c;
       return +(f + snf).toFixed(2);
     };
-    const calcTSVolume = (qty, ts) => (parseFloat(qty) || 0) * (parseFloat(ts) || 0) / TS_BENCHMARK;
+    const calcTSVolume = (qty, ts) => +((parseFloat(qty) || 0) * (parseFloat(ts) || 0) / FORMULA.base).toFixed(2);
+
+    // Rate agent ke mobile par save nahi hota
+    const noRates = f => { const { rate13TS, rateDirectKG, rateHistory, currentBalance, openingBalance, ...safe } = f; return safe; };
+
+    // Admin ne data clear kiya ho to mobile ki purani entries bhi saaf, taake dobara upload na hon
+    function applyReset(d) {
+      const at = Number(d && d.resetAt) || 0, partiesAt = Number(d && d.partiesResetAt) || 0;
+      if(at > (Number(localStorage.getItem('dairy_reset_at')) || 0)) {
+        Object.keys(localStorage).filter(k => k.startsWith('dairy_local_logs_')).forEach(k => {
+          let arr = []; try { arr = JSON.parse(localStorage.getItem(k) || '[]'); } catch(e) {}
+          localStorage.setItem(k, JSON.stringify(arr.filter(x => x && x.timestamp > at)));
+        });
+        localStorage.setItem('dairy_reset_at', at);
+        localStorage.setItem(MIG_FLAG, '1');
+        todayLogs = JSON.parse(localStorage.getItem('dairy_local_logs_' + localDate()) || '[]');
+        renderLog();
+      }
+      if(partiesAt > (Number(localStorage.getItem('dairy_parties_reset_at')) || 0)) {
+        appFarmers = appFarmers.filter(f => (f.createdAt || 0) > partiesAt);
+        localStorage.setItem('dairy_local_farmers', JSON.stringify(appFarmers));
+        localStorage.setItem('dairy_parties_reset_at', partiesAt);
+        renderFarmerDropdown();
+      }
+    }
+    function applySettings(d) {
+      FORMULA = cleanFormula(d && d.formula);
+      localStorage.setItem('dairy_formula', JSON.stringify(FORMULA));
+      applyReset(d);
+      computeLivePreview();
+      updateNetUI();
+    }
+    // Upload se pehle server se taaza settings lena zaroori hai
+    async function refreshSettings() {
+      const snap = await withTimeout(FB.getDoc(FB.doc(FB.db, COL_SETTINGS, 'general')), 5000);
+      if(snap.exists()) applySettings(snap.data());
+    }
 
     function computeLivePreview() {
       if($('entryMode').value === 'DirectKG') return;
@@ -1002,6 +1048,9 @@
       const lr = mode === '13TS' ? (parseFloat($('entryLR').value) || 0) : 0;
       if(!(qty > 0) || (mode === '13TS' && (!(fat > 0) || !(lr > 0)))) return;
 
+      busy = true;
+      if(FB && navigator.onLine && pingOk) { try { await refreshSettings(); } catch(e) {} }
+
       let ts = 0, tsVol = qty;
       if(mode === '13TS') {
         ts = parseFloat(calcTS(fat, lr).toFixed(2));
@@ -1021,7 +1070,7 @@
         lr,
         ts,
         ts13Vol: tsVol,
-        tsFormulaVersion: 2,
+        tsFormulaVersion: 3,
         timestamp: Date.now(),
         date: localDate(),
         time: now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
@@ -1034,7 +1083,6 @@
         synced: false
       };
 
-      busy = true;
       $('savingOverlay').classList.remove('hidden');
       $('savingOverlay').classList.add('flex');
 
@@ -1092,6 +1140,7 @@
       let count = 0, hadError = false;
 
       try {
+        await refreshSettings();
         for (const f of appFarmers.filter(x => x.pendingSync)) {
           try {
             await pushFarmerIfMissing(f);
@@ -1125,6 +1174,8 @@
             if (key === todayKey) todayLogs = arr;
           }
         }
+      } catch (e) {
+        hadError = true;
       } finally {
         syncingPending = false;
         if (btn) { btn.disabled = false; btn.innerHTML = `<i class="fa-solid fa-rotate"></i> <span>${translations[activeLang].sync_btn || 'Sync'}</span>`; }
@@ -1242,7 +1293,32 @@
       }
     }
 
+    // ============ INFO BUTTONS ============
+    const INFO = {
+      shift: ['Shift', 'Subah ya shaam ka doodh.'],
+      pricing_mode: ['Pricing Mode', '13 TS: Fat aur LR test karke. Direct KG: sirf wazan.'],
+      quantity_ltr: ['Quantity', 'Doodh ki miqdar, litre ya kilo.'],
+      fat_pct: ['Fat %', 'Fat machine ki reading.'],
+      lr_reading: ['LR', 'Lactometer ki reading.'],
+      ts_pct: ['Total Solids', 'Fat aur SNF ka jama. Fat aur LR se khud banta hai.'],
+      ts_equiv: ['13 TS Volume', 'Doodh ki miqdar quality ke hisaab se. Khud banta hai.'],
+      my_collections: ['Aaj ki entries', 'Pending wali entry abhi sirf is mobile mein hai. Net theek hone par Sync dabayein. App ka data clear na karein.']
+    };
+    function showInfo(key) { const i = INFO[key]; if(!i) return; $('infoTitle').textContent = i[0]; $('infoText').textContent = i[1]; $('infoModal').classList.remove('hidden'); $('infoModal').classList.add('flex'); }
+    function closeInfo() { $('infoModal').classList.add('hidden'); $('infoModal').classList.remove('flex'); }
+    function addInfoButtons() {
+      Object.keys(INFO).forEach(key => {
+        const el = document.querySelector('[data-i18n="' + key + '"]'); if(!el) return;
+        const b = document.createElement('button'); b.type = 'button';
+        b.className = 'info-btn inline-flex items-center justify-center w-4 h-4 rounded-full bg-sky-100 text-[#124ec9] border border-sky-200 text-[9px] ml-1 align-middle';
+        b.innerHTML = '<i class="fa-solid fa-info"></i>'; b.onclick = e => { e.preventDefault(); showInfo(key); };
+        el.insertAdjacentElement('afterend', b);
+        if(getComputedStyle(el).display === 'block') el.style.display = 'inline-block';
+      });
+    }
+
     window.onload = function() {
+      addInfoButtons();
       setAutoShift();
       verifyAgentSession();
       handleModeChange();
