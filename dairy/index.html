@@ -441,6 +441,44 @@
             <button class="btn-ssg w-full py-3.5 text-sm"><i class="fa-solid fa-floppy-disk"></i> <span data-i18n="save_settings">Save Business Settings</span></button>
           </form>
         </div>
+        <div class="card p-6 border-t-4 border-t-[#00b4ff] space-y-4">
+          <div><h3 class="text-base font-extrabold text-[#071e54]" data-info="formula">Milk Hisab Formula</h3><p class="text-xs text-slate-400">Sirf admin badal sakta hai. Agent ke mobile par khud pohanch jata hai.</p></div>
+          <div><label class="lbl">Formula chunein</label><select id="fxPreset" onchange="applyFormulaPreset()" class="inp">
+            <option value="std">Standard: SNF = LR/4 + 0.22 × Fat + 0.72</option>
+            <option value="isi">SNF = LR/4 + 0.25 × Fat + 0.44</option>
+            <option value="old">Purana software: SNF = 0.22 × LR + 0.22 × Fat + 0.72</option>
+            <option value="custom">Apna (custom)</option></select></div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div><label class="lbl">LR multiply</label><input type="number" step="any" id="fxLr" oninput="previewFormula()" class="inp"></div>
+            <div><label class="lbl">Fat multiply</label><input type="number" step="any" id="fxFat" oninput="previewFormula()" class="inp"></div>
+            <div><label class="lbl">Jama (+)</label><input type="number" step="any" id="fxC" oninput="previewFormula()" class="inp"></div>
+            <div><label class="lbl">TS base</label><input type="number" step="any" id="fxBase" oninput="previewFormula()" class="inp"></div>
+          </div>
+          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3.5 space-y-2">
+            <p class="text-xs font-extrabold text-[#0b2a6f]">Test calculator (save karne se pehle check karein)</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div><label class="lbl">Qty</label><input type="number" step="any" id="fxQty" value="100" oninput="previewFormula()" class="inp"></div>
+              <div><label class="lbl">Fat</label><input type="number" step="any" id="fxTFat" value="4" oninput="previewFormula()" class="inp"></div>
+              <div><label class="lbl">LR</label><input type="number" step="any" id="fxTLr" value="26" oninput="previewFormula()" class="inp"></div>
+              <div><label class="lbl">Rate</label><input type="number" step="any" id="fxRate" value="200" oninput="previewFormula()" class="inp"></div>
+            </div>
+            <p class="text-xs font-bold text-[#071e54]" id="fxResult"></p>
+          </div>
+          <button type="button" onclick="saveFormula()" class="btn-ssg w-full py-3 text-sm"><i class="fa-solid fa-floppy-disk"></i> Save Formula</button>
+        </div>
+        <div class="card p-6 space-y-2 text-xs text-slate-600">
+          <h3 class="text-base font-extrabold text-[#071e54]">Hisab ka sahi tareeqa</h3>
+          <ol class="list-decimal pl-5 space-y-1.5">
+            <li><b>Formula</b> chunein, apni ek asal parchi test calculator mein daal kar milayein, phir Save karein.</li>
+            <li>Har kisan aur buyer ka <b>rate</b> "Daily Rates" mein daalein. Upar tareekh chunein ke rate kab se laagu hai.</li>
+            <li>Agent sirf Qty, Fat aur LR daalta hai. Use rate nazar nahi aata.</li>
+            <li>Rs 0 nazar aaye to us kisan ka rate khali hai.</li>
+            <li>Ghalat entry: <b>Statement</b> kholein aur pencil se Edit karein. Balance khud adjust hota hai.</li>
+            <li>Paise dene ya lene par <b>Voucher</b> banayein.</li>
+            <li>Formula badalne se purani entries ki raqam khud nahi badalti.</li>
+            <li>Sab purana data saaf karne se pehle tamam agents ko nayi agent file dein, phir neeche Reset karein.</li>
+          </ol>
+        </div>
         <div class="card p-6 border-t-4 border-t-rose-500 space-y-3">
           <div class="flex items-start gap-3">
             <span class="w-10 h-10 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-triangle-exclamation"></i></span>
@@ -574,9 +612,12 @@
 
   <div id="agentModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50"><div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-sky-200"><div class="flex justify-between items-center mb-3"><h3 class="text-base font-extrabold text-[#071e54]" id="agentModalTitle">Create New Agent</h3><button onclick="closeModal('agentModal')" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button></div><form onsubmit="saveAgent(event)" class="space-y-3"><input type="hidden" id="agEditId"><div><label class="lbl">Agent Full Name</label><input id="agName" required class="inp" placeholder="e.g. Ghulam Fareed"></div><div class="grid grid-cols-2 gap-3"><div><label class="lbl">Agent Login ID</label><input id="agLoginId" required class="inp" placeholder="fareed01"></div><div><label class="lbl">Password</label><input id="agPassword" required class="inp" placeholder="123456"></div></div><div><label class="lbl">Mobile Number</label><input id="agPhone" type="tel" class="inp" placeholder="0300-1234567"></div><div><label class="lbl">Vehicle No / Route</label><input id="agVehicle" class="inp" placeholder="Route 3"></div><div class="flex gap-2 pt-1"><button type="button" onclick="closeModal('agentModal')" class="btn w-1/2 bg-sky-50 hover:bg-sky-100 text-[#0b2a6f] border border-sky-200">Cancel</button><button id="agSaveBtn" class="btn-ssg w-1/2">Save Agent</button></div></form></div></div>
 
-  <div id="editInwardModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50"><div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-sky-200"><div class="flex justify-between items-center mb-3 border-b border-sky-100 pb-3"><div><h3 class="text-base font-extrabold text-[#071e54]">Edit Milk Inward Entry</h3><p class="text-[11px] text-slate-400" id="eiMeta">-</p></div><button onclick="closeModal('editInwardModal')" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button></div><form onsubmit="saveEditInward(event)" class="space-y-3"><input type="hidden" id="eiId"><div class="grid grid-cols-2 gap-3"><div class="col-span-2"><label class="lbl">Farmer / Supplier</label><select id="eiFarmer" required onchange="recalcEditInward(true)" class="inp"></select></div><div><label class="lbl">Date</label><input type="date" id="eiDate" required class="inp"></div><div><label class="lbl">Shift</label><select id="eiShift" class="inp"><option value="Morning">Morning</option><option value="Evening">Evening</option></select></div><div><label class="lbl">Mode</label><select id="eiMode" onchange="toggleEditInwardMode(true)" class="inp"><option value="13TS">13TS (Fat + LR)</option><option value="DirectKG">DirectKG</option></select></div><div><label class="lbl">Quantity (Ltr / Kg)</label><input type="number" step="any" min="0.01" inputmode="decimal" id="eiQty" required oninput="recalcEditInward(false)" class="inp !font-black !text-[#124ec9]"></div></div><div id="eiQualityRow" class="grid grid-cols-2 gap-3"><div><label class="lbl">FAT (%)</label><input type="number" step="any" min="0.01" max="25" inputmode="decimal" id="eiFat" oninput="recalcEditInward(true)" class="inp"></div><div><label class="lbl">LR Reading</label><input type="number" step="any" min="1" max="100" inputmode="decimal" id="eiLR" oninput="recalcEditInward(true)" class="inp"></div></div><div class="grid grid-cols-2 gap-3 items-end">  <div><label class="lbl">13 TS Benchmark Rate / Direct KG Rate (Rs)</label><input type="number" step="any" min="0" inputmode="decimal" id="eiRate" required oninput="recalcEditInward(false)" class="inp !bg-white !font-extrabold !text-[#0b2a6f]"></div><div><button type="button" onclick="recalcEditInward(true)" class="btn w-full bg-sky-50 hover:bg-sky-100 text-[#124ec9] border border-sky-200"><i class="fa-solid fa-rotate"></i> Auto Farmer Rate</button></div></div><div class="bg-sky-50 border border-sky-200 rounded-2xl p-3 flex justify-between items-center text-xs"><div><span class="text-slate-500 block text-[10px]">TS% / 13 TS Vol</span><strong id="eiTsPreview" class="text-[#071e54]">-</strong></div><div class="text-right"><span class="text-slate-500 block text-[10px]">New Total Payable</span><strong id="eiTotalPreview" class="text-lg font-black text-[#0088cc]">Rs. 0</strong></div></div><div class="flex gap-2 pt-2"><button type="button" onclick="closeModal('editInwardModal')" class="btn w-1/2 bg-sky-50 hover:bg-sky-100 text-[#0b2a6f] border border-sky-200">Cancel</button><button id="eiSaveBtn" class="btn-ssg w-1/2">Save & Update Ledger</button></div></form></div></div>
+  <div id="editTxnModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-[60]"><div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-sky-200 max-h-[90vh] overflow-y-auto"><h3 class="text-base font-extrabold text-[#071e54] mb-3" id="etTitle">Edit</h3><form onsubmit="saveEditTxn(event)" class="space-y-3"><div id="etFields" class="space-y-3"></div><div class="flex gap-2 pt-2"><button type="button" onclick="closeModal('editTxnModal')" class="btn w-1/2 bg-sky-50 text-[#0b2a6f] border border-sky-200">Cancel</button><button id="etSaveBtn" class="btn-ssg w-1/2">Save</button></div></form></div></div>
+  <div id="infoModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-[70]" onclick="if(event.target === this) closeModal('infoModal')"><div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border border-sky-200"><h3 class="text-sm font-extrabold text-[#071e54] mb-2" id="infoTitle"></h3><p class="text-xs text-slate-600 leading-relaxed" id="infoText"></p><button type="button" onclick="closeModal('infoModal')" class="btn-ssg w-full mt-4">Theek hai</button></div></div>
 
-  <div id="dailyRatesModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50"><div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-sky-200 flex flex-col max-h-[90vh]"><div class="border-b border-sky-100 pb-3 mb-3 flex justify-between items-center"><div><h3 class="text-base font-black text-[#071e54]" id="drTitle">Update Daily Rates</h3><p class="text-xs text-slate-400">Set rate per Farmer or Buyer. Applies to new entries/sales.</p></div><button onclick="closeModal('dailyRatesModal')" class="text-slate-400 hover:text-slate-700 text-lg px-2"><i class="fa-solid fa-xmark"></i></button></div><div class="flex gap-2 mb-3"><button onclick="openDailyRatesModal('Farmer')" id="drTabFarmer" class="btn flex-1">Farmers (Purchase)</button><button onclick="openDailyRatesModal('Buyer')" id="drTabBuyer" class="btn flex-1">Buyers (Sale)</button></div><div class="overflow-y-auto flex-1 border border-sky-100 rounded-2xl"><table class="w-full text-left text-xs text-slate-600"><thead class="thead sticky top-0"><tr><th class="th">Party Name</th><th class="th">Phone</th><th class="th text-right">13 TS Rate (Rs)</th><th class="th text-right">Direct KG Rate (Rs)</th></tr></thead><tbody id="drTbody" class="divide-y divide-sky-100"></tbody></table></div><div class="flex gap-2 mt-4"><button onclick="closeModal('dailyRatesModal')" class="btn w-1/3 bg-sky-50 hover:bg-sky-100 text-[#0b2a6f] border border-sky-200">Cancel</button><button id="drSaveBtn" onclick="saveDailyRates()" class="btn-ssg w-2/3 py-3"><i class="fa-solid fa-floppy-disk"></i> Save All Daily Rates</button></div></div></div>
+  <div id="editInwardModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-[60]"><div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-sky-200"><div class="flex justify-between items-center mb-3 border-b border-sky-100 pb-3"><div><h3 class="text-base font-extrabold text-[#071e54]">Edit Milk Inward Entry</h3><p class="text-[11px] text-slate-400" id="eiMeta">-</p></div><button onclick="closeModal('editInwardModal')" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button></div><form onsubmit="saveEditInward(event)" class="space-y-3"><input type="hidden" id="eiId"><div class="grid grid-cols-2 gap-3"><div class="col-span-2"><label class="lbl">Farmer / Supplier</label><select id="eiFarmer" required onchange="recalcEditInward(true)" class="inp"></select></div><div><label class="lbl">Date</label><input type="date" id="eiDate" required class="inp"></div><div><label class="lbl">Shift</label><select id="eiShift" class="inp"><option value="Morning">Morning</option><option value="Evening">Evening</option></select></div><div><label class="lbl">Mode</label><select id="eiMode" onchange="toggleEditInwardMode(true)" class="inp"><option value="13TS">13TS (Fat + LR)</option><option value="DirectKG">DirectKG</option></select></div><div><label class="lbl">Quantity (Ltr / Kg)</label><input type="number" step="any" min="0.01" inputmode="decimal" id="eiQty" required oninput="recalcEditInward(false)" class="inp !font-black !text-[#124ec9]"></div></div><div id="eiQualityRow" class="grid grid-cols-2 gap-3"><div><label class="lbl">FAT (%)</label><input type="number" step="any" min="0.01" max="25" inputmode="decimal" id="eiFat" oninput="recalcEditInward(false)" class="inp"></div><div><label class="lbl">LR Reading</label><input type="number" step="any" min="1" max="100" inputmode="decimal" id="eiLR" oninput="recalcEditInward(false)" class="inp"></div></div><div class="grid grid-cols-2 gap-3 items-end">  <div><label class="lbl">13 TS Benchmark Rate / Direct KG Rate (Rs)</label><input type="number" step="any" min="0" inputmode="decimal" id="eiRate" required oninput="recalcEditInward(false)" class="inp !bg-white !font-extrabold !text-[#0b2a6f]"></div><div><button type="button" onclick="recalcEditInward(true)" class="btn w-full bg-sky-50 hover:bg-sky-100 text-[#124ec9] border border-sky-200"><i class="fa-solid fa-rotate"></i> Auto Farmer Rate</button></div></div><div class="bg-sky-50 border border-sky-200 rounded-2xl p-3 flex justify-between items-center text-xs"><div><span class="text-slate-500 block text-[10px]">TS% / 13 TS Vol</span><strong id="eiTsPreview" class="text-[#071e54]">-</strong></div><div class="text-right"><span class="text-slate-500 block text-[10px]">New Total Payable</span><strong id="eiTotalPreview" class="text-lg font-black text-[#0088cc]">Rs. 0</strong></div></div><div class="flex gap-2 pt-2"><button type="button" onclick="closeModal('editInwardModal')" class="btn w-1/2 bg-sky-50 hover:bg-sky-100 text-[#0b2a6f] border border-sky-200">Cancel</button><button id="eiSaveBtn" class="btn-ssg w-1/2">Save & Update Ledger</button></div></form></div></div>
+
+  <div id="dailyRatesModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50"><div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-sky-200 flex flex-col max-h-[90vh]"><div class="border-b border-sky-100 pb-3 mb-3 flex justify-between items-center"><div><h3 class="text-base font-black text-[#071e54]" id="drTitle">Update Daily Rates</h3><p class="text-xs text-slate-400">Set rate per Farmer or Buyer.</p><label class="text-[11px] font-bold text-[#0b2a6f] inline-flex items-center gap-2 mt-1">Yeh rate kis tareekh se laagu ho: <input type="date" id="drFrom" class="inp !w-auto !py-1"></label></div><button onclick="closeModal('dailyRatesModal')" class="text-slate-400 hover:text-slate-700 text-lg px-2"><i class="fa-solid fa-xmark"></i></button></div><div class="flex gap-2 mb-3"><button onclick="openDailyRatesModal('Farmer')" id="drTabFarmer" class="btn flex-1">Farmers (Purchase)</button><button onclick="openDailyRatesModal('Buyer')" id="drTabBuyer" class="btn flex-1">Buyers (Sale)</button></div><div class="overflow-y-auto flex-1 border border-sky-100 rounded-2xl"><table class="w-full text-left text-xs text-slate-600"><thead class="thead sticky top-0"><tr><th class="th">Party Name</th><th class="th">Phone</th><th class="th text-right">13 TS Rate (Rs)</th><th class="th text-right">Direct KG Rate (Rs)</th></tr></thead><tbody id="drTbody" class="divide-y divide-sky-100"></tbody></table></div><div class="flex gap-2 mt-4"><button onclick="closeModal('dailyRatesModal')" class="btn w-1/3 bg-sky-50 hover:bg-sky-100 text-[#0b2a6f] border border-sky-200">Cancel</button><button id="drSaveBtn" onclick="saveDailyRates()" class="btn-ssg w-2/3 py-3"><i class="fa-solid fa-floppy-disk"></i> Save All Daily Rates</button></div></div></div>
 
   <div id="expAccountModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50"><div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-sky-200"><h3 class="text-base font-extrabold text-[#071e54] mb-3" id="eaModalTitle">Add Staff / Vehicle Khata</h3><form onsubmit="saveExpAccount(event)" class="space-y-3"><input type="hidden" id="eaId"><div><label class="lbl">Account Type</label><select id="eaKind" onchange="toggleEaFields()" class="inp"><option value="Staff">Staff Member (Waheed, Faheem…)</option><option value="Vehicle">Vehicle (Foton, Pickup, FMJ…)</option><option value="Head">Other Expense Head (Chiller, Lab…)</option></select></div><div><label class="lbl">Name</label><input id="eaName" required class="inp" placeholder="e.g. Faheem / Foton"></div><div id="eaStaffCols" class="grid grid-cols-2 gap-3"><div><label class="lbl">Phone</label><input id="eaPhone" type="tel" class="inp" placeholder="0300-xxxxxxx"></div><div><label class="lbl">Monthly Salary (Rs)</label><input id="eaSalary" type="number" min="0" class="inp" placeholder="30000"></div></div><div><label class="lbl" id="eaNoteLbl">Role / Vehicle Plate No</label><input id="eaNote" class="inp" placeholder="Driver / LES-4520"></div><div class="flex gap-2 pt-2"><button type="button" onclick="closeModal('expAccountModal')" class="btn w-1/2 bg-sky-50 hover:bg-sky-100 text-[#0b2a6f] border border-sky-200">Cancel</button><button id="eaSaveBtn" class="btn-ssg w-1/2">Save Khata</button></div></form></div></div>
 
@@ -584,7 +625,7 @@
 
   <div id="agentDetailModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50"><div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-sky-200 flex flex-col max-h-[90vh]"><div class="border-b border-sky-100 pb-3 mb-4 flex justify-between items-center"><div><h3 class="text-base font-black text-[#071e54]" id="admModalAgentName">Agent</h3><p class="text-xs text-slate-400" id="admModalAgentMeta">-</p></div><div class="flex gap-2 no-print"><button onclick="printModal('agentDetailModal')" class="btn bg-sky-50 hover:bg-sky-100 text-[#0b2a6f] border border-sky-200"><i class="fa-solid fa-print"></i> Print</button><button onclick="closeModal('agentDetailModal')" class="text-slate-400 hover:text-slate-700 text-lg px-2"><i class="fa-solid fa-xmark"></i></button></div></div><div class="grid grid-cols-3 gap-3 mb-4 text-center text-xs"><div class="bg-sky-50 p-3 rounded-2xl border border-sky-200"><span class="text-slate-400 block text-[11px]">Entries</span><strong class="text-base font-black text-[#071e54]" id="admModalTrips">0</strong></div><div class="bg-sky-50 p-3 rounded-2xl border border-sky-200"><span class="text-slate-400 block text-[11px]">Volume</span><strong class="text-base font-black text-[#124ec9]" id="admModalLiters">0</strong></div><div class="bg-cyan-50 p-3 rounded-2xl border border-cyan-200"><span class="text-slate-400 block text-[11px]">Average Fat</span><strong class="text-base font-black text-[#0088cc]" id="admModalAvgFat">0</strong></div></div><div class="overflow-y-auto flex-1 border border-sky-100 rounded-2xl"><table class="w-full text-left text-xs text-slate-600"><thead class="thead sticky top-0"><tr><th class="th">Date/Shift</th><th class="th">Farmer</th><th class="th">Qty</th><th class="th">Fat%</th><th class="th">LR</th><th class="th">13 TS</th></tr></thead><tbody id="admModalTableBody" class="divide-y divide-sky-100"></tbody></table></div></div></div>
 
-  <div id="statementModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50"><div class="bg-white rounded-3xl max-w-3xl w-full p-6 shadow-2xl border border-sky-200 flex flex-col max-h-[90vh]"><div class="border-b border-sky-100 pb-3 mb-3 flex justify-between items-center gap-2"><div><h3 class="text-base font-black text-[#071e54]" id="stmtTitle">Statement</h3><p class="text-xs text-slate-400" id="stmtSub">-</p></div><div class="flex gap-2 no-print"><button onclick="shareStatementWA()" class="btn bg-emerald-600 hover:bg-emerald-700 text-white"><i class="fa-brands fa-whatsapp"></i> WhatsApp</button><button onclick="printModal('statementModal')" class="btn-ssg"><i class="fa-solid fa-print"></i> Print</button><button onclick="closeModal('statementModal')" class="text-slate-400 hover:text-slate-700 text-lg px-2"><i class="fa-solid fa-xmark"></i></button></div></div><div class="overflow-y-auto flex-1 border border-sky-100 rounded-2xl"><table class="w-full text-left text-xs text-slate-600"><thead class="thead sticky top-0"><tr><th class="th">Date</th><th class="th">Details</th><th class="th text-right">Amount</th><th class="th text-right">Balance</th></tr></thead><tbody id="stmtBody" class="divide-y divide-sky-100"></tbody></table></div><p class="text-xs mt-3 font-extrabold text-[#071e54]" id="stmtClosing"></p></div></div>
+  <div id="statementModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50"><div class="bg-white rounded-3xl max-w-3xl w-full p-6 shadow-2xl border border-sky-200 flex flex-col max-h-[90vh]"><div class="border-b border-sky-100 pb-3 mb-3 flex justify-between items-center gap-2"><div><h3 class="text-base font-black text-[#071e54]" id="stmtTitle">Statement</h3><p class="text-xs text-slate-400" id="stmtSub">-</p></div><div class="flex gap-2 no-print"><button onclick="shareStatementWA()" class="btn bg-emerald-600 hover:bg-emerald-700 text-white"><i class="fa-brands fa-whatsapp"></i> WhatsApp</button><button onclick="printModal('statementModal')" class="btn-ssg"><i class="fa-solid fa-print"></i> Print</button><button onclick="closeModal('statementModal')" class="text-slate-400 hover:text-slate-700 text-lg px-2"><i class="fa-solid fa-xmark"></i></button></div></div><div class="overflow-y-auto flex-1 border border-sky-100 rounded-2xl"><table class="w-full text-left text-xs text-slate-600"><thead class="thead sticky top-0"><tr><th class="th">Date</th><th class="th">Details</th><th class="th text-right">Amount</th><th class="th text-right">Balance</th><th class="th text-center no-print">Edit</th></tr></thead><tbody id="stmtBody" class="divide-y divide-sky-100"></tbody></table></div><p class="text-xs mt-3 font-extrabold text-[#071e54]" id="stmtClosing"></p><button type="button" id="stmtFixBtn" onclick="fixPartyBalance()" class="btn hidden mt-2 bg-amber-50 text-amber-800 border border-amber-300 no-print"><i class="fa-solid fa-wrench"></i> Balance ko statement ke mutabiq theek karein</button></div></div>
 
   <div id="addPartyModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50"><div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-sky-200"><h3 class="text-base font-extrabold text-[#071e54] mb-3" id="partyModalTitle" data-i18n="create_party">Create Party Account</h3><form onsubmit="handleSaveParty(event)" class="space-y-3"><input type="hidden" id="pId"><div><label class="lbl" data-i18n="party_name">Party Name</label><input id="pName" required class="inp"></div><div class="grid grid-cols-2 gap-3"><div><label class="lbl" data-i18n="party_type">Type</label><select id="pType" class="inp"><option value="Farmer">Farmer (Supplier)</option><option value="Buyer">Buyer (Sales)</option></select></div><div><label class="lbl" data-i18n="phone">Phone</label><input type="tel" id="pPhone" class="inp" placeholder="0300-xxxxxxx"></div></div><div class="grid grid-cols-2 gap-3"><div><label class="lbl">13 TS Rate (Rs)</label><input type="number" step="any" min="0" inputmode="decimal" id="pRate13" class="inp" placeholder="e.g. 180"></div><div><label class="lbl">Direct KG Rate (Rs)</label><input type="number" step="any" min="0" inputmode="decimal" id="pRateKG" class="inp" placeholder="e.g. 180"></div></div><div><label class="lbl" data-i18n="opening_balance">Opening Balance (Rs)</label><input type="number" id="pOpeningBal" value="0" class="inp"></div><div class="flex gap-2 pt-2"><button type="button" onclick="closeModal('addPartyModal')" class="btn w-1/2 bg-sky-50 hover:bg-sky-100 text-[#0b2a6f] border border-sky-200" data-i18n="cancel">Cancel</button><button id="pSaveBtn" class="btn-ssg w-1/2" data-i18n="save_party">Save Party</button></div></form></div></div>
 
@@ -650,14 +691,17 @@
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const fmt = n => 'Rs. ' + Math.round(n || 0).toLocaleString();
     const num = v => parseFloat(v) || 0;
-    const TS_BENCHMARK = 13, TS_LR_FACTOR = 0.22;
+    // Formula admin Settings se set hota hai. SNF = LR x lr + Fat x fat + c ; 13 TS volume = Qty x TS / base
+    const DEFAULT_FORMULA = { lr: 0.25, fat: 0.22, c: 0.72, base: 13 };
+    let FORMULA = { ...DEFAULT_FORMULA };
+    const cleanFormula = x => { const o = { ...DEFAULT_FORMULA }; if(x) ['lr', 'fat', 'c', 'base'].forEach(k => { const v = parseFloat(x[k]); if(Number.isFinite(v) && v >= 0) o[k] = v; }); if(!(o.base > 0)) o.base = 13; if(!(o.lr > 0)) o.lr = 0.25; return o; };
     const calcTS = (fat, lr) => {
       const f = num(fat), l = num(lr);
       if(f <= 0 || l <= 0) return 0;
-      const snf = (TS_LR_FACTOR * l) + (0.22 * f) + 0.72;
+      const snf = (FORMULA.lr * l) + (FORMULA.fat * f) + FORMULA.c;
       return +(f + snf).toFixed(2);
     };
-    const calcTSVolume = (qty, ts) => num(qty) * num(ts) / TS_BENCHMARK;
+    const calcTSVolume = (qty, ts) => +(num(qty) * num(ts) / FORMULA.base).toFixed(2);
     const localDate = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
     const waPhone = raw => { let p = String(raw || '').replace(/\D/g, ''); if(p.startsWith('0')) p = '92' + p.slice(1); return p; };
     let started = false, unsubs = [], currentView = 'dashboard', partyTab = 'Farmer', drType = 'Farmer', expTab = 'all';
@@ -715,6 +759,7 @@
         if(s.exists()) {
           const d = s.data();
           S.config = { ...DEFAULT_CFG, ...d, bizPhone: d.bizPhone || DEFAULT_BIZ_PHONE };
+          FORMULA = cleanFormula(S.config.formula);
           S.cfgLoaded = true;
         } else {
           setDoc(doc(db, COL.settings, 'general'), DEFAULT_CFG).catch(onErr);
@@ -742,12 +787,174 @@
     }
 
     // PARTY & ENTRY RATES (NO GLOBAL BASE RATE FALLBACK)
-    function partyPurchaseBase(farmerId) {
+    // Entry ki tareekh par jo rate laagu tha wohi lagta hai (rateHistory)
+    function rateOn(p, field, date) {
+      const h = ((p && p.rateHistory) || []).slice().sort((a, b) => a.from < b.from ? -1 : 1);
+      if(!h.length || !date) return num(p && p[field]);
+      const upto = h.filter(x => x.from <= date && num(x[field]) > 0);
+      if(upto.length) return num(upto[upto.length - 1][field]);
+      const first = h.find(x => num(x[field]) > 0);
+      return first ? num(first[field]) : num(p && p[field]);
+    }
+    function withRate(p, rate13TS, rateDirectKG, from) {
+      let h = ((p && p.rateHistory) || []).slice();
+      if(!h.length && p && (num(p.rate13TS) > 0 || num(p.rateDirectKG) > 0)) h = [{ from: '0000-00-00', rate13TS: num(p.rate13TS), rateDirectKG: num(p.rateDirectKG) }];
+      h = h.filter(x => x.from < from);
+      h.push({ from, rate13TS, rateDirectKG });
+      return h;
+    }
+    function partyPurchaseBase(farmerId, date) {
       const f = S.parties.find(p => p.id === farmerId);
-      const r13 = (f && num(f.rate13TS) > 0) ? num(f.rate13TS) : 0;
-      const rKg = (f && num(f.rateDirectKG) > 0) ? num(f.rateDirectKG) : 0;
+      const r13 = f ? rateOn(f, 'rate13TS', date) : 0;
+      const rKg = f ? rateOn(f, 'rateDirectKG', date) : 0;
       return { r13, rKg, isCustom13: r13 > 0, isCustomKg: rKg > 0 };
     }
+    // ============ FORMULA SETTINGS ============
+    const PRESETS = { std: { lr: 0.25, fat: 0.22, c: 0.72, base: 13 }, isi: { lr: 0.25, fat: 0.25, c: 0.44, base: 13 }, old: { lr: 0.22, fat: 0.22, c: 0.72, base: 13 } };
+    const formFormula = () => ({ lr: parseFloat($('fxLr').value), fat: parseFloat($('fxFat').value), c: parseFloat($('fxC').value), base: parseFloat($('fxBase').value) });
+    const presetOf = f => Object.keys(PRESETS).find(k => ['lr', 'fat', 'c', 'base'].every(x => PRESETS[k][x] === f[x])) || 'custom';
+    function fillFormula(f) { $('fxLr').value = f.lr; $('fxFat').value = f.fat; $('fxC').value = f.c; $('fxBase').value = f.base; }
+    function loadFormulaForm() { fillFormula(FORMULA); $('fxPreset').value = presetOf(FORMULA); previewFormula(); }
+    function applyFormulaPreset() { const f = PRESETS[$('fxPreset').value]; if(f) fillFormula(f); previewFormula(); }
+    function previewFormula() {
+      const f = formFormula(), qty = num($('fxQty').value), fat = num($('fxTFat').value), lr = num($('fxTLr').value), rate = num($('fxRate').value);
+      $('fxPreset').value = presetOf(f);
+      if(!(f.lr > 0 && f.fat >= 0 && f.c >= 0 && f.base > 0)) { $('fxResult').textContent = 'Formula ke charon khane sahi bharein.'; return; }
+      const snf = f.lr * lr + f.fat * fat + f.c, ts = +(fat + snf).toFixed(2), vol = +(qty * ts / f.base).toFixed(2);
+      $('fxResult').textContent = `SNF ${snf.toFixed(2)} • TS ${ts} • ${f.base} TS volume ${vol} • Raqam ${fmt(Math.round(vol * rate))}`;
+    }
+    async function saveFormula() {
+      if(!needOnline()) return;
+      const f = formFormula();
+      if(!(f.lr > 0 && f.lr <= 1 && f.fat >= 0 && f.fat <= 1 && f.c >= 0 && f.c <= 3 && f.base >= 1 && f.base <= 25)) return toast('Formula ki value ghalat hai');
+      if(!confirm('Naya formula save karein? Yeh nayi entries par lagega.')) return;
+      try { await window.FB.setDoc(window.FB.doc(window.FB.db, COL.settings, 'general'), { formula: f }, { merge: true }); toast('Formula saved ✓', true); }
+      catch(e) { toast('Save failed: ' + e.message); }
+    }
+
+    // ============ EDIT SALE / VOUCHER / EXPENSE / LOAN ============
+    let editing = null;
+    const fieldHtml = ([id, label, value, type, options]) => `<div><label class="lbl">${label}</label>${options
+      ? `<select id="et_${id}" class="inp">${options.map(o => `<option value="${esc(o)}" ${o === value ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`
+      : `<input id="et_${id}" type="${type}" ${type === 'number' ? 'step="any" min="0"' : ''} value="${esc(value)}" class="inp">`}</div>`;
+    function openEditTxn(kind, id) {
+      const list = { sale: S.sales, voucher: S.vouchers, expense: S.expenses, loan: S.loanTxns }[kind];
+      const x = list.find(v => v.id === id); if(!x) return;
+      editing = { kind, id };
+      let fields = [['date', 'Date', x.date || localDate(), 'date']];
+      if(kind === 'sale') {
+        let rate = num(x.rate);
+        if(x.calculationVersion !== 2 && x.mode === '13TS' && num(x.ts) > 0) rate = +(rate * FORMULA.base / num(x.ts)).toFixed(4);
+        fields.push(['qty', 'Quantity', x.qty, 'number']);
+        if(x.mode === '13TS') fields.push(['fat', 'Fat %', x.fat, 'number'], ['lr', 'LR', x.lr, 'number']);
+        fields.push(['rate', 'Rate (Rs)', rate, 'number']);
+      } else if(kind === 'voucher') fields.push(['type', 'Type', x.type, '', ['Paid', 'Received']], ['amount', 'Amount (Rs)', x.amount, 'number'], ['note', 'Remarks', x.note || '', 'text']);
+      else if(kind === 'expense') fields.push(['category', 'Category', x.category, '', [...new Set([...EXP_CATS, x.category])]], ['amount', 'Amount (Rs)', x.amount, 'number'], ['person', 'Naam', x.person || '', 'text'], ['desc', 'Details', x.desc || '', 'text']);
+      else fields.push(['type', 'Type', x.type, '', ['Given', 'Returned']], ['amount', 'Amount (Rs)', x.amount, 'number'], ['note', 'Remarks', x.note || '', 'text']);
+      $('etTitle').textContent = { sale: 'Edit Milk Sale', voucher: 'Edit Cash Voucher', expense: 'Edit Expense', loan: 'Edit Loan / Wapsi' }[kind];
+      $('etFields').innerHTML = fields.map(fieldHtml).join('');
+      openModal('editTxnModal');
+    }
+    async function saveEditTxn(e) {
+      e.preventDefault(); if(!needOnline() || !editing) return;
+      const { kind, id } = editing, v = k => $('et_' + k) ? $('et_' + k).value.trim() : '';
+      const { db, doc, runTransaction, increment } = window.FB, btn = $('etSaveBtn');
+      const col = { sale: COL.sales, voucher: COL.vouchers, expense: COL.expenses, loan: COL.loanTxns }[kind];
+      if(!v('date')) return toast('Tareekh chunein');
+      if(kind !== 'sale' && !(num(v('amount')) > 0)) return toast('Amount sahi likhein');
+      btn.disabled = true;
+      try {
+        await runTransaction(db, async tx => {
+          const ref = doc(db, col, id), snap = await tx.get(ref);
+          if(!snap.exists()) throw new Error('Entry mojood nahi');
+          const old = snap.data(), date = v('date'), sref = doc(db, COL.settings, 'general');
+          let upd, partyRef = null, diff = 0, cashDiff = 0;
+          if(kind === 'sale') {
+            const qty = num(v('qty')), rate = num(v('rate')), fat = num(v('fat')), lr = num(v('lr'));
+            const is13 = old.mode === '13TS', ts = is13 ? calcTS(fat, lr) : 0, tsVol = is13 ? calcTSVolume(qty, ts) : qty;
+            if(!(qty > 0 && rate > 0) || (is13 && !(ts > 0))) throw new Error('Qty, Fat, LR aur Rate sahi likhein');
+            const total = Math.round(rate * tsVol);
+            upd = { date, qty, rate, fat: is13 ? fat : 0, lr: is13 ? lr : 0, ts, ts13Vol: tsVol, total, calculationVersion: 2 };
+            partyRef = doc(db, COL.parties, old.buyerId); diff = total - num(old.total);
+          } else if(kind === 'voucher') {
+            const type = v('type'), amount = num(v('amount'));
+            const delta = old.partyType === 'Farmer' ? (type === 'Paid' ? -amount : amount) : (type === 'Received' ? -amount : amount), cashDelta = type === 'Paid' ? -amount : amount;
+            upd = { date, type, amount, delta, cashDelta, note: v('note') || '-' };
+            partyRef = doc(db, COL.parties, old.partyId); diff = delta - num(old.delta); cashDiff = cashDelta - num(old.cashDelta);
+          } else if(kind === 'expense') {
+            const amount = num(v('amount')), person = v('person'), acc = S.expAccounts.find(a => a.name.toLowerCase() === person.toLowerCase());
+            upd = { date, category: v('category'), amount, person, accountId: acc ? acc.id : '', accountName: acc ? acc.name : person, desc: v('desc') || '-' };
+            cashDiff = num(old.amount) - amount;
+          } else {
+            const type = v('type'), amount = num(v('amount')), delta = type === 'Given' ? amount : -amount, cashDelta = -delta;
+            upd = { date, type, amount, delta, cashDelta, note: v('note') || '-' };
+            partyRef = doc(db, COL.loanAccounts, old.accountId); diff = delta - num(old.delta); cashDiff = cashDelta - num(old.cashDelta);
+          }
+          const ps = partyRef ? await tx.get(partyRef) : null;
+          tx.update(ref, { ...upd, editedAt: Date.now() });
+          if(ps && ps.exists() && diff) tx.update(partyRef, { currentBalance: increment(diff) });
+          if(cashDiff) tx.set(sref, { cashInHand: increment(cashDiff) }, { merge: true });
+        });
+        closeModal('editTxnModal'); toast('Edit ho gaya, balance adjust ✓', true); refreshStatement();
+      } catch(err) { toast('Edit save nahi hua: ' + err.message); }
+      finally { btn.disabled = false; }
+    }
+
+    // ============ STATEMENT ACTIONS ============
+    function stmtButtons(r) {
+      const id = esc(r.id), pen = c => `<button onclick="${c}" class="text-[#124ec9] px-1.5" title="Edit"><i class="fa-solid fa-pen"></i></button>`, bin = c => `<button onclick="${c}" class="text-rose-500 px-1.5" title="Delete"><i class="fa-solid fa-trash"></i></button>`;
+      if(r.kind === 'milk') return pen(`openEditInward('${id}')`) + bin(`deleteInwardEntry('${id}')`);
+      if(r.kind === 'sale') return pen(`openEditTxn('sale','${id}')`) + bin(`deleteSale('${id}')`);
+      if(r.kind === 'voucher') return pen(`openEditTxn('voucher','${id}')`) + bin(`deleteVoucher('${id}')`);
+      return bin(`voidBill('${id}')`);
+    }
+    function refreshStatement() {
+      if(!activeStmt || $('statementModal').classList.contains('hidden')) return;
+      setTimeout(() => openStatement(activeStmt.party.id), 400);
+    }
+    async function deleteVoucher(id) {
+      if(!needOnline() || !confirm('Voucher delete karein? Balance aur cash wapas ho jayenge.')) return;
+      const { db, doc, runTransaction, increment } = window.FB;
+      try {
+        await runTransaction(db, async tx => {
+          const ref = doc(db, COL.vouchers, id), snap = await tx.get(ref); if(!snap.exists()) return;
+          const v = snap.data(), pref = doc(db, COL.parties, v.partyId), ps = await tx.get(pref);
+          tx.delete(ref);
+          if(ps.exists()) tx.update(pref, { currentBalance: increment(-num(v.delta)) });
+          tx.set(doc(db, COL.settings, 'general'), { cashInHand: increment(-num(v.cashDelta)) }, { merge: true });
+        });
+        toast('Voucher delete ho gaya ✓', true); refreshStatement();
+      } catch(e) { toast('Failed: ' + e.message); }
+    }
+    async function fixPartyBalance() {
+      if(!activeStmt || !needOnline() || !confirm(`Balance ${fmt(activeStmt.closing)} set karein?`)) return;
+      try { await window.FB.updateDoc(window.FB.doc(window.FB.db, COL.parties, activeStmt.party.id), { currentBalance: activeStmt.closing }); toast('Balance theek ho gaya ✓', true); refreshStatement(); }
+      catch(e) { toast('Failed: ' + e.message); }
+    }
+
+    // ============ INFO BUTTONS ============
+    const INFO = {
+      formula: ['Formula', 'SNF = LR × (LR multiply) + Fat × (Fat multiply) + Jama. TS = Fat + SNF. 13 TS volume = Qty × TS ÷ 13. Raqam = 13 TS volume × rate.'],
+      dashboard: ['Dashboard', 'Chuni hui muddat ka khulasa: doodh, khareed, sale, kharcha aur net. Net = sale − doodh khareed − kharcha.'],
+      ledger: ['Balance Sheet', 'Har len den ek jagah. (Acc) ka matlab khaate mein likha gaya hai, cash abhi haath se nahi gaya ya aaya.'],
+      agents: ['Agents', 'Yahan agent ki ID aur password banta hai. Block karne par agent entry nahi kar sakta.'],
+      inward: ['Doodh Aamad', 'Agents ki entries. Rate us tareekh ka lagta hai. Ghalti ho to pencil se Edit karein.'],
+      sales: ['Doodh Sale', 'Buyer ko bheja hua doodh. Save karne par buyer ka baqaya barhta hai. Neeche list se Edit ya delete karein.'],
+      pos: ['POS / Dukaan', 'Dukaan ke bill. Cash bill se cash barhta hai, Credit bill se party ke khaate mein jata hai.'],
+      parties: ['Kisan / Buyer Khaata', 'Kisan ka balance = aap ne dena hai. Buyer ka balance = aap ne lena hai. Statement mein har entry Edit ho sakti hai.'],
+      loans: ['Udhar / Loan', 'Karobar se alag diya hua udhar. Diya = cash kam, Wapsi = cash zyada.'],
+      expenses: ['Kharcha', 'Staff, gaari aur doosre kharche. Save karne par Cash in Hand kam hota hai.'],
+      settings: ['Settings', 'Karobar ka naam, cash, hisab formula aur data clear karna.']
+    };
+    function showInfo(key) { const i = INFO[key]; if(!i) return; $('infoTitle').textContent = i[0]; $('infoText').textContent = i[1]; openModal('infoModal'); }
+    function addInfoButtons() {
+      const make = key => { const b = document.createElement('button'); b.type = 'button'; b.className = 'info-btn inline-flex items-center justify-center w-6 h-6 rounded-full bg-sky-100 text-[#124ec9] border border-sky-200 text-[11px] ml-1.5 flex-shrink-0 align-middle no-print'; b.innerHTML = '<i class="fa-solid fa-info"></i>'; b.title = 'Yeh kya hai?'; b.onclick = () => showInfo(key || currentView); return b; };
+      document.querySelectorAll('[data-info]').forEach(el => el.insertAdjacentElement('afterend', make(el.dataset.info)));
+      $('viewHeading').insertAdjacentElement('afterend', make(''));
+    }
+    window.addEventListener('DOMContentLoaded', addInfoButtons);
+
+
     function partySaleBase(buyerId) {
       const b = S.parties.find(p => p.id === buyerId);
       const r13 = (b && num(b.rate13TS) > 0) ? num(b.rate13TS) : 0;
@@ -755,18 +962,20 @@
       return { r13, rKg, isCustom13: r13 > 0, isCustomKg: rKg > 0 };
     }
     function calcRate(c) {
-      const b = partyPurchaseBase(c.farmerId);
+      const b = partyPurchaseBase(c.farmerId, c.date);
       const ts = c.mode === '13TS' ? calcTS(c.fat, c.lr) : 0;
       const tsVol = c.mode === '13TS' ? calcTSVolume(c.qty, ts) : num(c.qty);
       const rate = c.mode === '13TS' ? b.r13 : b.rKg;
       return { rate, ts, tsVol, total: Math.round(rate * tsVol) };
     }
-    const entryRT = c => S.rates[c.id] ? { rate: S.rates[c.id].rate, total: S.rates[c.id].total, pending: false } : { ...calcRate(c), pending: true };
+    const entryRT = c => { const x = S.rates[c.id]; if(!x) return { ...calcRate(c), pending: true }; return { rate: x.rate, total: x.total, tsVol: num(x.ts13Vol) || num(c.ts13Vol) || num(c.qty), pending: false }; };
+    const volOf = c => +num(entryRT(c).tsVol).toFixed(2);
 
     const stamping = new Set();
+    let resetting = false;
     async function stampRates() {
       const { db, doc, runTransaction, increment } = window.FB;
-      if(!S.cfgLoaded || !S.ratesLoaded || !S.partiesLoaded) return;
+      if(resetting || !S.cfgLoaded || !S.ratesLoaded || !S.partiesLoaded) return;
       for(const c of S.collections) {
         const existing = S.rates[c.id];
         if((existing && num(existing.rate) > 0) || stamping.has(c.id)) continue;
@@ -775,7 +984,8 @@
         if(r.rate <= 0 || r.total <= 0) { stamping.delete(c.id); continue; }
         try {
           await runTransaction(db, async tx => {
-            const rs = await tx.get(rref), fs = fref ? await tx.get(fref) : null;
+            const rs = await tx.get(rref), fs = fref ? await tx.get(fref) : null, cs = await tx.get(doc(db, COL.collections, c.id));
+            if(!cs.exists()) return;
             if(rs.exists()) {
               const old = rs.data();
               if(num(old.rate) > 0) return;
@@ -802,7 +1012,7 @@
       $('eiId').value = c.id; $('eiMeta').textContent = `Agent: ${c.agentName || '-'} • Time: ${c.time || '-'}`;
       fSel.value = c.farmerId || ''; $('eiDate').value = c.date || localDate(); $('eiShift').value = c.shift || 'Morning';
       $('eiMode').value = c.mode || '13TS'; $('eiQty').value = c.qty || 0; $('eiFat').value = c.fat || 0; $('eiLR').value = c.lr || 0;
-      const legacyEffectiveRate = r.rate * TS_BENCHMARK / (num(c.ts) || TS_BENCHMARK);
+      const legacyEffectiveRate = r.rate * FORMULA.base / (num(c.ts) || FORMULA.base);
       $('eiRate').value = S.rates[id] && S.rates[id].calculationVersion !== 2 && c.mode === '13TS' ? legacyEffectiveRate : (r.rate || 0);
       toggleEditInwardMode(false); openModal('editInwardModal');
     }
@@ -819,7 +1029,7 @@
         $('eiTsPreview').textContent = `${ts.toFixed(2)}% • ${tsVol.toFixed(1)} Ltr`;
       } else $('eiTsPreview').textContent = mode === 'DirectKG' ? 'Weight Basis' : 'Enter Fat & LR';
       if(recalcRate) {
-        const b = partyPurchaseBase(fId);
+        const b = partyPurchaseBase(fId, $('eiDate').value);
         $('eiRate').value = mode === '13TS' ? b.r13 : b.rKg;
       }
       $('eiTotalPreview').textContent = fmt(Math.round(num($('eiRate').value) * (mode === '13TS' ? tsVol : qty)));
@@ -844,7 +1054,7 @@
           if(oldFarmerId === newFarmerId) { if(oldFs && oldFs.exists() && newTotal !== oldTotal) tx.update(oldFref, { currentBalance: increment(newTotal - oldTotal) }); }
           else { if(oldFs && oldFs.exists() && oldTotal) tx.update(oldFref, { currentBalance: increment(-oldTotal) }); if(newFs && newFs.exists() && newTotal) tx.update(newFref, { currentBalance: increment(newTotal) }); }
         });
-        closeModal('editInwardModal'); toast('Entry updated & ledger adjusted ✓', true);
+        closeModal('editInwardModal'); toast('Entry updated & ledger adjusted ✓', true); refreshStatement();
       } catch(err) { toast('Update failed: ' + err.message); }
       finally { btn.disabled = false; }
     }
@@ -857,7 +1067,7 @@
           const rs = await tx.get(rref), fs = fref ? await tx.get(fref) : null; tx.delete(cref);
           if(rs.exists()) { tx.delete(rref); if(fs && fs.exists()) tx.update(fref, { currentBalance: increment(-(rs.data().total || 0)) }); }
         });
-        toast('Entry deleted', true);
+        toast('Entry deleted', true); refreshStatement();
       } catch(e) { toast('Delete failed: ' + e.message); }
     }
 
@@ -869,6 +1079,7 @@
       if(currentView !== 'settings') {
         $('setBizName').value = c.bizName; $('setBizPhone').value = c.bizPhone || DEFAULT_BIZ_PHONE;
         $('setBizAddress').value = c.bizAddress || ''; $('setCashInHand').value = c.cashInHand;
+        loadFormulaForm();
       }
     }
     async function handleSaveSettings(e) {
@@ -899,7 +1110,11 @@
       const clearParties = $('resetClearParties').checked;
       const { db, doc, collection, getDocs, writeBatch } = window.FB;
       const btn = $('resetConfirmBtn'); btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Clearing…';
+      resetting = true;
       try {
+        // agents ke mobile ko batata hai ke purani local entries dobara upload na karein
+        const stamp = { resetAt: Date.now() }; if(clearParties) stamp.partiesResetAt = stamp.resetAt;
+        await window.FB.setDoc(doc(db, COL.settings, 'general'), stamp, { merge: true });
         const ops = [];
         const delAll = async colName => {
           const snap = await getDocs(collection(db, colName));
@@ -936,6 +1151,7 @@
       } catch(err) {
         toast('Reset failed: ' + err.message);
       } finally {
+        resetting = false;
         btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-trash-can"></i> Clear All Data';
       }
     }
@@ -992,7 +1208,7 @@
       S.collections.forEach(c => {
         const id = c.agentId || c.agentEmail || c.agentName || 'Agent-1';
         if(!map[id]) { const r = reg[id] || {}; map[id] = blank(id, { name: c.agentName || r.name, loginId: r.loginId || c.agentLoginId || id, phone: c.agentPhone || r.phone, vehicle: c.agentVehicle || r.vehicle, status: r.status === 'deleted' ? 'deleted_with_logs' : 'active' }); }
-        const a = map[id]; a.totalQty += num(c.qty); a.totalTSVol += num(c.ts13Vol) || num(c.qty); a.entriesCount++; a.fatSum += num(c.fat); a.collections.push(c);
+        const a = map[id]; a.totalQty += num(c.qty); a.totalTSVol += volOf(c); a.entriesCount++; if(c.mode === '13TS') { a.fatSum += num(c.fat) * num(c.qty); a.fatQty = (a.fatQty || 0) + num(c.qty); } a.collections.push(c);
       });
       S.agents = Object.values(map).sort((a, b) => b.totalQty - a.totalQty);
     }
@@ -1065,8 +1281,8 @@
       const a = S.agents.find(x => x.id === id); if(!a) return;
       $('admModalAgentName').textContent = a.name + ' - Milk Collection Data'; $('admModalAgentMeta').textContent = `ID: ${a.loginId} • ${a.phone} • Route: ${a.vehicle}`;
       $('admModalTrips').textContent = a.entriesCount; $('admModalLiters').textContent = a.totalQty.toLocaleString() + ' Ltr';
-      $('admModalAvgFat').textContent = (a.entriesCount ? a.fatSum / a.entriesCount : 0).toFixed(1) + '%';
-      $('admModalTableBody').innerHTML = a.collections.length ? a.collections.map(c => `<tr class="hover:bg-sky-50/60"><td class="py-2.5 px-3">${esc(c.date)} (${esc(c.shift)})</td><td class="py-2.5 px-3 font-bold text-[#071e54]">${esc(c.farmerName)}</td><td class="py-2.5 px-3 font-extrabold text-[#124ec9]">${esc(c.qty)}</td><td class="py-2.5 px-3">${esc(c.fat || 0)}%</td><td class="py-2.5 px-3">${esc(c.lr || 0)}</td><td class="py-2.5 px-3 font-bold text-[#0b2a6f]">${esc(c.ts13Vol || c.qty)}</td></tr>`).join('') : `<tr><td colspan="6" class="text-center py-4 text-slate-400">No entries.</td></tr>`;
+      $('admModalAvgFat').textContent = (a.fatQty ? a.fatSum / a.fatQty : 0).toFixed(2) + '%';
+      $('admModalTableBody').innerHTML = a.collections.length ? a.collections.map(c => `<tr class="hover:bg-sky-50/60"><td class="py-2.5 px-3">${esc(c.date)} (${esc(c.shift)})</td><td class="py-2.5 px-3 font-bold text-[#071e54]">${esc(c.farmerName)}</td><td class="py-2.5 px-3 font-extrabold text-[#124ec9]">${esc(c.qty)}</td><td class="py-2.5 px-3">${esc(c.fat || 0)}%</td><td class="py-2.5 px-3">${esc(c.lr || 0)}</td><td class="py-2.5 px-3 font-bold text-[#0b2a6f]">${volOf(c)}</td></tr>`).join('') : `<tr><td colspan="6" class="text-center py-4 text-slate-400">No entries.</td></tr>`;
       openModal('agentDetailModal');
     }
 
@@ -1078,7 +1294,7 @@
       const sold = sales.reduce((s, x) => s + num(x.total), 0), exp = exps.reduce((s, e) => s + num(e.amount), 0);
       const posTot = S.bills.filter(b => inPeriod(b.date, p)).reduce((s, b) => s + num(b.total), 0);
       const withFat = cols.filter(c => c.mode === '13TS');
-      const avgFat = withFat.length ? withFat.reduce((s, c) => s + num(c.fat), 0) / withFat.length : 0, avgLr = withFat.length ? withFat.reduce((s, c) => s + num(c.lr), 0) / withFat.length : 0;
+      const fatQty = withFat.reduce((s, c) => s + num(c.qty), 0), avgFat = fatQty ? withFat.reduce((s, c) => s + num(c.fat) * num(c.qty), 0) / fatQty : 0, avgLr = fatQty ? withFat.reduce((s, c) => s + num(c.lr) * num(c.qty), 0) / fatQty : 0;
       const stExp = exps.filter(e => /Staff/i.test(e.category)).reduce((s, e) => s + num(e.amount), 0), vehExp = exps.filter(e => /Diesel|Vehicle/i.test(e.category)).reduce((s, e) => s + num(e.amount), 0);
 
       $('dashTotalQty').textContent = qty.toLocaleString() + ' Ltr/Kg'; $('dashAvgFatLR').textContent = `Avg Fat: ${avgFat.toFixed(1)}% | LR: ${avgLr.toFixed(1)}`;
@@ -1089,7 +1305,7 @@
       const soldQty = sales.reduce((s, x) => s + num(x.qty), 0);
       $('dashStock').textContent = `In ${qty.toLocaleString()} − Sold ${soldQty.toLocaleString()} = ${(qty - soldQty).toLocaleString()} Ltr`;
 
-      $('dashStream').innerHTML = cols.length ? cols.slice(0, 6).map(c => { const r = entryRT(c); return `<tr class="hover:bg-sky-50/60"><td class="py-2.5 px-3 font-mono text-[10px] text-slate-400">${esc(c.date)} ${esc(c.time || '')}</td><td class="py-2.5 px-3 font-bold text-[#124ec9]">${esc(c.agentName || 'Agent')}</td><td class="py-2.5 px-3 font-bold text-[#071e54]">${esc(c.farmerName)}</td><td class="py-2.5 px-3 font-black text-[#124ec9]">${esc(c.qty)}</td><td class="py-2.5 px-3">${esc(c.fat || 0)}% / ${esc(c.lr || 0)}</td><td class="py-2.5 px-3 font-bold">${esc(c.ts13Vol || c.qty)}</td><td class="py-2.5 px-3 font-bold ${r.rate > 0 ? 'text-[#124ec9]' : 'text-rose-600'}">Rs ${r.rate}</td><td class="py-2.5 px-3 font-black text-[#0088cc]">${fmt(r.total)}</td></tr>`; }).join('') : `<tr><td colspan="8" class="text-center py-6 text-slate-400">No entries in this period.</td></tr>`;
+      $('dashStream').innerHTML = cols.length ? cols.slice(0, 6).map(c => { const r = entryRT(c); return `<tr class="hover:bg-sky-50/60"><td class="py-2.5 px-3 font-mono text-[10px] text-slate-400">${esc(c.date)} ${esc(c.time || '')}</td><td class="py-2.5 px-3 font-bold text-[#124ec9]">${esc(c.agentName || 'Agent')}</td><td class="py-2.5 px-3 font-bold text-[#071e54]">${esc(c.farmerName)}</td><td class="py-2.5 px-3 font-black text-[#124ec9]">${esc(c.qty)}</td><td class="py-2.5 px-3">${esc(c.fat || 0)}% / ${esc(c.lr || 0)}</td><td class="py-2.5 px-3 font-bold">${volOf(c)}</td><td class="py-2.5 px-3 font-bold ${r.rate > 0 ? 'text-[#124ec9]' : 'text-rose-600'}">Rs ${r.rate}</td><td class="py-2.5 px-3 font-black text-[#0088cc]">${fmt(r.total)}</td></tr>`; }).join('') : `<tr><td colspan="8" class="text-center py-6 text-slate-400">No entries in this period.</td></tr>`;
       const g = {}; cols.forEach(c => { const id = c.agentId || c.agentEmail || c.agentName; (g[id] = g[id] || { name: c.agentName || 'Agent', vehicle: c.agentVehicle || '-', q: 0, n: 0 }); g[id].q += num(c.qty); g[id].n++; });
       const lead = Object.values(g).sort((a, b) => b.q - a.q);
       $('dashAgentCount').textContent = `${lead.length} Agents`;
@@ -1169,7 +1385,7 @@
       let tq = 0, tt = 0;
       $('inwardTableBody').innerHTML = cols.length ? cols.map(c => {
         const r = entryRT(c); tq += num(c.qty); tt += r.total;
-        return `<tr class="hover:bg-sky-50/60"><td class="py-3 px-3 font-mono text-[10px] text-slate-400">${esc(c.date)} ${esc(c.time || '')}</td><td class="py-3 px-3 font-bold text-[#124ec9]">${esc(c.agentName || 'Agent')}</td><td class="py-3 px-3 font-bold text-[#071e54]">${esc(c.farmerName)}</td><td class="py-3 px-3">${esc(c.shift)}</td><td class="py-3 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-[#0b2a6f]">${esc(c.mode)}</span></td><td class="py-3 px-3 font-black text-[#124ec9] text-sm">${esc(c.qty)}</td><td class="py-3 px-3">${esc(c.fat)}%</td><td class="py-3 px-3">${esc(c.lr)}</td><td class="py-3 px-3 font-extrabold text-slate-700">${esc(c.ts13Vol || c.qty)}</td><td class="py-3 px-3 font-extrabold ${r.rate > 0 ? 'text-[#124ec9]' : 'text-rose-600'}">Rs. ${r.rate}${r.rate === 0 ? ' <span class="text-[10px] font-semibold">(Set)</span>' : ''}${r.pending ? ' <i class="fa-solid fa-clock text-slate-300"></i>' : ''}</td><td class="py-3 px-3 font-black text-[#0088cc] text-sm">${fmt(r.total)}</td><td class="py-3 px-3 text-center whitespace-nowrap"><button onclick="openEditInward('${esc(c.id)}')" class="text-[#124ec9] hover:text-[#071e54] px-1.5 py-1"><i class="fa-solid fa-pen-to-square"></i></button><button onclick="deleteInwardEntry('${esc(c.id)}')" class="text-rose-500 hover:text-rose-700 px-1.5 py-1"><i class="fa-solid fa-trash"></i></button></td></tr>`;
+        return `<tr class="hover:bg-sky-50/60"><td class="py-3 px-3 font-mono text-[10px] text-slate-400">${esc(c.date)} ${esc(c.time || '')}</td><td class="py-3 px-3 font-bold text-[#124ec9]">${esc(c.agentName || 'Agent')}</td><td class="py-3 px-3 font-bold text-[#071e54]">${esc(c.farmerName)}</td><td class="py-3 px-3">${esc(c.shift)}</td><td class="py-3 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-[#0b2a6f]">${esc(c.mode)}</span></td><td class="py-3 px-3 font-black text-[#124ec9] text-sm">${esc(c.qty)}</td><td class="py-3 px-3">${esc(c.fat)}%</td><td class="py-3 px-3">${esc(c.lr)}</td><td class="py-3 px-3 font-extrabold text-slate-700">${volOf(c)}</td><td class="py-3 px-3 font-extrabold ${r.rate > 0 ? 'text-[#124ec9]' : 'text-rose-600'}">Rs. ${r.rate}${r.rate === 0 ? ' <span class="text-[10px] font-semibold">(Set)</span>' : ''}${r.pending ? ' <i class="fa-solid fa-clock text-slate-300"></i>' : ''}</td><td class="py-3 px-3 font-black text-[#0088cc] text-sm">${fmt(r.total)}</td><td class="py-3 px-3 text-center whitespace-nowrap"><button onclick="openEditInward('${esc(c.id)}')" class="text-[#124ec9] hover:text-[#071e54] px-1.5 py-1"><i class="fa-solid fa-pen-to-square"></i></button><button onclick="deleteInwardEntry('${esc(c.id)}')" class="text-rose-500 hover:text-rose-700 px-1.5 py-1"><i class="fa-solid fa-trash"></i></button></td></tr>`;
       }).join('') : `<tr><td colspan="12" class="text-center py-8 text-slate-400">No records match.</td></tr>`;
       $('inwTotals').textContent = `${cols.length} entries • ${tq.toLocaleString()} Ltr/Kg • ${fmt(tt)}`;
     }
@@ -1205,7 +1421,7 @@
     function calcSale() {
       const r = saleCalc();
       $('saleTsVol').textContent = r.tsVol.toFixed(2) + ' Ltr';
-      $('saleEffRate').textContent = 'Rs. ' + (r.rate && r.ts ? (r.rate * r.ts / TS_BENCHMARK).toFixed(2) : r.rate);
+      $('saleEffRate').textContent = 'Rs. ' + (r.rate && r.ts ? (r.rate * r.ts / FORMULA.base).toFixed(2) : r.rate);
       $('saleTotalBill').textContent = fmt(r.total);
     }
     async function handleSaveSale(e) {
@@ -1222,13 +1438,13 @@
       } catch(err) { toast('Sale NOT saved: ' + err.message); } finally { btn.disabled = false; }
     }
     function renderSales() {
-      $('salesTbody').innerHTML = S.sales.length ? S.sales.slice(0, 25).map(s => `<tr class="hover:bg-sky-50/60"><td class="py-2.5 px-3">${esc(s.date)}</td><td class="py-2.5 px-3 font-bold text-[#071e54]">${esc(s.buyerName)}</td><td class="py-2.5 px-3">${esc(s.mode)}</td><td class="py-2.5 px-3">${esc(s.qty)}</td><td class="py-2.5 px-3">Rs. ${esc(s.rate)}${s.calculationVersion === 2 ? (s.mode === '13TS' ? ' / 13 TS' : ' / Kg') : ''}</td><td class="py-2.5 px-3 font-black text-[#0088cc]">${fmt(s.total)}</td><td class="py-2.5 px-3"><button onclick="deleteSale('${esc(s.id)}')" class="text-rose-500 hover:text-rose-700"><i class="fa-solid fa-trash"></i></button></td></tr>`).join('') : `<tr><td colspan="7" class="text-center py-5 text-slate-400">No sales yet.</td></tr>`;
+      $('salesTbody').innerHTML = S.sales.length ? S.sales.slice(0, 25).map(s => `<tr class="hover:bg-sky-50/60"><td class="py-2.5 px-3">${esc(s.date)}</td><td class="py-2.5 px-3 font-bold text-[#071e54]">${esc(s.buyerName)}</td><td class="py-2.5 px-3">${esc(s.mode)}</td><td class="py-2.5 px-3">${esc(s.qty)}</td><td class="py-2.5 px-3">Rs. ${esc(s.rate)}${s.calculationVersion === 2 ? (s.mode === '13TS' ? ' / 13 TS' : ' / Kg') : ''}</td><td class="py-2.5 px-3 font-black text-[#0088cc]">${fmt(s.total)}</td><td class="py-2.5 px-3"><button onclick="openEditTxn('sale','${esc(s.id)}')" class="text-[#124ec9] mr-3" title="Edit"><i class="fa-solid fa-pen"></i></button><button onclick="deleteSale('${esc(s.id)}')" class="text-rose-500 hover:text-rose-700"><i class="fa-solid fa-trash"></i></button></td></tr>`).join('') : `<tr><td colspan="7" class="text-center py-5 text-slate-400">No sales yet.</td></tr>`;
     }
     async function deleteSale(id) {
       if(!needOnline() || !confirm('Delete this sale? Buyer balance will be reversed.')) return;
       const s = S.sales.find(x => x.id === id); if(!s) return;
       const { db, doc, writeBatch, increment } = window.FB;
-      try { const b = writeBatch(db); b.delete(doc(db, COL.sales, id)); if(S.parties.some(p => p.id === s.buyerId)) b.update(doc(db, COL.parties, s.buyerId), { currentBalance: increment(-num(s.total)) }); await b.commit(); toast('Sale deleted', true); }
+      try { const b = writeBatch(db); b.delete(doc(db, COL.sales, id)); if(S.parties.some(p => p.id === s.buyerId)) b.update(doc(db, COL.parties, s.buyerId), { currentBalance: increment(-num(s.total)) }); await b.commit(); toast('Sale deleted', true); refreshStatement(); }
       catch(e) { toast('Failed: ' + e.message); }
     }
 
@@ -1276,10 +1492,11 @@
       try {
         if(id) {
           const old = S.parties.find(x => x.id === id), diff = opening - num(old && old.openingBalance), upd = { name, phone, rate13TS, rateDirectKG, openingBalance: opening };
+          if(old && (num(old.rate13TS) !== rate13TS || num(old.rateDirectKG) !== rateDirectKG)) upd.rateHistory = withRate(old, rate13TS, rateDirectKG, localDate());
           if(diff !== 0) upd.currentBalance = window.FB.increment(diff);
           await window.FB.updateDoc(window.FB.doc(window.FB.db, COL.parties, id), upd); toast('Party & rate updated ✓', true);
         } else {
-          await window.FB.addDoc(window.FB.collection(window.FB.db, COL.parties), { name, type, phone, rate13TS, rateDirectKG, openingBalance: opening, currentBalance: opening, createdAt: Date.now() }); toast(`${type} added ✓`, true);
+          await window.FB.addDoc(window.FB.collection(window.FB.db, COL.parties), { name, type, phone, rate13TS, rateDirectKG, openingBalance: opening, currentBalance: opening, rateHistory: (rate13TS > 0 || rateDirectKG > 0) ? [{ from: localDate(), rate13TS, rateDirectKG }] : [], createdAt: Date.now() }); toast(`${type} added ✓`, true);
         }
         closeModal('addPartyModal');
       } catch(err) { toast('Failed: ' + err.message); } finally { btn.disabled = false; }
@@ -1305,6 +1522,7 @@
       $('drTabBuyer').className = 'btn flex-1 ' + (!isF ? 'bg-gradient-to-r from-[#0b2a6f] to-[#0099e6] text-white shadow' : 'bg-sky-50 text-[#0b2a6f] border border-sky-200');
       const list = S.parties.filter(p => p.type === drType).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
       $('drTbody').innerHTML = list.length ? list.map(p => `<tr class="hover:bg-sky-50/50" data-drid="${esc(p.id)}"><td class="py-2.5 px-3 font-bold text-[#071e54]">${esc(p.name)}</td><td class="py-2.5 px-3 text-slate-400">${esc(p.phone || '-')}</td><td class="py-2 px-3 text-right"><input type="number" step="any" min="0" inputmode="decimal" class="dr-r13 inp !w-28 text-right !py-1.5" value="${num(p.rate13TS) > 0 ? p.rate13TS : ''}" placeholder="13 TS rate"></td><td class="py-2 px-3 text-right"><input type="number" step="any" min="0" inputmode="decimal" class="dr-rkg inp !w-28 text-right !py-1.5" value="${num(p.rateDirectKG) > 0 ? p.rateDirectKG : ''}" placeholder="KG rate"></td></tr>`).join('') : `<tr><td colspan="4" class="text-center py-6 text-slate-400">No ${isF ? 'farmers' : 'buyers'} added yet.</td></tr>`;
+      $('drFrom').value = localDate();
       openModal('dailyRatesModal');
     }
     async function saveDailyRates() {
@@ -1314,7 +1532,11 @@
       try {
         for(let i = 0; i < rows.length; i += 400) {
           const b = writeBatch(db);
-          rows.slice(i, i + 400).forEach(tr => b.update(doc(db, COL.parties, tr.dataset.drid), { rate13TS: num(tr.querySelector('.dr-r13').value), rateDirectKG: num(tr.querySelector('.dr-rkg').value) }));
+          rows.slice(i, i + 400).forEach(tr => {
+            const p = S.parties.find(x => x.id === tr.dataset.drid), r13 = num(tr.querySelector('.dr-r13').value), rKg = num(tr.querySelector('.dr-rkg').value), from = $('drFrom').value || localDate();
+            if(!p || (num(p.rate13TS) === r13 && num(p.rateDirectKG) === rKg)) return;
+            b.update(doc(db, COL.parties, p.id), { rate13TS: r13, rateDirectKG: rKg, rateHistory: withRate(p, r13, rKg, from) });
+          });
           await b.commit();
         }
         closeModal('dailyRatesModal'); toast(`Updated ${drType} daily rates ✓`, true);
@@ -1341,17 +1563,18 @@
     function openStatement(id) {
       const p = S.parties.find(x => x.id === id); if(!p) return;
       const rows = [];
-      if(p.type === 'Farmer') S.collections.filter(c => c.farmerId === id).forEach(c => { const r = entryRT(c), rateUnit = S.rates[c.id] && S.rates[c.id].calculationVersion === 2 ? (c.mode === '13TS' ? ' / 13 TS' : ' / Kg') : ''; rows.push({ ts: c.timestamp, date: c.date, desc: `Milk ${c.qty} ${c.mode === '13TS' ? `Ltr · Fat ${c.fat} · LR ${c.lr}` : 'Kg'} @ Rs ${r.rate}${rateUnit}`, amt: r.pending ? 0 : r.total }); });
-      else S.sales.filter(s => s.buyerId === id).forEach(s => { const rateUnit = s.calculationVersion === 2 ? (s.mode === '13TS' ? ' / 13 TS' : ' / Kg') : ''; rows.push({ ts: s.timestamp, date: s.date, desc: `Sale ${s.qty} @ Rs ${s.rate}${rateUnit} (${s.mode})`, amt: num(s.total) }); });
-      S.vouchers.filter(v => v.partyId === id).forEach(v => rows.push({ ts: v.timestamp, date: v.date, desc: `Voucher: ${v.type}${v.note && v.note !== '-' ? ' – ' + v.note : ''}`, amt: v.delta }));
-      S.bills.filter(b => b.customerId === id && b.payment === 'Credit').forEach(b => rows.push({ ts: b.timestamp, date: b.date, desc: `POS Credit Bill #${b.no}`, amt: p.type === 'Farmer' ? -num(b.total) : num(b.total) }));
-      rows.sort((a, b) => a.ts - b.ts);
+      if(p.type === 'Farmer') S.collections.filter(c => c.farmerId === id).forEach(c => { const r = entryRT(c), rateUnit = S.rates[c.id] && S.rates[c.id].calculationVersion === 2 ? (c.mode === '13TS' ? ' / 13 TS' : ' / Kg') : ''; rows.push({ ts: c.timestamp, date: c.date, desc: `Milk ${c.qty} ${c.mode === '13TS' ? `Ltr · Fat ${c.fat} · LR ${c.lr} · 13TS ${volOf(c)}` : 'Kg'} @ Rs ${r.rate}${rateUnit}`, amt: r.pending ? 0 : r.total, kind: 'milk', id: c.id }); });
+      else S.sales.filter(s => s.buyerId === id).forEach(s => { const rateUnit = s.calculationVersion === 2 ? (s.mode === '13TS' ? ' / 13 TS' : ' / Kg') : ''; rows.push({ ts: s.timestamp, date: s.date, desc: `Sale ${s.qty} @ Rs ${s.rate}${rateUnit} (${s.mode})`, amt: num(s.total), kind: 'sale', id: s.id }); });
+      S.vouchers.filter(v => v.partyId === id).forEach(v => rows.push({ ts: v.timestamp, date: v.date, desc: `Voucher: ${v.type}${v.note && v.note !== '-' ? ' – ' + v.note : ''}`, amt: num(v.delta), kind: 'voucher', id: v.id }));
+      S.bills.filter(b => b.customerId === id && b.payment === 'Credit').forEach(b => rows.push({ ts: b.timestamp, date: b.date, desc: `POS Credit Bill #${b.no}`, amt: p.type === 'Farmer' ? -num(b.total) : num(b.total), kind: 'bill', id: b.id }));
+      rows.sort((a, b) => a.date === b.date ? (a.ts || 0) - (b.ts || 0) : (a.date < b.date ? -1 : 1));
       let run = num(p.openingBalance);
-      let html = `<tr class="bg-sky-50/70"><td class="py-2 px-3">-</td><td class="py-2 px-3 font-bold">Opening balance</td><td class="py-2 px-3"></td><td class="py-2 px-3 text-right font-bold">${fmt(run)}</td></tr>`;
-      rows.forEach(r => { run += r.amt; html += `<tr><td class="py-2 px-3">${esc(r.date)}</td><td class="py-2 px-3">${esc(r.desc)}</td><td class="py-2 px-3 text-right ${r.amt < 0 ? 'text-rose-600' : 'text-[#0088cc]'}">${fmt(r.amt)}</td><td class="py-2 px-3 text-right font-bold">${fmt(run)}</td></tr>`; });
+      let html = `<tr class="bg-sky-50/70"><td class="py-2 px-3">-</td><td class="py-2 px-3 font-bold">Opening balance</td><td class="py-2 px-3"></td><td class="py-2 px-3 text-right font-bold">${fmt(run)}</td><td class="no-print"></td></tr>`;
+      rows.forEach(r => { run += r.amt; html += `<tr><td class="py-2 px-3">${esc(r.date)}</td><td class="py-2 px-3">${esc(r.desc)}</td><td class="py-2 px-3 text-right ${r.amt < 0 ? 'text-rose-600' : 'text-[#0088cc]'}">${fmt(r.amt)}</td><td class="py-2 px-3 text-right font-bold">${fmt(run)}</td><td class="py-2 px-3 text-center whitespace-nowrap no-print">${stmtButtons(r)}</td></tr>`; });
       $('stmtTitle').textContent = `${p.name} – ${p.type} Statement`; $('stmtSub').textContent = `${p.phone || ''} • ${S.config.bizName}`; $('stmtBody').innerHTML = html;
       const stored = p.currentBalance ?? p.openingBalance ?? 0;
       $('stmtClosing').textContent = `Closing balance: ${fmt(run)} ${p.type === 'Farmer' ? '(payable to farmer)' : '(receivable from buyer)'}` + (Math.round(run) !== Math.round(stored) ? ` • Ledger shows ${fmt(stored)}` : '');
+      $('stmtFixBtn').classList.toggle('hidden', Math.round(run) === Math.round(stored));
       activeStmt = { party: p, closing: run, count: rows.length }; openModal('statementModal');
     }
 
@@ -1398,7 +1621,7 @@
           <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isGiven ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">${isGiven ? 'Loan Diya (−Cash)' : 'Wapsi Mili (+Cash)'}</span></td>
           <td class="py-2.5 px-3 text-slate-500">${esc(t.note || '-')}</td>
           <td class="py-2.5 px-3 text-right font-black ${isGiven ? 'text-rose-600' : 'text-emerald-600'}">${fmt(t.amount)}</td>
-          <td class="py-2.5 px-3 text-center"><button onclick="deleteLoanTxn('${esc(t.id)}')" class="text-slate-400 hover:text-rose-600 px-2"><i class="fa-solid fa-trash"></i></button></td>
+          <td class="py-2.5 px-3 text-center"><button onclick="openEditTxn('loan','${esc(t.id)}')" class="text-[#124ec9] px-2" title="Edit"><i class="fa-solid fa-pen"></i></button><button onclick="deleteLoanTxn('${esc(t.id)}')" class="text-slate-400 hover:text-rose-600 px-2"><i class="fa-solid fa-trash"></i></button></td>
         </tr>`;
       }).join('') : `<tr><td colspan="6" class="text-center py-6 text-slate-400">No loan or wapsi entries yet.</td></tr>`;
     }
@@ -1673,7 +1896,7 @@
           if(ps && ps.exists()) tx.update(pref, { currentBalance: increment(ps.data().type === 'Farmer' ? num(b.total) : -num(b.total)) });
           tx.delete(doc(db, COL.bills, id));
         });
-        toast('Bill cancelled and reversed', true);
+        toast('Bill cancelled and reversed', true); refreshStatement();
       } catch(e) { toast('Failed: ' + e.message); }
     }
 
@@ -1729,7 +1952,7 @@
       $('expKpiTotal').textContent = fmt(tot); $('expKpiCount').textContent = `${list.length} entries`; $('expKpiStaff').textContent = fmt(staffTot); $('expKpiFuel').textContent = fmt(fuelTot); $('expKpiOther').textContent = fmt(tot - staffTot - fuelTot);
       $('expenseList').innerHTML = list.length ? [...list].reverse().map(i => {
         const who = i.person || i.accountName || '';
-        return `<tr class="hover:bg-sky-50/60"><td class="py-2.5 px-3 font-mono text-[11px] text-slate-500">${esc(i.date)}</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full bg-sky-100 text-[#0b2a6f] font-bold text-[10px]">${esc(i.category)}</span></td><td class="py-2.5 px-3 font-bold text-[#071e54]">${who ? `<button onclick="openExpAccountLedger('${esc(i.accountId || '')}','${esc(who)}')" class="text-[#124ec9] hover:underline font-extrabold">${esc(who)} <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></button>` : '-'}</td><td class="py-2.5 px-3 text-slate-500">${esc(i.desc)}</td><td class="py-2.5 px-3 text-right font-black text-rose-600">${fmt(i.amount)}</td><td class="py-2.5 px-3 text-center"><button onclick="deleteExpense('${esc(i.id)}')" class="text-slate-400 hover:text-rose-600 px-2"><i class="fa-solid fa-trash"></i></button></td></tr>`;
+        return `<tr class="hover:bg-sky-50/60"><td class="py-2.5 px-3 font-mono text-[11px] text-slate-500">${esc(i.date)}</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full bg-sky-100 text-[#0b2a6f] font-bold text-[10px]">${esc(i.category)}</span></td><td class="py-2.5 px-3 font-bold text-[#071e54]">${who ? `<button onclick="openExpAccountLedger('${esc(i.accountId || '')}','${esc(who)}')" class="text-[#124ec9] hover:underline font-extrabold">${esc(who)} <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></button>` : '-'}</td><td class="py-2.5 px-3 text-slate-500">${esc(i.desc)}</td><td class="py-2.5 px-3 text-right font-black text-rose-600">${fmt(i.amount)}</td><td class="py-2.5 px-3 text-center"><button onclick="openEditTxn('expense','${esc(i.id)}')" class="text-[#124ec9] px-2" title="Edit"><i class="fa-solid fa-pen"></i></button><button onclick="deleteExpense('${esc(i.id)}')" class="text-slate-400 hover:text-rose-600 px-2"><i class="fa-solid fa-trash"></i></button></td></tr>`;
       }).join('') : `<tr><td colspan="6" class="py-6 text-center text-slate-400">No expenses match this filter.</td></tr>`;
       renderExpAccounts();
     }
